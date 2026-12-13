@@ -31,14 +31,13 @@
 package com.mhschmieder.fxgui.stage;
 
 import com.mhschmieder.fxcontrols.action.MeasurementUnitsActions;
-import com.mhschmieder.fxcontrols.control.MeasurementUnitsToolBar;
+import com.mhschmieder.fxgui.layout.MeasurementUnitsHeaderBar;
 import com.mhschmieder.fxcontrols.model.MeasurementUnitProperties;
 import com.mhschmieder.fxgui.layout.MeasurementUnitsPane;
 import com.mhschmieder.jcommons.branding.ProductBranding;
 import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.scene.Node;
-import javafx.scene.control.ToolBar;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
@@ -46,22 +45,21 @@ import javafx.scene.input.KeyCombination;
 public final class MeasurementUnitsStage extends XStage {
 
     public static final String MEASUREMENT_UNITS_FRAME_TITLE_DEFAULT
-            = "Measurement Units"; //$NON-NLS-1$
+            = "Measurement Units";
 
     // Default window locations and dimensions.
     private static final int MEASUREMENT_UNITS_FRAME_WIDTH_DEFAULT = 320;
-    private static final int MEASUREMENT_UNITS_FRAME_HEIGHT_DEFAULT = 280;
+    private static final int MEASUREMENT_UNITS_FRAME_HEIGHT_DEFAULT = 260;
 
     // Declare the actions.
-    public MeasurementUnitsActions _actions;
+    public MeasurementUnitsActions actions;
 
-    // Declare the main tool bar.
-    public MeasurementUnitsToolBar _toolBar;
+    // Declare the Header Bar.
+    public MeasurementUnitsHeaderBar headerBar;
 
     // Declare the main content pane.
-    public MeasurementUnitsPane _measurementUnitsPane;
+    public MeasurementUnitsPane measurementUnitsPane;
 
-    @SuppressWarnings( "nls" )
     public MeasurementUnitsStage( final boolean needDistanceUnits,
                                   final boolean needAngleUnits,
                                   final boolean needMassUnits,
@@ -71,7 +69,7 @@ public final class MeasurementUnitsStage extends XStage {
                                   final ClientProperties pClientProperties ) {
         // Always call the superclass constructor first!
         super( MEASUREMENT_UNITS_FRAME_TITLE_DEFAULT,
-               "measurementUnits",
+               "measurementUnits1",
                productBranding,
                pClientProperties );
 
@@ -87,17 +85,23 @@ public final class MeasurementUnitsStage extends XStage {
         }
     }
 
-    @SuppressWarnings( "nls" )
-    protected void initStage( final boolean needDistanceUnits,
-                              final boolean needAngleUnits,
-                              final boolean needMassUnits,
-                              final boolean needTemperatureUnits,
-                              final boolean needPressureUnits ) {
-        // First have the superclass initialize its content.
+    private void initStage( final boolean needDistanceUnits,
+                            final boolean needAngleUnits,
+                            final boolean needMassUnits,
+                            final boolean needTemperatureUnits,
+                            final boolean needPressureUnits ) {
+        // Build the Header Bar for this Stage.
+        headerBar = new MeasurementUnitsHeaderBar( clientProperties, actions );
+
+        // Have the superclass initialize the standard content.
         initStage( "/com/led24/icons/RulerCorner16.png",
                    MEASUREMENT_UNITS_FRAME_WIDTH_DEFAULT,
                    MEASUREMENT_UNITS_FRAME_HEIGHT_DEFAULT,
                    false );
+
+        // Set the Header Bar to the top of the window in place of the OS-level
+        // header bar. Do this last so that both root and scene are available,
+        _root.setTop( headerBar );
 
         // TODO: Cache and handle the flags for which optional units to include.
     }
@@ -106,18 +110,18 @@ public final class MeasurementUnitsStage extends XStage {
     @Override
     protected void addActionHandlers() {
         // Load the action handler for the "Reset" action.
-        _actions._resetAction.setEventHandler( evt -> doReset() );
+        actions.resetAction.setEventHandler( evt -> doReset() );
     }
 
     // Add the Tool Bar's event listeners.
-    // TODO: Use appropriate methodology to add an action linked to both
-    //  the toolbar buttons and their associated menu items, so that when one
-    //  is disabled the other is as well. Is this already true of what we do?
+    // TODO: Use appropriate methodology to add an action linked to both the
+    //  toolbar buttons and their associated menu items, so that when one is
+    //  disabled the other is as well. Is this already true of what we do?
     @Override
     protected void addToolBarListeners() {
         // Detect the ENTER key while the Reset Button has focus, and use it to
         // trigger its action (standard expected behavior).
-        _toolBar._resetButton.setOnKeyReleased( keyEvent -> {
+        headerBar.resetButton.setOnKeyReleased( keyEvent -> {
             final KeyCombination keyCombo
                     = new KeyCodeCombination( KeyCode.ENTER );
             if ( keyCombo.match( keyEvent ) ) {
@@ -131,37 +135,27 @@ public final class MeasurementUnitsStage extends XStage {
         } );
     }
 
-    // Add the Tool Bar for this Stage.
-    @Override
-    public ToolBar loadToolBar() {
-        // Build the Tool Bar for this Stage.
-        _toolBar = new MeasurementUnitsToolBar( clientProperties, _actions );
-
-        // Return the Tool Bar so the superclass can use it.
-        return _toolBar;
-    }
-
     // Load the relevant actions for this Stage.
     @Override
     protected void loadActions() {
-        // Make all of the actions.
-        _actions = new MeasurementUnitsActions( clientProperties );
+        // Make all the actions.
+        actions = new MeasurementUnitsActions( clientProperties );
     }
 
     @Override
     protected Node loadContent() {
         // Instantiate and return the custom Content Node.
-        _measurementUnitsPane = new MeasurementUnitsPane( clientProperties );
-        return _measurementUnitsPane;
+        measurementUnitsPane = new MeasurementUnitsPane( clientProperties );
+        return measurementUnitsPane;
     }
 
     // Reset all fields to the default values, regardless of state.
-    // NOTE: This is done from the view vs. the model, as there may be more
-    // than one component per property.
+    // NOTE: This is done from the view vs. the model, as there may be more than
+    //  one component per property.
     @Override
     protected void reset() {
         // Forward this method to the Measurement Units Pane.
-        _measurementUnitsPane.reset();
+        measurementUnitsPane.reset();
     }
 
     protected void doReset() {
@@ -170,8 +164,9 @@ public final class MeasurementUnitsStage extends XStage {
 
     // Set and propagate the Measurement Units reference.
     // NOTE: This should be done only once, to avoid breaking bindings.
-    public void setMeasurementUnits( final MeasurementUnitProperties pMeasurementUnitProperties ) {
+    public void setMeasurementUnits(
+            final MeasurementUnitProperties pMeasurementUnitProperties ) {
         // Forward this reference to the Measurement Units Pane.
-        _measurementUnitsPane.setMeasurementUnits( pMeasurementUnitProperties );
+        measurementUnitsPane.setMeasurementUnits( pMeasurementUnitProperties );
     }
 }
