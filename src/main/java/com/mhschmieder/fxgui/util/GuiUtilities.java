@@ -33,12 +33,15 @@ package com.mhschmieder.fxgui.util;
 import com.mhschmieder.fxcontrols.control.ControlUtilities;
 import com.mhschmieder.fxcontrols.util.MessageFactory;
 import com.mhschmieder.fxcontrols.util.RegionUtilities;
+import com.mhschmieder.fxgraphics.image.ImageUtilities;
 import com.mhschmieder.fxgraphics.paint.ColorUtilities;
 import com.mhschmieder.fxgui.dialog.DialogUtilities;
 import com.mhschmieder.fxgui.layout.LayoutFactory;
 import com.mhschmieder.fxgui.stage.XStage;
 import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jcommons.util.SystemType;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.HeaderBar;
 import org.apache.commons.math3.util.FastMath;
 import org.apache.commons.rng.UniformRandomProvider;
 import org.apache.commons.rng.core.source32.Well44497b;
@@ -69,7 +72,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.ContextMenu;
-import javafx.scene.control.Control;
 import javafx.scene.control.Label;
 import javafx.scene.control.Labeled;
 import javafx.scene.control.MenuItem;
@@ -123,23 +125,28 @@ public final class GuiUtilities {
     // Predetermined Splash Screen dimensions; image will scale to fit.
     public static final int SPLASH_WIDTH = 600;
     public static final int SPLASH_HEIGHT = 400;
+
     // Default smallest screen size (4:3 AR), based on laptops (not netbooks).
-    // :OTE: The next level up is typically 1280 x 1024, which is more useful.
+    // NOTE: The next level up is typically 1280 x 1024, which is more useful.
     // NOTE: For retina displays, it is more commonly 1366 x 768 (native),
     // 1344 x 756 or 1280 x 720 (16:9), 1152 x 720 (16:10) or 1024 x 768 (4:3).
     public static final int LEGACY_SCREEN_WIDTH_DEFAULT = 1024;
     public static final int LEGACY_SCREEN_HEIGHT_DEFAULT = 768;
+
     // Modern screen size assumptions are based on 16:10 (in this case) or 16:9.
     public static final int SCREEN_WIDTH_DEFAULT = 1440;
     public static final int SCREEN_HEIGHT_DEFAULT = 900;
+
     // Set the minimum width and height for primary application windows.
     public static final int MINIMUM_WINDOW_WIDTH = 500;
     public static final int MINIMUM_WINDOW_HEIGHT = 300;
+
     // Toggle Buttons tend to be given bindings related to aspect ratio, and
     // must be given an initial preferred size or the bindings don't kick in on
     // the first layout round, so we experimented to find the width that is
     // least likely to make the button get taller -- on Windows 10, at least.
     public static final int TOGGLE_BUTTON_WIDTH_DEFAULT = 72;
+
     /**
      * Labels by default are made as small as possible to contain their text,
      * but we prefer to have sufficient horizontal and vertical gaps for
@@ -149,17 +156,18 @@ public final class GuiUtilities {
                                                                          10.0d,
                                                                          3.0d,
                                                                          10.0d );
+
     // To avoid cut/paste errors with resource references, make global constants
     // for the CSS theme to be used for dark vs. light backgrounds.
-    @SuppressWarnings( "nls" )
     public static final String DARK_BACKGROUND_CSS = "/css/theme-dark.css";
-    @SuppressWarnings( "nls" )
     public static final String LIGHT_BACKGROUND_CSS = "/css/theme-light.css";
+
     /**
      * Random seed array to use for consistent results on repeat uses of any
      * available distribution model. Reset if repeatable sequence isn't wanted.
      */
-    public static int[] randomSeeds;
+    public static int[] randomSeeds = null;
+
     /**
      * Reference for random number provider, to make sure there is only one
      * instance each time an application that uses this class is invoked.
@@ -171,22 +179,23 @@ public final class GuiUtilities {
     private static UniformRandomProvider randomProvider = null;
 
     /**
-     * The default constructor is disabled, as this is a static utilities
-     * class.
+     * The default constructor is disabled, as this is a static utilities class.
      */
     private GuiUtilities() {
     }
 
-    public static void addStylesheetAsJarResource( final Parent parent,
-                                                   final String jarRelativeStylesheetFilename ) {
+    public static void addStylesheetAsJarResource(
+            final Parent parent,
+            final String jarRelativeStylesheetFilename ) {
         final ObservableList< String > stylesheetFilenames
                 = parent.getStylesheets();
         addStylesheetAsJarResource( stylesheetFilenames,
                                     jarRelativeStylesheetFilename );
     }
 
-    public static void addStylesheetAsJarResource( final ObservableList< String > stylesheetFilenames,
-                                                   final String jarRelativeStylesheetFilename ) {
+    public static void addStylesheetAsJarResource(
+            final ObservableList< String > stylesheetFilenames,
+            final String jarRelativeStylesheetFilename ) {
         // If no valid style sheet file (with extension) provided, return.
         if ( ( jarRelativeStylesheetFilename == null ) || (
                 jarRelativeStylesheetFilename.length() < 5 ) ) {
@@ -211,16 +220,18 @@ public final class GuiUtilities {
         }
     }
 
-    public static void addStylesheetAsJarResource( final Scene scene,
-                                                   final String jarRelativeStylesheetFilename ) {
+    public static void addStylesheetAsJarResource(
+            final Scene scene,
+            final String jarRelativeStylesheetFilename ) {
         final ObservableList< String > stylesheetFilenames
                 = scene.getStylesheets();
         addStylesheetAsJarResource( stylesheetFilenames,
                                     jarRelativeStylesheetFilename );
     }
 
-    public static void addStylesheetsAsJarResource( final Parent parent,
-                                                    final List< String > jarRelativeStylesheetFilenames ) {
+    public static void addStylesheetsAsJarResource(
+            final Parent parent,
+            final List< String > jarRelativeStylesheetFilenames ) {
         // If no valid stylesheet file (with extension) provided, return.
         if ( ( jarRelativeStylesheetFilenames == null )
              || ( jarRelativeStylesheetFilenames.isEmpty() ) ) {
@@ -236,13 +247,12 @@ public final class GuiUtilities {
         }
     }
 
-    @SuppressWarnings( "nls" )
     public static Label getTitleLabel( final String title ) {
         final Label titleLabel = new Label( title );
 
         // NOTE: This is temporary until we figure out why the CSS style from
-        // the main stylesheet doesn't appear to be loaded when this is invoked.
-        // titleLabel.getStyleClass().add( "title-text" );
+        //  the main stylesheet doesn't appear to be loaded when this is invoked.
+        //titleLabel.getStyleClass().add( "title-text" );
         titleLabel.setStyle(
                 "-fx-font-family: 'sans-serif'; -fx-font-size: 150.0%; "
                 + "-fx-font-style: normal; -fx-font-weight: bold; "
@@ -255,7 +265,7 @@ public final class GuiUtilities {
     public static HBox getTitlePane( final Label titleLabel ) {
         final HBox titlePane
                 = LayoutFactory.makeCenteredLabeledHBox( titleLabel );
-        titlePane.setMinHeight( 32d );
+        titlePane.setMinHeight( 32.0d );
         titleLabel.prefHeightProperty().bind( titlePane.heightProperty() );
 
         return titlePane;
@@ -286,7 +296,7 @@ public final class GuiUtilities {
         svgImageLabel.setAlignment( Pos.CENTER );
         svgImageLabel.setBackground( RegionUtilities.makeRegionBackground(
                 svgColor ) );
-        svgImageLabel.setOpacity( 100d );
+        svgImageLabel.setOpacity( 100.0d );
         svgImageLabel.setMinSize( imageSize, imageSize );
         svgImageLabel.setMaxSize( imageSize, imageSize );
         svgImageLabel.setPrefSize( imageSize, imageSize );
@@ -319,7 +329,7 @@ public final class GuiUtilities {
         imagePlaceholderIconRegion.setShape( imagePlaceholder );
         imagePlaceholderIconRegion.setBackground( RegionUtilities.makeRegionBackground(
                 Color.WHITE,
-                new Insets( 8d ) ) );
+                new Insets( 8.0d ) ) );
 
         final StackPane imagePane = new StackPane();
         imagePane.getChildren().add( imageContainer );
@@ -329,7 +339,7 @@ public final class GuiUtilities {
                               imageContainerDimension );
         imagePane.setMaxSize( imageContainerDimension,
                               imageContainerDimension );
-        imagePane.setPadding( new Insets( 8d ) );
+        imagePane.setPadding( new Insets( 8.0d ) );
 
         // Create a border region that spans grid columns to avoid clipping.
         final Region borderRegion = new Region();
@@ -344,12 +354,12 @@ public final class GuiUtilities {
         // NOTE: This didn't create the expected look, at least on macOS.
         // listItemRoot.setGridLinesVisible( true );
 
-        listItemRoot.setHgap( 8d );
+        listItemRoot.setHgap( 8.0d );
 
         final ColumnConstraints col0 = new ColumnConstraints();
         final ColumnConstraints col1 = new ColumnConstraints();
         final ColumnConstraints col2 = new ColumnConstraints( Double.MIN_VALUE,
-                                                              Control.USE_COMPUTED_SIZE,
+                                                              Region.USE_COMPUTED_SIZE,
                                                               Double.MAX_VALUE );
         col2.setHgrow( Priority.ALWAYS );
         listItemRoot.getColumnConstraints().addAll( col0, col1, col2 );
@@ -474,7 +484,8 @@ public final class GuiUtilities {
                                                 resizeMarginLeft );
     }
 
-    public static Cursor getCursorForResizeTarget( final ResizeTarget resizeTarget ) {
+    public static Cursor getCursorForResizeTarget(
+            final ResizeTarget resizeTarget ) {
         Cursor cursor = Cursor.DEFAULT;
 
         switch ( resizeTarget ) {
@@ -604,9 +615,10 @@ public final class GuiUtilities {
                  : FastMath.min( resizeHeightCandidate, allowedHeight );
     }
 
-    public static void updateToggleButtonSilently( final ToggleButton toggleButton,
-                                                   final EventHandler< ActionEvent > selectionHandler,
-                                                   final boolean selected ) {
+    public static void updateToggleButtonSilently(
+            final ToggleButton toggleButton,
+            final EventHandler< ActionEvent > selectionHandler,
+            final boolean selected ) {
         // Remove any existing selection handler so we don't get infinite
         // recursion on selection change callbacks during manual updates.
         toggleButton.setOnAction( actionEvent -> {
@@ -615,15 +627,15 @@ public final class GuiUtilities {
         toggleButton.setOnAction( selectionHandler );
     }
 
-    // Converts a color to an rgba syntax that works in JavaFX 8 CSS
-    // where other syntaxes don't (but should; there are bugs in Java 8).
+    // Converts a color to an rgba syntax that works in JavaFX 8 CSS where other
+    // syntaxes don't (but should; there are bugs in Java 8).
     //
-    // Primarily, this method is needed when a color is specified with
-    // an alpha value; colors with no alpha work using every available
-    // CSS syntax, as does the default color "name" for "transparent".
+    // Primarily, this method is needed when a color is specified with an alpha
+    // value; colors with no alpha work using every available CSS syntax, as
+    // does the default color "name" for "transparent".
     //
-    // As with some other methods here, this one actually comes from
-    // FxGuiToolkit's ColorUtilities class, which we use very little of.
+    // As with some other methods here, this one actually comes from fxgui's
+    // ColorUtilities class, which we use very little of.
     public static String colorToRgba( final Color color ) {
         return "rgba(" + Double.toString( FastMath.floor(
                 color.getRed() * 255.0d ) ) + ", "
@@ -644,9 +656,9 @@ public final class GuiUtilities {
                                              final double totalWidth ) {
         final String text = textArea.getText();
 
-        final Label l = new Label( text );
-        l.setFont( textArea.getFont() );
-        l.applyCss();
+        final Label label = new Label( text );
+        label.setFont( textArea.getFont() );
+        label.applyCss();
 
         final Text t = new Text( text );
         t.setFont( textArea.getFont() );
@@ -657,7 +669,7 @@ public final class GuiUtilities {
         hl.setMinWidth( totalWidth );
         hl.setPrefWidth( totalWidth );
         hl.setMaxWidth( totalWidth );
-        hl.getChildren().add( l );
+        hl.getChildren().add( label );
         final Scene sl = new Scene( hl );
 
         final HBox ht = new HBox();
@@ -667,8 +679,8 @@ public final class GuiUtilities {
         ht.getChildren().add( t );
         final Scene st = new Scene( ht );
 
-        final double lHeight = l.prefHeight( Region.USE_COMPUTED_SIZE ) + 16d;
-        final double tHeight = t.prefHeight( Region.USE_COMPUTED_SIZE ) + 16d;
+        final double lHeight = label.prefHeight( Region.USE_COMPUTED_SIZE ) + 16.0d;
+        final double tHeight = t.prefHeight( Region.USE_COMPUTED_SIZE ) + 16.0d;
         final double finalHeight = FastMath.max( lHeight, tHeight );
 
         textArea.setMinHeight( finalHeight );
@@ -725,7 +737,7 @@ public final class GuiUtilities {
 
     /**
      * Clips the children of the specified {@link Region} to its current size.
-     * This requires attaching a change listener to the region’s layout bounds
+     * This requires attaching a change listener to the region's layout bounds
      * as JavaFX does not currently provide any built-in way to clip children.
      *
      * @param region The {@link Region} whose children to clip
@@ -760,7 +772,7 @@ public final class GuiUtilities {
         // image dimensions.
         final double fitWidthAdjusted = preserveRatio
                                         ? fitWidth
-                                        : ( ( float ) aspectRatio != 0f )
+                                        : ( ( float ) aspectRatio != 0.0f )
                                           ? ( fitWidth > 0.0d )
                                             ? fitWidth
                                             : ( fitHeight > 0.0d )
@@ -768,10 +780,10 @@ public final class GuiUtilities {
                                               : imageHeight * aspectRatio
                                           : ( fitWidth > 0.0d )
                                             ? fitWidth
-                                            : -1d;
+                                            : -1.0d;
         final double fitHeightAdjusted = preserveRatio
                                          ? fitHeight
-                                         : ( ( float ) aspectRatio != 0f )
+                                         : ( ( float ) aspectRatio != 0.0f )
                                            ? ( fitHeight > 0.0d )
                                              ? fitHeight
                                              : ( fitWidth > 0.0d )
@@ -779,7 +791,7 @@ public final class GuiUtilities {
                                                : imageWidth / aspectRatio
                                            : ( fitHeight > 0.0d )
                                              ? fitHeight
-                                             : -1d;
+                                             : -1.0d;
 
         final BackgroundSize backgroundSize = new BackgroundSize(
                 fitWidthAdjusted,
@@ -788,11 +800,12 @@ public final class GuiUtilities {
                 false,
                 true,
                 true );
-        final BackgroundImage backgroundImage = new BackgroundImage( image,
-                                                                     BackgroundRepeat.NO_REPEAT,
-                                                                     BackgroundRepeat.NO_REPEAT,
-                                                                     BackgroundPosition.CENTER,
-                                                                     backgroundSize );
+        final BackgroundImage backgroundImage = new BackgroundImage(
+                image,
+                BackgroundRepeat.NO_REPEAT,
+                BackgroundRepeat.NO_REPEAT,
+                BackgroundPosition.CENTER,
+                backgroundSize );
 
         return backgroundImage;
     }
@@ -847,7 +860,7 @@ public final class GuiUtilities {
 
         infoPane.setAlignment( Pos.CENTER );
         infoPane.getChildren().add( infoLabel );
-        infoPane.setMinHeight( 40d );
+        infoPane.setMinHeight( 40.0d );
         infoLabel.prefHeightProperty().bind( infoPane.heightProperty() );
 
         return infoPane;
@@ -916,8 +929,8 @@ public final class GuiUtilities {
         final HBox labeledChoiceBoxPane = new HBox();
         labeledChoiceBoxPane.getChildren().addAll( labelLabel, choiceBox );
         labeledChoiceBoxPane.setAlignment( Pos.CENTER_LEFT );
-        labeledChoiceBoxPane.setPadding( new Insets( 12d ) );
-        labeledChoiceBoxPane.setSpacing( 12d );
+        labeledChoiceBoxPane.setPadding( new Insets( 12.0d ) );
+        labeledChoiceBoxPane.setSpacing( 12.0d );
 
         return labeledChoiceBoxPane;
     }
@@ -938,8 +951,8 @@ public final class GuiUtilities {
         final HBox labeledComboBoxPane = new HBox();
         labeledComboBoxPane.getChildren().addAll( labelLabel, comboBox );
         labeledComboBoxPane.setAlignment( Pos.CENTER_LEFT );
-        labeledComboBoxPane.setPadding( new Insets( 12d ) );
-        labeledComboBoxPane.setSpacing( 12d );
+        labeledComboBoxPane.setPadding( new Insets( 12.0d ) );
+        labeledComboBoxPane.setSpacing( 12.0d );
 
         return labeledComboBoxPane;
     }
@@ -959,8 +972,8 @@ public final class GuiUtilities {
 
         labeledLabelPane.getChildren().addAll( labelLabel, label );
         labeledLabelPane.setAlignment( Pos.CENTER );
-        labeledLabelPane.setPadding( new Insets( 12d ) );
-        labeledLabelPane.setSpacing( 12d );
+        labeledLabelPane.setPadding( new Insets( 12.0d ) );
+        labeledLabelPane.setSpacing( 12.0d );
 
         return labeledLabelPane;
     }
@@ -982,8 +995,8 @@ public final class GuiUtilities {
 
         labeledLabelPane.getChildren().addAll( labelLabel, label );
         labeledLabelPane.setAlignment( Pos.CENTER_LEFT );
-        labeledLabelPane.setPadding( new Insets( 12d ) );
-        labeledLabelPane.setSpacing( 12d );
+        labeledLabelPane.setPadding( new Insets( 12.0d ) );
+        labeledLabelPane.setSpacing( 12.0d );
 
         return labeledLabelPane;
     }
@@ -1002,7 +1015,7 @@ public final class GuiUtilities {
         labelLabel.setLabelFor( spinner );
 
         final HBox labeledSpinnerPane = new HBox();
-        labeledSpinnerPane.setSpacing( 16d );
+        labeledSpinnerPane.setSpacing( 16.0d );
         labeledSpinnerPane.getChildren().addAll( labelLabel, spinner );
 
         return labeledSpinnerPane;
@@ -1024,8 +1037,8 @@ public final class GuiUtilities {
         final HBox labeledTextFieldPane = new HBox();
         labeledTextFieldPane.getChildren().setAll( labelLabel, textField );
         labeledTextFieldPane.setAlignment( Pos.CENTER_LEFT );
-        labeledTextFieldPane.setPadding( new Insets( 12d ) );
-        labeledTextFieldPane.setSpacing( 12d );
+        labeledTextFieldPane.setPadding( new Insets( 12.0d ) );
+        labeledTextFieldPane.setSpacing( 12.0d );
 
         return labeledTextFieldPane;
     }
@@ -1055,8 +1068,8 @@ public final class GuiUtilities {
     }
 
     public static Label getRowHeader( final String labelText ) {
-        // We enforce a style of right-justified row headers using bold
-        // italic text, and we add a colon and space for better comprehension of
+        // We enforce a style of right-justified row headers using bold italic
+        // text, and we add a colon and space for better comprehension of
         // context when setting a label as a row header vs. a column header.
         final String rowHeaderText = labelText
                                      + ControlUtilities.LABEL_DELIMITER;
@@ -1088,9 +1101,9 @@ public final class GuiUtilities {
      * option of skipping the CSS styling, as some contexts are too complex to
      * just have one setting. It assumes an initially empty text label.
      *
-     * @param applyCssStyleId Flag for whether or not to apply the CSS Style ID
-     * @param applyPadding    Flag for whether or not to apply left and right
-     *                        side padding
+     * @param applyCssStyleId Flag for whether to apply the CSS Style ID
+     * @param applyPadding    Flag for whether to apply left and right side
+     *                        padding
      * @return A Label that meets the style guidelines set forth by this library
      *         for display-only status and values
      */
@@ -1111,13 +1124,12 @@ public final class GuiUtilities {
      * just have one setting. It also optionally takes an initial text string.
      *
      * @param labelText       The text to apply to the Label
-     * @param applyCssStyleId Flag for whether or not to apply the CSS Style ID
-     * @param applyPadding    Flag for whether or not to apply left and right
-     *                        side padding
+     * @param applyCssStyleId Flag for whether to apply the CSS Style ID
+     * @param applyPadding    Flag for whether to apply left and right side
+     *                        padding
      * @return A Label that meets the style guidelines set forth by this library
      *         for display-only status and values
      */
-    @SuppressWarnings( "nls" )
     public static Label getStatusLabel( final String labelText,
                                         final boolean applyCssStyleId,
                                         final boolean applyPadding ) {
@@ -1163,10 +1175,11 @@ public final class GuiUtilities {
         } );
         contextMenu.getItems().add( copyMenuItem );
 
-        statusLabel.setOnContextMenuRequested( evt -> contextMenu.show(
-                statusLabel,
-                evt.getScreenX(),
-                evt.getScreenY() ) );
+        statusLabel.setOnContextMenuRequested(
+                evt -> contextMenu.show(
+                        statusLabel,
+                        evt.getScreenX(),
+                        evt.getScreenY() ) );
 
         return statusLabel;
     }
@@ -1189,10 +1202,10 @@ public final class GuiUtilities {
 
     public static Node getTitledBorderWrappedNode( final Node node,
                                                    final String title ) {
-        // NOTE: The etched border doesn't handle radii very smoothly, so we
-        // use the line border. A thin border is less obtrusive and distracting,
-        // but still achieves the goal of slightly setting aside groups of
-        // related GUI elements so that the user can see the workflow better.
+        // NOTE: The etched border doesn't handle radii very smoothly, so we use
+        //  the line border. A thin border is less obtrusive and distracting,
+        //  but still achieves the goal of slightly setting aside groups of
+        //  related GUI elements so that the user can see the workflow better.
         final Node titledBorderWrappedNode = Borders.wrap( node )
                                                     .lineBorder()
                                                     .color( Color.WHITE )
@@ -1246,8 +1259,9 @@ public final class GuiUtilities {
         return fxColor;
     }
 
-    public static void addStylesheetsAsJarResource( final Scene scene,
-                                                    final List< String > jarRelativeStylesheetFilenames ) {
+    public static void addStylesheetsAsJarResource(
+            final Scene scene,
+            final List< String > jarRelativeStylesheetFilenames ) {
         // If no valid stylesheet file (with extension) provided, return.
         if ( ( jarRelativeStylesheetFilenames == null )
              || ( jarRelativeStylesheetFilenames.isEmpty() ) ) {
@@ -1264,12 +1278,13 @@ public final class GuiUtilities {
     }
 
     @SuppressWarnings( "nls" )
-    public static List< String > getJarRelativeStylesheetFilenames( final SystemType systemType ) {
+    public static List< String > getJarRelativeStylesheetFilenames(
+            final SystemType systemType ) {
         // NOTE: The CSS files are copied from FxGuiToolkit as a starting point
         // and thus doesn't even begin to yet match our LAF for main Desktop.
         final List< String > jarRelativeStylesheetFilenames = new ArrayList<>();
         jarRelativeStylesheetFilenames.add( "/css/skin.css" );
-        final String fontStylesheet = SystemType.MACOS.equals( systemType )
+        final String fontStylesheet = SystemType.MACOS == systemType
                                       ? "/css/font-mac.css"
                                       : "/css/font.css";
         jarRelativeStylesheetFilenames.add( fontStylesheet );
@@ -1302,7 +1317,7 @@ public final class GuiUtilities {
 
     public static void redirectTouchEvents( final Window window ) {
         // NOTE: This is an experiment to see if this fixes the crashes on the
-        // new Touch Bars that Apple added to MacBook Pros in 2017.
+        //  new Touch Bars that Apple added to MacBook Pros in 2017.
         window.addEventFilter( TouchEvent.ANY, touchEvent -> {
             // Consume the touch event
             touchEvent.consume();
@@ -1338,10 +1353,11 @@ public final class GuiUtilities {
         } );
     }
 
-    public static void setColumnHeaderLabelForeground( final GridPane gridPane,
-                                                       final int firstColumn,
-                                                       final int lastColumn,
-                                                       final Color foregroundColor ) {
+    public static void setColumnHeaderLabelForeground(
+            final GridPane gridPane,
+            final int firstColumn,
+            final int lastColumn,
+            final Color foregroundColor ) {
         // Set the column header label foreground.
         final ObservableList< Node > nodes = gridPane.getChildren();
         for ( int columnIndex = firstColumn;
@@ -1349,20 +1365,20 @@ public final class GuiUtilities {
               columnIndex++ ) {
             final int columnHeaderNodeIndex = columnIndex;
             final Node node = nodes.get( columnHeaderNodeIndex );
-            if ( node instanceof Labeled ) {
-                final Labeled label = ( Labeled ) node;
+            if ( node instanceof final Labeled label ) {
                 label.setTextFill( foregroundColor );
             }
         }
     }
 
-    public static void setRowHeaderLabelForeground( final GridPane gridPane,
-                                                    final int firstRow,
-                                                    final int lastRow,
-                                                    final int columnHeaderIndexAdjustment,
-                                                    final int rowHeaderIndexAdjustment,
-                                                    final int numberOfColumns,
-                                                    final Color foregroundColor ) {
+    public static void setRowHeaderLabelForeground(
+            final GridPane gridPane,
+            final int firstRow,
+            final int lastRow,
+            final int columnHeaderIndexAdjustment,
+            final int rowHeaderIndexAdjustment,
+            final int numberOfColumns,
+            final Color foregroundColor ) {
         // Set the row header label foreground.
         final ObservableList< Node > nodes = gridPane.getChildren();
         for ( int rowIndex = firstRow; rowIndex <= lastRow; rowIndex++ ) {
@@ -1372,8 +1388,7 @@ public final class GuiUtilities {
                                            + rowArrayIndexAdjustment
                                            + rowHeaderIndexAdjustment;
             final Node node = nodes.get( rowHeaderNodeIndex );
-            if ( node instanceof Labeled ) {
-                final Labeled label = ( Labeled ) node;
+            if ( node instanceof final Labeled label ) {
                 label.setTextFill( foregroundColor );
             }
         }
@@ -1382,10 +1397,11 @@ public final class GuiUtilities {
     // Try to globally change the foreground theme for elements not exposed
     // in Java API calls, using our custom dark vs. light theme CSS files.
     // NOTE: For now, we assume dark and light themes only.
-    public static void setStylesheetForTheme( final Parent parent,
-                                              final Color backColor,
-                                              final String jarRelativeStylesheetFilenameDark,
-                                              final String jarRelativeStylesheetFilenameLight ) {
+    public static void setStylesheetForTheme(
+            final Parent parent,
+            final Color backColor,
+            final String jarRelativeStylesheetFilenameDark,
+            final String jarRelativeStylesheetFilenameLight ) {
         final boolean isDark = ControlUtilities.isColorDark( backColor );
         if ( isDark ) {
             replaceStylesheetAsJarResource( parent,
@@ -1399,9 +1415,10 @@ public final class GuiUtilities {
         }
     }
 
-    public static void replaceStylesheetAsJarResource( final Parent parent,
-                                                       final String jarRelativeStylesheetFilenameOld,
-                                                       final String jarRelativeStylesheetFilenameNew ) {
+    public static void replaceStylesheetAsJarResource(
+            final Parent parent,
+            final String jarRelativeStylesheetFilenameOld,
+            final String jarRelativeStylesheetFilenameNew ) {
         final ObservableList< String > stylesheetFilenames
                 = parent.getStylesheets();
         replaceStylesheetAsJarResource( stylesheetFilenames,
@@ -1409,17 +1426,19 @@ public final class GuiUtilities {
                                         jarRelativeStylesheetFilenameNew );
     }
 
-    public static void replaceStylesheetAsJarResource( final ObservableList< String > stylesheetFilenames,
-                                                       final String jarRelativeStylesheetFilenameOld,
-                                                       final String jarRelativeStylesheetFilenameNew ) {
+    public static void replaceStylesheetAsJarResource(
+            final ObservableList< String > stylesheetFilenames,
+            final String jarRelativeStylesheetFilenameOld,
+            final String jarRelativeStylesheetFilenameNew ) {
         removeStylesheetAsJarResource( stylesheetFilenames,
                                        jarRelativeStylesheetFilenameOld );
         addStylesheetAsJarResource( stylesheetFilenames,
                                     jarRelativeStylesheetFilenameNew );
     }
 
-    public static void removeStylesheetAsJarResource( final ObservableList< String > stylesheetFilenames,
-                                                      final String jarRelativeStylesheetFilename ) {
+    public static void removeStylesheetAsJarResource(
+            final ObservableList< String > stylesheetFilenames,
+            final String jarRelativeStylesheetFilename ) {
         // If no valid stylesheet file (with extension) provided, return.
         if ( ( jarRelativeStylesheetFilename == null ) || (
                 jarRelativeStylesheetFilename.length() < 5 ) ) {
@@ -1431,8 +1450,8 @@ public final class GuiUtilities {
         final String stylesheetFilename = stylesheetUrl.toExternalForm();
         try {
             // NOTE: CSS loading can be timing-sensitive to JavaFX API calls
-            // that also affect style attributes, so it might be safer to defer
-            // the CSS loading so that it is applied to a more stable GUI.
+            //  that also affect style attributes, so it might be safer to defer
+            //  the CSS loading so that it is applied to a more stable GUI.
             stylesheetFilenames.remove( stylesheetFilename );
         }
         catch ( final Exception e ) {
@@ -1440,13 +1459,14 @@ public final class GuiUtilities {
         }
     }
 
-    // Try to globally change the foreground theme for elements not exposed
-    // in Java API calls, using our custom dark vs. light theme CSS files.
+    // Try to globally change the foreground theme for elements not exposed in
+    // Java API calls, using our custom dark vs. light theme CSS files.
     // NOTE: For now, we assume dark and light themes only.
-    public static void setStylesheetForTheme( final Scene scene,
-                                              final Color backColor,
-                                              final String jarRelativeStylesheetFilenameDark,
-                                              final String jarRelativeStylesheetFilenameLight ) {
+    public static void setStylesheetForTheme(
+            final Scene scene,
+            final Color backColor,
+            final String jarRelativeStylesheetFilenameDark,
+            final String jarRelativeStylesheetFilenameLight ) {
         final boolean isDark = ControlUtilities.isColorDark( backColor );
         if ( isDark ) {
             replaceStylesheetAsJarResource( scene,
@@ -1460,9 +1480,10 @@ public final class GuiUtilities {
         }
     }
 
-    public static void replaceStylesheetAsJarResource( final Scene scene,
-                                                       final String jarRelativeStylesheetFilenameOld,
-                                                       final String jarRelativeStylesheetFilenameNew ) {
+    public static void replaceStylesheetAsJarResource(
+            final Scene scene,
+            final String jarRelativeStylesheetFilenameOld,
+            final String jarRelativeStylesheetFilenameNew ) {
         final ObservableList< String > stylesheetFilenames
                 = scene.getStylesheets();
         replaceStylesheetAsJarResource( stylesheetFilenames,
@@ -1470,9 +1491,10 @@ public final class GuiUtilities {
                                         jarRelativeStylesheetFilenameNew );
     }
 
-    public static GridPane getLabeledTextAreaPane( final String labelText,
-                                                   final TextArea textArea,
-                                                   final ClientProperties clientProperties ) {
+    public static GridPane getLabeledTextAreaPane(
+            final String labelText,
+            final TextArea textArea,
+            final ClientProperties clientProperties ) {
         final GridPane grid = LayoutFactory.makeGridPane( Pos.CENTER_LEFT,
                                                           new Insets( 0.0d,
                                                                       6.0d,
@@ -1499,12 +1521,72 @@ public final class GuiUtilities {
 
     public static void toggleStageVisible( final XStage stage ) {
         // NOTE: If the stage visibility is set to false while iconified, then
-        //  the stage enters a bad state that cannot be shown when visibility
-        //  is set to true. Setting iconified to false prior to visibility to
-        //  false prevents this issue from occurring.
+        //  the stage enters a bad state that cannot be shown when visibility is
+        //  set to true. Setting iconified to false prior to visibility to false
+        //  prevents this issue from occurring.
         if ( stage.isShowing() ) {
             stage.setIconified( false );
         }
         stage.setVisible( !stage.isShowing(), true );
+    }
+
+    /**
+     * Returns a layout pane to use as the title bar when the stage is set to
+     * the extended stage style with a provided header bar.
+     * <p>
+     * NOTE: The frame's icon and title must be reinserted for this stage style.
+     *
+     * @param jarRelativeIconFilename jar-relative filename of the frame icon
+     * @param title                   string to use as the frame title
+     * @param headerBar               header bar for extra title bar content
+     * @return a layout pane to use as the title bar in an Extended Stage
+     */
+    public static BorderPane makeTitleBar( final String jarRelativeIconFilename,
+                                           final String title,
+                                           final HeaderBar headerBar ) {
+        final BorderPane borderPane = new BorderPane();
+        fillTitleBar( borderPane, jarRelativeIconFilename, title, headerBar );
+        return borderPane;
+    }
+
+    /**
+     * Fills a Border Pane with content to use as the title bar when the stage
+     * is set to the extended stage style with a provided Header Bar.
+     * <p>
+     * NOTE: The frame's icon and title must be reinserted for this stage style.
+     *
+     * @param borderPane              the Border Pane to fill with content to
+     *                                use as the title bar for an extended stage
+     * @param jarRelativeIconFilename jar-relative filename of the frame icon
+     * @param title                   string to use as the frame title
+     * @param headerBar               header bar for extra title bar content
+     */
+    public static void fillTitleBar( final BorderPane borderPane,
+                                     final String jarRelativeIconFilename,
+                                     final String title,
+                                     final HeaderBar headerBar ) {
+        final ImageView imageView = ImageUtilities.createIcon(
+                jarRelativeIconFilename );
+        final Label label = new Label( title );
+
+        final HBox hbox = new HBox();
+        hbox.getChildren().addAll( imageView, label );
+        hbox.setAlignment( Pos.CENTER );
+        hbox.setSpacing( 12.0d );
+
+        // Make an equivalent title bar as this will replace the one normally
+        // made by the OS. Icon to the left, then the title, followed by the
+        // custom header bar for additional content now available in a stock
+        // stage. The extended style of a stage allows for custom nodes.
+        // NOTE: We add an empty region to the right, to introduce some spacing
+        //  between the header bar and the three OS-specific window min/max/exit
+        //  buttons, but note that for macOS those will be on the left, meaning
+        //  that we might want to make the layout order OS-based, although it is
+        //  probably also a good idea to have some space on the right anyway.
+        borderPane.setPadding( new Insets( 6.0d ) );
+        borderPane.setLeft( hbox );
+        headerBar.setMinWidth( 120.0d );
+        borderPane.setCenter( headerBar );
+        borderPane.setRight( new Region() );
     }
 }

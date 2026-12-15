@@ -41,6 +41,9 @@ import javafx.scene.Node;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
+import javafx.scene.layout.HeaderBar;
+import javafx.scene.paint.Color;
+import javafx.stage.StageStyle;
 
 public final class MeasurementUnitsStage extends XStage {
 
@@ -68,7 +71,9 @@ public final class MeasurementUnitsStage extends XStage {
                                   final ProductBranding productBranding,
                                   final ClientProperties pClientProperties ) {
         // Always call the superclass constructor first!
-        super( MEASUREMENT_UNITS_FRAME_TITLE_DEFAULT,
+        // NOTE: The window key prefix is bumped whenever default size changes.
+        super( StageStyle.EXTENDED,
+               MEASUREMENT_UNITS_FRAME_TITLE_DEFAULT,
                "measurementUnits1",
                productBranding,
                pClientProperties );
@@ -90,20 +95,30 @@ public final class MeasurementUnitsStage extends XStage {
                             final boolean needMassUnits,
                             final boolean needTemperatureUnits,
                             final boolean needPressureUnits ) {
-        // Build the Header Bar for this Stage.
-        headerBar = new MeasurementUnitsHeaderBar( clientProperties, actions );
-
-        // Have the superclass initialize the standard content.
-        initStage( "/com/led24/icons/RulerCorner16.png",
+        // Have the superclass initialize its content.
+        initStage( "/icons/led24/RulerCorner16.png",
                    MEASUREMENT_UNITS_FRAME_WIDTH_DEFAULT,
                    MEASUREMENT_UNITS_FRAME_HEIGHT_DEFAULT,
                    false );
 
-        // Set the Header Bar to the top of the window in place of the OS-level
-        // header bar. Do this last so that both root and scene are available,
-        _root.setTop( headerBar );
-
         // TODO: Cache and handle the flags for which optional units to include.
+    }
+
+    // Add the Header Bar for this Extended Stage.
+    @Override
+    public HeaderBar loadHeaderBar() {
+        // Build the Header Bar for this Extended Stage.
+        headerBar = new MeasurementUnitsHeaderBar( clientProperties, actions );
+
+        // Return the Header Bar so the superclass can use it.
+        return headerBar;
+    }
+
+    // Load the relevant actions for this Stage.
+    @Override
+    protected void loadActions() {
+        // Make all the actions.
+        actions = new MeasurementUnitsActions( clientProperties );
     }
 
     // Add all the relevant action handlers.
@@ -113,12 +128,12 @@ public final class MeasurementUnitsStage extends XStage {
         actions.resetAction.setEventHandler( evt -> doReset() );
     }
 
-    // Add the Tool Bar's event listeners.
+    // Add the Header Bar's event listeners.
     // TODO: Use appropriate methodology to add an action linked to both the
-    //  toolbar buttons and their associated menu items, so that when one is
+    //  Header Bar buttons and their associated menu items, so that when one is
     //  disabled the other is as well. Is this already true of what we do?
     @Override
-    protected void addToolBarListeners() {
+    protected void addHeaderBarListeners() {
         // Detect the ENTER key while the Reset Button has focus, and use it to
         // trigger its action (standard expected behavior).
         headerBar.resetButton.setOnKeyReleased( keyEvent -> {
@@ -128,18 +143,10 @@ public final class MeasurementUnitsStage extends XStage {
                 // Trigger the Reset action.
                 doReset();
 
-                // Consume the ENTER key so it doesn't get processed
-                // twice.
+                // Consume the ENTER key so it doesn't get processed twice.
                 keyEvent.consume();
             }
         } );
-    }
-
-    // Load the relevant actions for this Stage.
-    @Override
-    protected void loadActions() {
-        // Make all the actions.
-        actions = new MeasurementUnitsActions( clientProperties );
     }
 
     @Override
@@ -158,7 +165,18 @@ public final class MeasurementUnitsStage extends XStage {
         measurementUnitsPane.reset();
     }
 
-    protected void doReset() {
+    @Override
+    public void setForegroundFromBackground( final Color backColor ) {
+        // Take care of general styling first, as that also loads shared
+        // variables.
+        // NOTE: In the extended stage context, this includes the title bar.
+        super.setForegroundFromBackground( backColor );
+
+        // Forward this method to the Measurement Units Pane.
+        measurementUnitsPane.setForegroundFromBackground( backColor );
+    }
+
+    private void doReset() {
         reset();
     }
 

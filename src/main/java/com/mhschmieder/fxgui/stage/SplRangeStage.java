@@ -42,13 +42,17 @@ import javafx.scene.control.ToolBar;
 public final class SplRangeStage extends XStage {
 
     public static final String SPL_RANGE_FRAME_TITLE_DEFAULT
-            = "Sound Field SPL Range"; //$NON-NLS-1$
+            = "Sound Field SPL Range";
+
     // Flag for whether to allow extended SPL Range values.
     private final boolean useExtendedRange;
+
     // Declare the actions.
     public SimulationActions simulationActions;
+
     // Declare the main tool bar.
     public PredictToolBar toolBar;
+
     // Declare the main content pane.
     public SplRangePane splRangePane;
 

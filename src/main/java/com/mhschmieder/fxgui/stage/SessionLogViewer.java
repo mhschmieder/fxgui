@@ -51,17 +51,23 @@ public class SessionLogViewer extends XStage {
 
     public static final String SESSION_LOG_VIEWER_TITLE_DEFAULT
             = " - Session Log Viewer";
+
     // Declare a string to hold the filename for this Session Log File Cache.
     private final String _sessionLogFilename;
+
     // Declare the main tool bar.
     public SessionLogViewerToolBar _toolBar;
+
     // Declare a text area for displaying the Session Log.
     protected TextArea _sessionLogTextArea;
 
     public SessionLogViewer( final String sessionLogFilename,
                              final ProductBranding productBranding,
                              final ClientProperties pClientProperties ) {
-        this( sessionLogFilename, productBranding, pClientProperties, true );
+        this( sessionLogFilename,
+              productBranding,
+              pClientProperties,
+              true );
     }
 
     public SessionLogViewer( final String sessionLogFilename,
@@ -128,22 +134,26 @@ public class SessionLogViewer extends XStage {
     }
 
     // Add the Tool Bar's event listeners.
-    // TODO: Use appropriate methodology to add an action linked to both
-    //  the toolbar buttons and their associated menu items, so that when one
-    //  is disabled the other is as well. Is this already true of what we do?
+    // TODO: Use appropriate methodology to add an action linked to both the
+    //  toolbar buttons and their associated menu items, so that when one is
+    //  disabled the other is as well. Is this already true of what we do?
     @Override
     protected final void addToolBarListeners() {
         // Load the event handler for the File Export Session Log Button.
-        _toolBar._fileActionButtons._fileExportSessionLogButton.setOnAction( evt -> doExportSessionLog() );
+        _toolBar._fileActionButtons._fileExportSessionLogButton.setOnAction(
+                evt -> doExportSessionLog() );
 
         // Load the event handler for the File Page Setup Button.
-        _toolBar._fileActionButtons._filePrintButton.setOnAction( evt -> doPageSetup() );
+        _toolBar._fileActionButtons._filePrintButton.setOnAction(
+                evt -> doPageSetup() );
 
         // Load the event handler for the File Print Button.
-        _toolBar._fileActionButtons._filePrintButton.setOnAction( evt -> doPrint() );
+        _toolBar._fileActionButtons._filePrintButton.setOnAction(
+                evt -> doPrint() );
 
         // Load the event handler for the Wrap Text Toggle Button.
-        _toolBar._textFormattingButtons._wrapTextButton.setOnAction( evt -> doWrapTextMode() );
+        _toolBar._textFormattingButtons._wrapTextButton.setOnAction(
+                evt -> doWrapTextMode() );
 
         // Load the event handler for the New Session Log Button.
         _toolBar._sessionLogNewUpdateButtons._newSessionLogButton.setOnAction(
@@ -187,7 +197,8 @@ public class SessionLogViewer extends XStage {
 
         // Detect the ENTER key while the File Print Button has focus, and use
         // it to trigger its action (standard expected behavior).
-        _toolBar._fileActionButtons._filePrintButton.setOnKeyReleased( keyEvent -> {
+        _toolBar._fileActionButtons._filePrintButton.setOnKeyReleased(
+                keyEvent -> {
             final KeyCombination keyCombo
                     = new KeyCodeCombination( KeyCode.ENTER );
             if ( keyCombo.match( keyEvent ) ) {
@@ -320,8 +331,8 @@ public class SessionLogViewer extends XStage {
         // Instantiate and return the custom Content Node.
         _sessionLogTextArea = new TextArea();
         _sessionLogTextArea.setEditable( false );
-        _sessionLogTextArea.setPrefWidth( 740d );
-        _sessionLogTextArea.setPrefHeight( 320d );
+        _sessionLogTextArea.setPrefWidth( 740.0d );
+        _sessionLogTextArea.setPrefHeight( 320.0d );
         _sessionLogTextArea.autosize();
 
         ControlUtilities.setTextAreaProperties( _sessionLogTextArea,
@@ -331,8 +342,8 @@ public class SessionLogViewer extends XStage {
         // NOTE: Translucency throws exceptions on Linux and Windows 8.1, but
         // we don't want to penalize all Windows users and Windows 8.1 has other
         // issues such as incorrect image width, so we only disable for Linux.
-        if ( !SystemType.LINUX.equals( clientProperties.systemType ) ) {
-            _sessionLogTextArea.setOpacity( 0.92125d );
+        if ( clientProperties.systemType != SystemType.LINUX ) {
+            _sessionLogTextArea.setOpacity( 0.921_25d );
         }
 
         final BorderPane contentPane = new BorderPane();

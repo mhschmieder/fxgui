@@ -31,7 +31,7 @@
 package com.mhschmieder.fxgui.stage;
 
 import com.mhschmieder.fxcontrols.action.ProjectPropertiesActions;
-import com.mhschmieder.fxcontrols.control.ProjectPropertiesToolBar;
+import com.mhschmieder.fxgui.layout.ProjectPropertiesHeaderBar;
 import com.mhschmieder.fxcontrols.model.ProjectProperties;
 import com.mhschmieder.fxgui.layout.ProjectPropertiesPane;
 import com.mhschmieder.jcommons.branding.ProductBranding;
@@ -40,11 +40,12 @@ import com.mhschmieder.jcommons.util.ClientProperties;
 import java.util.Locale;
 
 import javafx.scene.Node;
-import javafx.scene.control.ToolBar;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
+import javafx.scene.layout.HeaderBar;
 import javafx.scene.paint.Color;
+import javafx.stage.StageStyle;
 
 public final class ProjectPropertiesEditor extends XStage {
 
@@ -53,12 +54,16 @@ public final class ProjectPropertiesEditor extends XStage {
             = 590.0d;
     private static final double PROJECT_PROPERTIES_EDITOR_HEIGHT_DEFAULT
             = 400.0d;
+
     // Declare the actions.
     public ProjectPropertiesActions actions;
-    // Declare the main tool bar.
-    public ProjectPropertiesToolBar toolBar;
+
+    // Declare the main Header Bar.
+    public ProjectPropertiesHeaderBar headerBar;
+
     // Declare the main content pane.
     public ProjectPropertiesPane projectPropertiesPane;
+
     // Cache the Project Category for reference during label creation.
     protected String projectCategory;
 
@@ -67,7 +72,8 @@ public final class ProjectPropertiesEditor extends XStage {
                                     final ClientProperties pClientProperties ) {
         // Always call the superclass constructor first!
         // NOTE: The window key prefix is bumped whenever default size changes.
-        super( pProjectCategory + " Properties",
+        super( StageStyle.EXTENDED,
+               pProjectCategory + " Properties",
                pProjectCategory.toLowerCase( Locale.US ) + "Properties3",
                true,
                true,
@@ -84,40 +90,48 @@ public final class ProjectPropertiesEditor extends XStage {
         }
     }
 
-    protected void initStage( final boolean resizable ) {
-        // First have the superclass initialize its content.
+    private void initStage( final boolean resizable ) {
+        // Have the superclass initialize its content.
         initStage( "/icons/everaldo/PackageEditors16.png",
                    PROJECT_PROPERTIES_EDITOR_WIDTH_DEFAULT,
                    PROJECT_PROPERTIES_EDITOR_HEIGHT_DEFAULT,
                    resizable );
     }
 
+    // Add the Header Bar for this Extended Stage.
     @Override
-    public void setForegroundFromBackground( final Color backColor ) {
-        // Take care of general styling first, as that also loads shared
-        // variables.
-        super.setForegroundFromBackground( backColor );
+    public HeaderBar loadHeaderBar() {
+        // Build the Header Bar for this Extended Stage.
+        headerBar = new ProjectPropertiesHeaderBar( clientProperties, actions );
 
-        // Forward this method to the Project Properties Pane.
-        projectPropertiesPane.setForegroundFromBackground( backColor );
+        // Return the Header Bar so the superclass can use it.
+        return headerBar;
     }
 
-    // Add all of the relevant action handlers.
+    // Load the relevant actions for this Stage.
+    @Override
+    protected void loadActions() {
+        // Make all the actions.
+        actions = new ProjectPropertiesActions( projectCategory,
+                                                clientProperties );
+    }
+
+    // Add all the relevant action handlers.
     @Override
     protected void addActionHandlers() {
         // Load the action handler for the "Reset" action.
         actions.resetAction.setEventHandler( evt -> doReset() );
     }
 
-    // Add the Tool Bar's event listeners.
-    // TODO: Use appropriate methodology to add an action linked to both
-    //  the toolbar buttons and their associated menu items, so that when one
-    //  is disabled the other is as well. Is this already true of what we do?
+    // Add the Header Bar's event listeners.
+    // TODO: Use appropriate methodology to add an action linked to both the
+    //  Header Bar buttons and their associated menu items, so that when one is
+    //  disabled the other is as well. Is this already true of what we do?
     @Override
-    protected void addToolBarListeners() {
+    protected void addHeaderBarListeners() {
         // Detect the ENTER key while the Reset Button has focus, and use it to
         // trigger its action (standard expected behavior).
-        toolBar.resetButton.setOnKeyReleased( keyEvent -> {
+        headerBar.resetButton.setOnKeyReleased( keyEvent -> {
             final KeyCombination keyCombo
                     = new KeyCodeCombination( KeyCode.ENTER );
             if ( keyCombo.match( keyEvent ) ) {
@@ -128,24 +142,6 @@ public final class ProjectPropertiesEditor extends XStage {
                 keyEvent.consume();
             }
         } );
-    }
-
-    // Add the Tool Bar for this Stage.
-    @Override
-    public ToolBar loadToolBar() {
-        // Build the Tool Bar for this Stage.
-        toolBar = new ProjectPropertiesToolBar( clientProperties, actions );
-
-        // Return the Tool Bar so the superclass can use it.
-        return toolBar;
-    }
-
-    // Load the relevant actions for this Stage.
-    @Override
-    protected void loadActions() {
-        // Make all of the actions.
-        actions = new ProjectPropertiesActions( projectCategory,
-                                                clientProperties );
     }
 
     @Override
@@ -164,12 +160,22 @@ public final class ProjectPropertiesEditor extends XStage {
     }
 
     @Override
+    public void setForegroundFromBackground( final Color backColor ) {
+        // Take care of general styling first, as that also loads shared
+        // variables.
+        super.setForegroundFromBackground( backColor );
+
+        // Forward this method to the Project Properties Pane.
+        projectPropertiesPane.setForegroundFromBackground( backColor );
+    }
+
+    @Override
     public void updateView() {
         // Forward this reference to the Project Properties Pane.
         projectPropertiesPane.updateView();
     }
 
-    protected void doReset() {
+    private void doReset() {
         reset();
     }
 
@@ -180,7 +186,7 @@ public final class ProjectPropertiesEditor extends XStage {
      *
      * @param pProjectTypeLabel the custom text to use for Project Type
      */
-    public final void setProjectTypeLabel( final String pProjectTypeLabel ) {
+    public void setProjectTypeLabel( final String pProjectTypeLabel ) {
         // Forward this method to the Project Properties Pane.
         projectPropertiesPane.setProjectTypeLabel( pProjectTypeLabel );
     }
@@ -192,7 +198,7 @@ public final class ProjectPropertiesEditor extends XStage {
      *
      * @param pProjectLocationLabel the custom text to use for Project Location
      */
-    public final void setProjectLocationLabel( final String pProjectLocationLabel ) {
+    public void setProjectLocationLabel( final String pProjectLocationLabel ) {
         // Forward this method to the Project Properties Pane.
         projectPropertiesPane.setProjectLocationLabel( pProjectLocationLabel );
     }
@@ -204,19 +210,20 @@ public final class ProjectPropertiesEditor extends XStage {
      *
      * @param pProjectAuthorLabel the custom text to use for Project Author
      */
-    public final void setProjectAuthorLabel( final String pProjectAuthorLabel ) {
+    public void setProjectAuthorLabel( final String pProjectAuthorLabel ) {
         // Forward this method to the Project Properties Pane.
         projectPropertiesPane.setProjectAuthorLabel( pProjectAuthorLabel );
     }
 
-    public final ProjectProperties getProjectProperties() {
+    public ProjectProperties getProjectProperties() {
         // Forward this method to the Project Properties Pane.
         return projectPropertiesPane.getProjectProperties();
     }
 
     // Set and propagate the Project Properties reference.
     // NOTE: This should be done only once, to avoid breaking bindings.
-    public void setProjectProperties( final ProjectProperties pProjectProperties ) {
+    public void setProjectProperties(
+            final ProjectProperties pProjectProperties ) {
         // Forward this reference to the Project Properties Pane.
         projectPropertiesPane.setProjectProperties( pProjectProperties );
     }

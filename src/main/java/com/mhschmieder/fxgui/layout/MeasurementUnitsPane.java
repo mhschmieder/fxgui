@@ -34,6 +34,8 @@ import com.mhschmieder.fxcontrols.control.ControlFactory;
 import com.mhschmieder.fxcontrols.control.ControlUtilities;
 import com.mhschmieder.fxcontrols.control.XComboBox;
 import com.mhschmieder.fxcontrols.model.MeasurementUnitProperties;
+import com.mhschmieder.fxcontrols.util.RegionUtilities;
+import com.mhschmieder.fxgraphics.paint.ForegroundManager;
 import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.measure.DensityUnit;
 import com.mhschmieder.jphysics.measure.DistanceUnit;
@@ -45,10 +47,13 @@ import javafx.beans.binding.StringBinding;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
+import javafx.scene.layout.Background;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 
-public final class MeasurementUnitsPane extends VBox {
+public final class MeasurementUnitsPane extends VBox implements
+                                                     ForegroundManager {
 
     protected XComboBox< DistanceUnit > distanceUnitSelector;
     // protected XComboBox< AngleUnit > angleUnitSelector;
@@ -139,7 +144,7 @@ public final class MeasurementUnitsPane extends VBox {
         getChildren().addAll( gridPane );
 
         setAlignment( Pos.CENTER );
-        setPadding( new Insets( 16 ) );
+        setPadding( new Insets( 16.0d ) );
 
         // Ensure that stacked components are all the same width.
         distanceUnitSelector.setMinWidth( 120.0d );
@@ -361,5 +366,13 @@ public final class MeasurementUnitsPane extends VBox {
                                                                     .label();
                                 }
                             } );
+    }
+
+    @Override
+    public void setForegroundFromBackground( final Color backColor ) {
+        // Set the new Background first, so it sets context for CSS derivations.
+        final Background background = RegionUtilities.makeRegionBackground(
+                backColor );
+        setBackground( background );
     }
 }

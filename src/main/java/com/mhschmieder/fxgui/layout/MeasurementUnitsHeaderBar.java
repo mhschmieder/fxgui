@@ -34,11 +34,9 @@ import com.mhschmieder.fxcontrols.action.MeasurementUnitsActions;
 import com.mhschmieder.fxcontrols.control.LabeledControlFactory;
 import com.mhschmieder.jcommons.util.ClientProperties;
 
+import javafx.geometry.Insets;
 import javafx.scene.control.Button;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.HeaderBar;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
 
 public class MeasurementUnitsHeaderBar extends HeaderBar {
 
@@ -64,14 +62,19 @@ public class MeasurementUnitsHeaderBar extends HeaderBar {
             final ClientProperties pClientProperties,
             final MeasurementUnitsActions measurementUnitsActions ) {
         // Make the nodes for the Header Bar.
+        // NOTE: If more nodes are needed, put them in a BorderPane or HBox.
         resetButton = LabeledControlFactory.getResetButton(
                 pClientProperties,
                 measurementUnitsActions.resetAction );
+        final double buttonWidth = 96.0d;
+        resetButton.setMinWidth( buttonWidth );
+        resetButton.setMaxWidth( buttonWidth );
+        resetButton.setPrefWidth( buttonWidth );
 
-        final Region spacer = new Region();
-        HBox.setHgrow( spacer, Priority.ALWAYS );
-
-        // Add all the nodes to the Header Bar.
-        getChildren().addAll( spacer, resetButton );
+        // NOTE: Don't provide vertical margins as this will be used in a frame
+        //  title bar that probably already has its own margins in place.
+        setMargin( resetButton, new Insets(
+                0.0d, 6.0d, 0.0d, 6.0d ) );
+        setCenter( resetButton );
     }
 }

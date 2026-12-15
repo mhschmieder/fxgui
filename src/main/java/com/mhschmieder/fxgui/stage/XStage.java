@@ -74,6 +74,7 @@ import javafx.scene.control.ToolBar;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HeaderBar;
 import javafx.scene.paint.Color;
 import javafx.scene.web.WebEngine;
 import javafx.stage.Modality;
@@ -92,75 +93,102 @@ public abstract class XStage extends Stage
 
     // To avoid cut/paste errors with resource references, make global constants
     // for the CSS theme to be used for dark vs. light backgrounds.
-    @SuppressWarnings( "nls" )
     public static final String DARK_BACKGROUND_CSS = "/css/theme-dark.css";
-    @SuppressWarnings( "nls" )
     public static final String LIGHT_BACKGROUND_CSS = "/css/theme-light.css";
 
-    private static final int TOOL_BAR_HEIGHT = 40;
+    private static final double TOOL_BAR_HEIGHT = 40.0d;
+
     // Declare a Window Manager to act as a container for all window references.
     public final WindowManager _windowManager;
+
     // Declare a Print Manager so that all print functionality is usable
     // anywhere.
     public final PrintManager printManager;
+
     /**
      * Cache the Client Properties (System Type, Locale, etc.).
      */
     public final ClientProperties clientProperties;
+
     // Cache the pop-up window owner for warning/error dialogs, pop-ups, etc.
     protected final Window _popupOwner;
+
     // Cache a reference to the product branding information.
     protected final ProductBranding _productBranding;
+
     // Declare a flag for whether this window is its own frame title manager.
     private final boolean _frameTitleManager;
+
     // Cache the window key prefix that is used for window layout preferences.
     private final String _windowKeyPrefix;
+
     // Declare flag for whether this window shows the dirty flag.
     private final boolean _showDirtyFlag;
+
     // Declare a cache for most recently used files.
     public LinkedList< String > _mruFilenameCache;
+
     // Declare a root pane for centering the main content pane.
     protected BorderPane _root;
+
     // Declare a main Content Node for clients and derived classes to fill.
     protected Node _content;
+
     // Cache a default title that is unique to each usage.
     protected StringBuilder _defaultTitle;
+
     // Cache a default window size that is unique to each usage.
     protected Dimension2D _defaultWindowSize;
+
     // Cache a preferred window size that is unique to each usage.
     protected Dimension2D _preferredWindowSize;
+
     // Flag for whether this window is exempt from handling Full Screen Mode.
     protected boolean _fullScreenModeExempt;
+
     // Declare a file object to hold the most recent directory used in a file
     // chooser.
     protected File _defaultDirectory;
+
     // Declare a reference to the optional MRU File actions.
     protected MruFileActions _mruFileActions;
+
     // Maintain a Scene Node reference for Image Graphics Export actions.
     protected Node _rasterGraphicsExportSource;
+
     // Maintain a Scene Node reference for Vector Graphics Export actions.
     protected Node _vectorGraphicsExportSource;
+
     // Declare file options for the various file modes and actions.
     protected RasterGraphicsExportOptions _rasterGraphicsExportOptions;
     protected VectorGraphicsExportOptions _vectorGraphicsExportOptions;
+
     // The Graphics Category, when relevant, cuts across all graphics file
     // actions.
     protected String graphicsCategory;
+
     // Number format cache used for locale-specific number formatting.
     protected NumberFormat _numberFormat;
+
     // Percent format cache used for locale-specific percent formatting.
     protected NumberFormat _percentFormat;
+
     // Number format cache used for locale-specific angle formatting.
     protected NumberFormat _angleFormat;
+
     // Number format cache used for locale-specific number parsing.
     protected NumberFormat _numberParse;
+
     // Percent format cache used for locale-specific percent parsing.
     protected NumberFormat _percentParse;
+
     // Declare a flag for whether this window supports Rendered Graphics
     // Export.
     protected boolean _supportsRenderedGraphicsExport;
+
     // Declare an action pane for clients and derived classes to fill.
     private BorderPane _actionPane;
+
     // Declare a project number for assigning unique default names on File->New.
     private int projectNumber;
 
@@ -169,6 +197,24 @@ public abstract class XStage extends Stage
               "",
               new ProductBranding(),
               GlobalUtilities.makeClientProperties() );
+    }
+
+    // NOTE: Special new constructor for passing custom stage style; restructure
+    //  the other constructors for fewer variants and modify downstream uses.
+    public XStage( final StageStyle stageStyle,
+                   final String title,
+                   final String windowKeyPrefix,
+                   final ProductBranding productBranding,
+                   final ClientProperties pClientProperties ) {
+        this( stageStyle,
+              Modality.NONE,
+              title,
+              windowKeyPrefix,
+              false,
+              false,
+              false,
+              productBranding,
+              pClientProperties );
     }
 
     public XStage( final String title,
@@ -184,6 +230,23 @@ public abstract class XStage extends Stage
     }
 
     public XStage( final String title,
+                   final String windowKeyPrefix,
+                   final boolean showDirtyFlag,
+                   final boolean frameTitleManager,
+                   final ProductBranding productBranding,
+                   final ClientProperties pClientProperties ) {
+        final StageStyle stageStyle = StageStyle.DECORATED;
+        this( stageStyle,
+              title,
+              windowKeyPrefix,
+              showDirtyFlag,
+              frameTitleManager,
+              productBranding,
+              pClientProperties );
+    }
+
+    public XStage( final StageStyle stageStyle,
+                   final String title,
                    final String windowKeyPrefix,
                    final boolean showDirtyFlag,
                    final boolean frameTitleManager,
@@ -220,18 +283,56 @@ public abstract class XStage extends Stage
                    final String windowKeyPrefix,
                    final boolean showDirtyFlag,
                    final boolean frameTitleManager,
+                   final ProductBranding productBranding,
+                   final ClientProperties pClientProperties ) {
+        this( modality,
+              title,
+              windowKeyPrefix,
+              showDirtyFlag,
+              frameTitleManager,
+              false,
+              productBranding,
+              pClientProperties );
+    }
+
+    public XStage( final Modality modality,
+                   final String title,
+                   final String windowKeyPrefix,
+                   final boolean showDirtyFlag,
+                   final boolean frameTitleManager,
                    final boolean supportsRenderedGraphicsExport,
                    final ProductBranding productBranding,
                    final ClientProperties pClientProperties ) {
         // Always call the superclass constructor first!
-        // NOTE: The commented-out example code shows how to remove the
-        //  minimize and maximize buttons on the Mac. It isn't possible to just
-        //  remove the maximize button, nor is there a callback to ignore,
-        //  and as
-        //  we need the minimize button, this code is disabled for now.
-        // super( SystemType.MACOS.equals( sessionContext.systemType ) ?
-        // StageStyle.UTILITY : StageStyle.DECORATED );
-        super( StageStyle.DECORATED );
+        // NOTE: The commented-out example code shows how to remove the minimize
+        //  and maximize buttons on the Mac. It isn't possible to just remove
+        //  the maximize button, nor is there a callback to ignore, and as we
+        //  need the minimize button, this code is disabled for now.
+        //final StageStyle stageStyle = SystemType.MACOS.equals(
+        //sessionContext.systemType ) ? StageStyle.UTILITY : StageStyle.DECORATED;
+        final StageStyle stageStyle = StageStyle.DECORATED;
+        this( stageStyle,
+              modality,
+              title,
+              windowKeyPrefix,
+              showDirtyFlag,
+              frameTitleManager,
+              supportsRenderedGraphicsExport,
+              productBranding,
+              pClientProperties );
+    }
+
+    public XStage( final StageStyle stageStyle,
+                   final Modality modality,
+                   final String title,
+                   final String windowKeyPrefix,
+                   final boolean showDirtyFlag,
+                   final boolean frameTitleManager,
+                   final boolean supportsRenderedGraphicsExport,
+                   final ProductBranding productBranding,
+                   final ClientProperties pClientProperties ) {
+        // Always call the superclass constructor first!
+        super( stageStyle );
 
         // Initialize the Modality as soon as possible (API contract).
         initModality( modality );
@@ -241,7 +342,7 @@ public abstract class XStage extends Stage
         // necessary. We will manage our windows directly instead.
         // NOTE: This also blocks the "red circle" window closing button on
         //  macOS, as we have to back this out for now.
-        // setOnCloseRequest( evt -> evt.consume() );
+        //setOnCloseRequest( evt -> evt.consume() );
 
         _defaultTitle = new StringBuilder( title );
         _windowKeyPrefix = windowKeyPrefix;
@@ -269,23 +370,6 @@ public abstract class XStage extends Stage
         // available as early as possible. User Preferences might need to
         // access Page Setup, for instance.
         printManager = new PrintManager( this );
-    }
-
-    public XStage( final Modality modality,
-                   final String title,
-                   final String windowKeyPrefix,
-                   final boolean showDirtyFlag,
-                   final boolean frameTitleManager,
-                   final ProductBranding productBranding,
-                   final ClientProperties pClientProperties ) {
-        this( modality,
-              title,
-              windowKeyPrefix,
-              showDirtyFlag,
-              frameTitleManager,
-              false,
-              productBranding,
-              pClientProperties );
     }
 
     /**
@@ -848,7 +932,7 @@ public abstract class XStage extends Stage
         // The Mac handles window-associated documents and modification markers
         // differently from Windows and other OS's.
         // TODO: Port this logic to JavaFX, if possible.
-        if ( SystemType.MACOS.equals( clientProperties.systemType ) ) {
+        if ( clientProperties.systemType == SystemType.MACOS ) {
             // final JRootPane rootPane = getRootPane();
             // rootPane.putClientProperty( "Window.documentFile", documentFile
             // );
@@ -860,7 +944,7 @@ public abstract class XStage extends Stage
     @Override
     public final void setIcon( final String jarRelativeIconFilename ) {
         // NOTE: It is traditional to not use title bar icons on the Mac.
-        if ( SystemType.MACOS.equals( clientProperties.systemType ) ) {
+        if ( clientProperties.systemType == SystemType.MACOS ) {
             return;
         }
 
@@ -1121,7 +1205,7 @@ public abstract class XStage extends Stage
     }
 
     // This method enforces a certain consistent layout strategy at the
-    // outer-most level of stages, with the idea that every stage has a centered
+    // outermost level of stages, with the idea that every stage has a centered
     // primary content node that is separate from standard stuff like window
     // decorators, menu bars, tool bars, and action button bars.
     public final void setContent( final Node content ) {
@@ -1137,9 +1221,8 @@ public abstract class XStage extends Stage
     }
 
     // This is the main Stage initializer.
-    // NOTE It is the responsibility of the subclasses to invoke this method,
-    //  as it needs to happen after basic initialization is completed and as
-    //  this
+    // NOTE It is the responsibility of the subclasses to invoke this method, as
+    //  it needs to happen after basic initialization is completed and as this
     //  avoids complicated parameter lists.
     // NOTE: This is declared "final" to reduce the chance of accidentally
     //  overriding it and losing the contracted behavior in a subclass.
@@ -1185,11 +1268,11 @@ public abstract class XStage extends Stage
                                        defaultHeight,
                                        resizable );
 
-        // Load all of the relevant actions, if any are declared for this Stage.
+        // Load all the relevant actions, if any are declared for this Stage.
         loadActions();
 
-        // Load and set the Action Pane, if valid.
-        final MenuBar menuBar = loadActionPane();
+        // Load and set the Action Pane, and return the Main Menu Bar if valid.
+        final MenuBar menuBar = loadActionPane( jarRelativeIconFilename );
 
         // Load and set the main Content Node, if valid.
         final Node content = loadContent();
@@ -1202,31 +1285,31 @@ public abstract class XStage extends Stage
 
         // Make sure to limit the minimum possible window size during dragging.
         // NOTE: Non-resizable windows should have smaller minimum height and
-        // width, as they likely are small windows and we don't want to force
-        // unnecessary empty space.
+        //  width, as they likely are small windows and we don't want to force
+        //  unnecessary empty space.
         setMinWidth( resizable
-                     ? 400d
-                     : 300d );
+                     ? 400.0d
+                     : 300.0d );
         setMinHeight( resizable
-                      ? 400d
-                      : 200d );
+                      ? 400.0d
+                      : 200.0d );
 
-        // Load all of the secondary Windows associated with this Stage.
+        // Load all the secondary Windows associated with this Stage.
         loadAllWindows();
 
-        // Add all of the listeners associated with common functionality.
+        // Add all the listeners associated with common functionality.
         addAllListeners();
 
         // Prepare the Stage and its subsidiary Windows for user input.
         // NOTE: This also sets the menu bar on the Mac, which we do last as it
-        // rebuilds the GUI and can cause problems with menu icon image loading
-        // if done too soon.
+        //  rebuilds the GUI and can cause problems with menu icon image loading
+        //  if done too soon.
         prepareForInput( menuBar );
     }
 
-    // Add all of the event listeners and handlers associated with common
+    // Add all the event listeners and handlers associated with common
     // functionality.
-    private final void addAllListeners() {
+    private void addAllListeners() {
         // Add callback handlers for relevant actions.
         addActionHandlers();
 
@@ -1235,6 +1318,9 @@ public abstract class XStage extends Stage
 
         // Add the Context Pop-Up Menu event listeners.
         addContextMenuListeners();
+
+        // Initialize the Header Bar event listeners for extended stages.
+        addHeaderBarListeners();
 
         // Initialize the Tool Bar event listeners.
         addToolBarListeners();
@@ -1255,7 +1341,12 @@ public abstract class XStage extends Stage
     protected void addContextMenuListeners() {
     }
 
-    // Tool bars are not required for stages, so this method is not declared
+    // Header Bars are only relevant to extended stages, so this method is not
+    // declared abstract but is instead given a default no-op implementation.
+    protected void addHeaderBarListeners() {
+    }
+
+    // Tool Bars are not required for stages, so this method is not declared
     // abstract but is instead given a default no-op implementation.
     protected void addToolBarListeners() {
     }
@@ -1298,38 +1389,61 @@ public abstract class XStage extends Stage
         _mruFilenameCache = new LinkedList<>();
     }
 
-    protected MenuBar loadActionPane() {
+    protected MenuBar loadActionPane( final String jarRelativeIconFilename ) {
         // The Action Pane is a way of combining the Menu Bar and Tool Bar in a
         // way that avoids gaps or stretching height beyond preferred height.
         _actionPane = new BorderPane();
 
-        // Load and set the Menu Bar, if present.
-        final MenuBar menuBar = loadMenuBar();
-        if ( menuBar != null ) {
-            setMenuBar( menuBar );
-        }
+        MenuBar menuBar = null;
+        switch ( getStyle() ) {
+            case EXTENDED -> {
+                // Load the Header Bar, if this is an Extended Stage, and use in
+                // the frame title bar rather than below it as in normal stages.
+                final HeaderBar headerBar = loadHeaderBar();
+                if ( headerBar != null ) {
+                    GuiUtilities.fillTitleBar( _actionPane,
+                                               jarRelativeIconFilename,
+                                               getTitle(),
+                                               headerBar );
+                }
+            }
+            default -> {
+                // Load and set the Menu Bar, if present.
+                menuBar = loadMenuBar();
+                if ( menuBar != null ) {
+                    setMenuBar( menuBar );
+                }
 
-        // Load and set the Tool Bar, if present.
-        final ToolBar toolBar = loadToolBar();
-        if ( toolBar != null ) {
-            setToolBar( toolBar );
+                // Load and set the Tool Bar, if present.
+                final ToolBar toolBar = loadToolBar();
+                if ( toolBar != null ) {
+                    setToolBar( toolBar );
+                }
+            }
         }
 
         // Set the Action Pane to the top of the Border Layout.
         _root.setTop( _actionPane );
 
-        // Return the Menu Bar so we can set it properly on the Mac.
+        // Return the Menu Bar so that we can set it properly on the Mac.
         return menuBar;
     }
 
-    // Menu bars are not required for Stages, so this method is not declared
-    // abstract but is instead given a default no-op implementation.
+    // Header Bars are only relevant to Extended Stages, where they are required
+    // as they affect where the default OS-level window actions (min/max/close)
+    // are placed in the frame title bar. This default returns a null HeaderBar.
+    protected HeaderBar loadHeaderBar() {
+        return null;
+    }
+
+    // Menu Bars are not required for Stages, so this method is not declared
+    // abstract but is instead given a default null implementation.
     protected MenuBar loadMenuBar() {
         return null;
     }
 
-    // Tool bars are not required for Stages, so this method is not declared
-    // abstract but is instead given a default no-op implementation.
+    // Tool Bars are not required for Stages, so this method is not declared
+    // abstract but is instead given a default null implementation.
     protected ToolBar loadToolBar() {
         return null;
     }
@@ -1337,7 +1451,7 @@ public abstract class XStage extends Stage
     public void setMenuBar( final MenuBar menuBar ) {
         // Make sure the Menu Bar displays above the Tool Bar.
         // NOTE: The Menu Bar must be added to the Stage's Layout even if it is
-        // going to be set to use the System Menu Bar.
+        //  going to be set to use the System Menu Bar.
         _actionPane.setTop( menuBar );
     }
 
@@ -1356,15 +1470,15 @@ public abstract class XStage extends Stage
     protected void loadActions() {
     }
 
-    // Load all of the Windows associated with this Stage.
+    // Load all the Windows associated with this Stage.
     public void loadAllWindows() {
-        // Load all of the Pop-Ups.
+        // Load all the Pop-Ups.
         loadPopups();
 
-        // Load all of the Primary and Secondary Stages.
+        // Load all the Primary and Secondary Stages.
         loadAllStages();
 
-        // Load all of the Object Properties Editors and Insert Dialogs.
+        // Load all the Object Properties Editors and Insert Dialogs.
         loadObjectPropertiesEditors();
     }
 
@@ -1429,10 +1543,9 @@ public abstract class XStage extends Stage
         //  this window is brought to front.
         // NOTE: If this isn't run on a deferred thread, some menu shortcuts
         //  using the Alt/Option key don't work on macOS for some reason.
-        // NOTE: After countless experiments (all removed from the code by
-        //  now), we are temporarily giving up on the Apple Application Menu
-        //  Bar,
-        //  as it has continued to backslide while Oracle falls behind Apple's
+        // NOTE: After countless experiments (all removed from the code by now),
+        //  we are temporarily giving up on the Apple Application Menu Bar, as
+        //  it has continued to backslide while Oracle falls behind Apple's
         //  continuous changes that they keep private to themselves. Using the
         //  standard window-level menu bar fixes numerous problems on the macOS
         //  so it is better for now to hold off on using the Application Menu
@@ -1547,8 +1660,9 @@ public abstract class XStage extends Stage
 
             try ( final Stream< Path > directoryEntries = Files.list(
                     defaultDirectoryPath ) ) {
-                if ( !directoryEntries.anyMatch( directoryEntry -> directoryEntry.equals(
-                        defaultFile.toPath() ) ) ) {
+                if ( directoryEntries.noneMatch(
+                        directoryEntry -> directoryEntry.equals(
+                                defaultFile.toPath() ) ) ) {
                     defaultProjectFile = defaultFile;
                     fileExists = false;
                 }

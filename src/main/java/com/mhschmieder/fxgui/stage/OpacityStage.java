@@ -46,6 +46,7 @@ public final class OpacityStage extends XStage {
     // Cache the Opacity Editor Label so we can use it at layout manager
     // construction time.
     public final String _opacityEditorLabel;
+
     // Declare the main content pane.
     public OpacityPane _opacityPane;
 

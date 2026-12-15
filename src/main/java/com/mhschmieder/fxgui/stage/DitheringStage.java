@@ -43,12 +43,16 @@ public final class DitheringStage extends XStage {
 
     public static final String DITHERING_FRAME_TITLE_DEFAULT
             = "Dithering Amount";
+
     // Initial value for dithering disablement (can't be passed to layout pane).
     protected final boolean initialDisableDithering;
+
     // Declare the actions.
     public SimulationActions simulationActions;
+
     // Declare the main tool bar.
     public PredictToolBar toolBar;
+
     // Declare the main content pane.
     public DitheringPane ditheringPane;
 
@@ -97,7 +101,7 @@ public final class DitheringStage extends XStage {
     // Load the relevant actions for this Stage.
     @Override
     protected void loadActions() {
-        // Make all of the actions.
+        // Make all the actions.
         simulationActions = new SimulationActions( clientProperties );
     }
 

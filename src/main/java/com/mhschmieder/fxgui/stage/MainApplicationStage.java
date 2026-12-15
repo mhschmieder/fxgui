@@ -140,9 +140,8 @@ public abstract class MainApplicationStage extends XStage
 
         // TODO: Find a way to pass in necessary arguments for a general
         //  construction of the EULA and Preferences Pane here, as otherwise
-        //  they
-        //  are potentially null unless all derived primary application stages
-        //  properly take care of initializing those pop-ups themselves.
+        //  they are potentially null unless all derived primary application
+        //  stages properly take care of initializing those pop-ups themselves.
     }
 
     // Prepare this Stage and its subsidiary components for input.
