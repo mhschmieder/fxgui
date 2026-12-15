@@ -252,11 +252,31 @@ public abstract class XStage extends Stage
                    final boolean frameTitleManager,
                    final ProductBranding productBranding,
                    final ClientProperties pClientProperties ) {
-        this( title,
+        this( stageStyle,
+              title,
               windowKeyPrefix,
               showDirtyFlag,
               frameTitleManager,
               false,
+              productBranding,
+              pClientProperties );
+    }
+
+    public XStage( final StageStyle stageStyle,
+                   final String title,
+                   final String windowKeyPrefix,
+                   final boolean showDirtyFlag,
+                   final boolean frameTitleManager,
+                   final boolean supportsRenderedGraphicsExport,
+                   final ProductBranding productBranding,
+                   final ClientProperties pClientProperties ) {
+        this( stageStyle,
+              Modality.NONE,
+              title,
+              windowKeyPrefix,
+              showDirtyFlag,
+              frameTitleManager,
+              supportsRenderedGraphicsExport,
               productBranding,
               pClientProperties );
     }
