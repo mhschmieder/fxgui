@@ -59,16 +59,19 @@ public final class DataRequestStatusViewer extends XStage {
     //  than a few minutes, as the resolution of increments is too coarse.
     //  For such applications, it is better to use progress bars with a
     //  count of steps completed and percentage of total steps.
-    protected TaskProgressView< DataRequestTask > taskProgressView;
+    private TaskProgressView< DataRequestTask > taskProgressView;
+
     // Pre-cache the task icons for each category of task, for efficiency.
-    protected ImageView fullUpdateTaskIcon;
-    protected ImageView dynamicUpdateTaskIcon;
+    private ImageView fullUpdateTaskIcon;
+    private ImageView dynamicUpdateTaskIcon;
+
     /**
      * Placeholder text to use in place of the default in TaskProgressView.
      * <p>
      * NOTE: This depends on a not-yet-published enhancement to ControlsFX.
      */
-    protected String placeholderText;
+    private String placeholderText;
+
     // Declare a callback that will be used to determine the task icon.
     private Callback< DataRequestTask, Node > taskIconFactory;
 
@@ -88,7 +91,6 @@ public final class DataRequestStatusViewer extends XStage {
      * @param dynamicUpdateIconJarRelativePath JAR-relative path for icon to use
      *                                         for dynamic update tasks
      */
-    @SuppressWarnings( "nls" )
     public DataRequestStatusViewer( final Modality modality,
                                     final ProductBranding pProductBranding,
                                     final ClientProperties pClientProperties,
@@ -101,6 +103,7 @@ public final class DataRequestStatusViewer extends XStage {
                "dataRequestStatusViewer",
                false,
                false,
+               false,
                pProductBranding,
                pClientProperties );
 
@@ -109,7 +112,7 @@ public final class DataRequestStatusViewer extends XStage {
         // Due to threading conflicts with OS-level handling of Full Screen Mode
         // on macOS, when we have server prediction tasks running on a separate
         // thread, we need to make this window exempt from Full Screen Mode.
-        _fullScreenModeExempt = true;
+        fullScreenModeExempt = true;
 
         try {
             initStage( fullUpdateIconJarRelativePath,

@@ -43,6 +43,7 @@ import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.HeaderBar;
 import javafx.scene.paint.Color;
+import javafx.stage.Modality;
 import javafx.stage.StageStyle;
 
 public final class MeasurementUnitsStage extends XStage {
@@ -73,8 +74,12 @@ public final class MeasurementUnitsStage extends XStage {
         // Always call the superclass constructor first!
         // NOTE: The window key prefix is bumped whenever default size changes.
         super( StageStyle.EXTENDED,
+               Modality.NONE,
                MEASUREMENT_UNITS_FRAME_TITLE_DEFAULT,
                "measurementUnits1",
+               false,
+               false,
+               false,
                productBranding,
                pClientProperties );
 

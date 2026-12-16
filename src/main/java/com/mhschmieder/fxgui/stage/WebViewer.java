@@ -40,6 +40,7 @@ import javafx.scene.Node;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.web.WebEngine;
 import javafx.scene.web.WebView;
+import javafx.stage.Modality;
 
 public class WebViewer extends XStage {
 
@@ -52,10 +53,17 @@ public class WebViewer extends XStage {
                       final String jarRelativeHtmlFilename,
                       final double preferredWidth,
                       final double preferredHeight,
-                      final ProductBranding productBranding,
+                      final ProductBranding pProductBranding,
                       final ClientProperties pClientProperties ) {
         // Always call the superclass constructor first!
-        super( title, windowKeyPrefix, productBranding, pClientProperties );
+        super( Modality.NONE,
+               title,
+               windowKeyPrefix,
+               false,
+               false,
+               false,
+               pProductBranding,
+               pClientProperties );
 
         try {
             initStage( jarRelativeIconFilename,

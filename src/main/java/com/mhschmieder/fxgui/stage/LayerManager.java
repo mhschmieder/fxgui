@@ -50,6 +50,7 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.MenuBar;
 import javafx.scene.control.ToolBar;
 import javafx.scene.paint.Color;
+import javafx.stage.Modality;
 
 public final class LayerManager extends XStage {
 
@@ -67,19 +68,23 @@ public final class LayerManager extends XStage {
 
     // Declare the main tool bar.
     public LayerManagerToolBar _toolBar;
+
     // Declare the main content pane.
     protected LayerManagerPane _layerManagerPane;
+
     // Cache the Layer Collection reference.
     private ObservableList< LayerProperties > _layerCollection;
 
-    public LayerManager( final ProductBranding productBranding,
+    public LayerManager( final ProductBranding pProductBranding,
                          final ClientProperties pClientProperties ) {
         // Always call the superclass constructor first!
-        super( LAYER_MANAGER_FRAME_TITLE_DEFAULT,
+        super( Modality.NONE,
+               LAYER_MANAGER_FRAME_TITLE_DEFAULT,
                "layerManager",
                true,
                true,
-               productBranding,
+               false,
+               pProductBranding,
                pClientProperties );
 
         try {

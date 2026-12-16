@@ -76,10 +76,10 @@ public final class GraphicsImportPreview extends XStage {
     private Button _helpButton;
 
     // Declare uninitialized pop-ups.
-    private NoticeBox _graphicsImportHelp;
+    private NoticeBox graphicsImportHelp;
 
     // For the sake of post-processing, keep track of user cancellation.
-    private boolean _canceled;
+    private boolean canceled;
 
     public GraphicsImportPreview( final ProductBranding productBranding,
                                   final ClientProperties pClientProperties ) {
@@ -89,11 +89,12 @@ public final class GraphicsImportPreview extends XStage {
                "graphicsImportPreview",
                true,
                true,
+               false,
                productBranding,
                pClientProperties );
 
         // Always default to not canceled, until user edits begin.
-        _canceled = false;
+        canceled = false;
 
         try {
             initStage();
@@ -107,19 +108,19 @@ public final class GraphicsImportPreview extends XStage {
         // First have the superclass initialize its content.
         // TODO: Review this default size, as we didn't provide one before.
         initStage( "/icons/fatCow/FileExtensionDwg16.png",
-                   940d,
-                   780d,
-                   false ); //$NON-NLS-1$
+                   940.0d,
+                   780.0d,
+                   false );
 
         // Build the main action button bar, and register its callbacks.
         _actionButtonBar = new ButtonBar();
-        _actionButtonBar.setPadding( new Insets( 12d ) );
+        _actionButtonBar.setPadding( new Insets( 12.0d ) );
 
         _graphicsImportButton
                 =
                 com.mhschmieder.fxcontrols.control.LabeledControlFactory.getGraphicsImportButton(
                 "Import Graphics Using Specified Distance Unit and Corner "
-                + "Points" ); //$NON-NLS-1$
+                + "Points" );
         ButtonBar.setButtonData( _graphicsImportButton, ButtonData.OK_DONE );
 
         _cancelImportButton
@@ -142,7 +143,7 @@ public final class GraphicsImportPreview extends XStage {
         actionButtons.add( _cancelImportButton );
         actionButtons.add( _helpButton );
 
-        _root.setBottom( _actionButtonBar );
+        root.setBottom( _actionButtonBar );
 
         // Load the event handler for the Help Button.
         _helpButton.setOnAction( evt -> help() );
@@ -156,10 +157,9 @@ public final class GraphicsImportPreview extends XStage {
         // Filter for the ENTER key so we can use it to trigger the OK Button.
         // TODO: Find a better way to filter for this so that we wait for focus
         //  lost on the editing controls, but this is probably not possible
-        //  until
-        //  the next revision of the JavaFX 8u40, at which point we probably
-        //  have
-        //  direct control of ENTER anyway by assigning the Default Button.
+        //  until the next revision of the JavaFX 8u40, at which point we
+        //  probably have direct control of ENTER anyway by assigning the
+        //  Default Button.
         // NOTE: Actually, this is a good way to deal with special keys as they
         //  can't be typed, so it is appropriate to test for down or pressed.
         // NOTE: We now look for ALT + ENTER vs. ENTER for OK, as we don't
@@ -187,10 +187,10 @@ public final class GraphicsImportPreview extends XStage {
         setOnCloseRequest( evt -> cancel() );
 
         // Do not allow an import action until units have been chosen.
-        _graphicsImportButton.disableProperty()
-                             .bind( _graphicsImportPreviewPane._distanceUnitSelector.valueProperty()
-                                                                                    .isEqualTo(
-                                                                                            DistanceUnit.UNITLESS ) );
+        _graphicsImportButton.disableProperty().bind(
+                _graphicsImportPreviewPane._distanceUnitSelector
+                        .valueProperty()
+                        .isEqualTo( DistanceUnit.UNITLESS ) );
     }
 
     /**
@@ -215,24 +215,25 @@ public final class GraphicsImportPreview extends XStage {
         setVisible( false, false );
     }
 
-    protected void help() {
+    private void help() {
         // Display the Graphics Import Help until the user dismisses it.
-        if ( _graphicsImportHelp != null ) {
-            if ( !_graphicsImportHelp.isShowing() ) {
-                _graphicsImportHelp.show( this );
+        if ( graphicsImportHelp != null ) {
+            if ( !graphicsImportHelp.isShowing() ) {
+                graphicsImportHelp.show( this );
             }
         }
     }
 
     public boolean isCanceled() {
-        return _canceled;
+        return canceled;
     }
 
-    public void setCanceled( final boolean canceled ) {
-        _canceled = canceled;
+    public void setCanceled( final boolean pCanceled ) {
+        canceled = pCanceled;
     }
 
-    public void setApplicationDrawingLimits( final DrawingLimitsProperties applicationDrawingLimitsProperties ) {
+    public void setApplicationDrawingLimits(
+            final DrawingLimitsProperties applicationDrawingLimitsProperties ) {
         // Forward this method to the Graphics Import Preview Pane.
         _graphicsImportPreviewPane.setApplicationDrawingLimits(
                 applicationDrawingLimitsProperties );
@@ -253,16 +254,16 @@ public final class GraphicsImportPreview extends XStage {
         super.loadPopups();
 
         // Instantiate the Graphics Import Help.
-        _graphicsImportHelp = HelpUtilities.getGraphicsImportHelp(
+        graphicsImportHelp = HelpUtilities.getGraphicsImportHelp(
                 clientProperties.systemType );
-        _windowManager.addPopup( _graphicsImportHelp );
+        windowManager.addPopup( graphicsImportHelp );
     }
 
     @Override
     protected Node loadContent() {
         // Instantiate and return the custom Content Node.
         _graphicsImportPreviewPane = new GraphicsImportPreviewPane(
-                _productBranding.productName,
+                productBranding.productName,
                 clientProperties );
         return _graphicsImportPreviewPane;
     }

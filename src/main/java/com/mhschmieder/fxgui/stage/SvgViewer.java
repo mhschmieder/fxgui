@@ -48,6 +48,7 @@ import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
+import javafx.stage.Modality;
 
 /**
  * This is a generic SVG Viewer, used for testing concepts of SVG Import.
@@ -57,29 +58,32 @@ public class SvgViewer extends XStage {
     // Declare a Group to host the SVG Paths that contain the content of an SVG
     // file.
     final Group _svgGroup;
+
     // Declare the main tool bar.
     public SvgViewerToolBar _toolBar;
 
-    public SvgViewer( final ProductBranding productBranding,
+    public SvgViewer( final ProductBranding pProductBranding,
                       final ClientProperties pClientProperties ) {
         this( "SVG Viewer",
               "svgViewer",
               "/icons/oxygenIcons/SvgMimeType16.png",
-              productBranding,
+              pProductBranding,
               pClientProperties );
     }
 
     public SvgViewer( final String title,
                       final String windowKeyPrefix,
                       final String jarRelativeIconFilename,
-                      final ProductBranding productBranding,
+                      final ProductBranding pProductBranding,
                       final ClientProperties pClientProperties ) {
         // Always call the superclass constructor first!
-        super( title,
+        super( Modality.NONE,
+               title,
                windowKeyPrefix,
                true,
                true,
-               productBranding,
+               false,
+               pProductBranding,
                pClientProperties );
 
         _svgGroup = new Group();

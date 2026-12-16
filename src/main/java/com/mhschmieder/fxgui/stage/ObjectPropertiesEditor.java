@@ -58,8 +58,10 @@ public abstract class ObjectPropertiesEditor extends XStage {
     // In place of hidden check boxes, maintain observable boolean flags.
     // NOTE: These fields must follow JavaFX Property Bean naming conventions.
     public BooleanProperty objectPropertiesChanged;
+
     // Declare the main action button bar.
     protected ButtonBar _actionButtonBar;
+
     // Declare the main action buttons.
     protected Button _helpAlternateButton;
     protected Button _resetButton;
@@ -68,8 +70,10 @@ public abstract class ObjectPropertiesEditor extends XStage {
     protected Button _doneButton;
     protected Button _cancelButton;
     protected Button _helpButton;
+
     // For the sake of the modal version, keep track of user cancellation.
     private boolean _canceled;
+
     // Also keep track of when we are disabled due to deleted objects.
     private boolean _disabled;
 
@@ -80,30 +84,33 @@ public abstract class ObjectPropertiesEditor extends XStage {
     protected ObjectPropertiesEditor( final boolean insertMode,
                                       final String objectType,
                                       final String windowKeyPrefix,
-                                      final ProductBranding productBranding,
+                                      final ProductBranding pProductBranding,
                                       final ClientProperties pClientProperties,
                                       final boolean pResetApplicable ) {
         // Always call the superclass constructor first!
         // NOTE: We set the modality in case this is for Insert Mode vs. Edit
-        // Mode, and vary the frame title based on this mode as well.
-        // NOTE: This textField can be made as more than one instance, so it is
-        // simpler to block the application and thus avoid confusion of state or
-        // complexity of dismissing and canceling redundant copies of the
-        // textField
-        // launched from more than one owning window, with different settings.
-        super( insertMode
-               ? Modality.APPLICATION_MODAL
-               : Modality.NONE,
-               insertMode
-               ? "Insert " + objectType
-               : objectType + " Properties",
-               insertMode
-               ? windowKeyPrefix + "InsertDialog"
-               : windowKeyPrefix + "Editor",
+        //  Mode, and vary the frame title based on this mode as well.
+        // NOTE: This editor can be made as more than one instance, so it is
+        //  simpler to block the application and thus avoid confusion of state
+        //  or complexity of dismissing and canceling redundant copies of the
+        //  editor launched from more than one owning window, with different
+        //  settings.
+        final Modality modality = insertMode
+                                  ? Modality.APPLICATION_MODAL
+                                  : Modality.NONE;
+        final String title = insertMode
+                             ? "Insert " + objectType
+                             : objectType + " Properties";
+        final String fullWindowKeyPrefix = insertMode
+                                           ? windowKeyPrefix + "InsertDialog"
+                                           : windowKeyPrefix + "Editor";
+        super( modality,
+               title,
+               fullWindowKeyPrefix,
                false,
                false,
                false,
-               productBranding,
+               pProductBranding,
                pClientProperties );
 
         resetApplicable = pResetApplicable;
@@ -168,7 +175,7 @@ public abstract class ObjectPropertiesEditor extends XStage {
     @Override
     public void hideAllWindows() {
         // First, hide all the secondary windows owned by this Stage.
-        _windowManager.hideAllWindows();
+        windowManager.hideAllWindows();
 
         // Finally, hide this window as well, via cancel action, so that new
         // objects aren't created during new project setup by mistake.
@@ -334,7 +341,7 @@ public abstract class ObjectPropertiesEditor extends XStage {
             actionButtons.add( _helpButton );
         }
 
-        _root.setBottom( _actionButtonBar );
+        root.setBottom( _actionButtonBar );
 
         // Load the event handler for the Help Button.
         _helpButton.setOnAction( evt -> help() );

@@ -99,7 +99,7 @@ public abstract class XStage extends Stage
     private static final double TOOL_BAR_HEIGHT = 40.0d;
 
     // Declare a Window Manager to act as a container for all window references.
-    public final WindowManager _windowManager;
+    public final WindowManager windowManager;
 
     // Declare a Print Manager so that all print functionality is usable
     // anywhere.
@@ -111,245 +111,126 @@ public abstract class XStage extends Stage
     public final ClientProperties clientProperties;
 
     // Cache the pop-up window owner for warning/error dialogs, pop-ups, etc.
-    protected final Window _popupOwner;
+    protected final Window popupOwner;
 
     // Cache a reference to the product branding information.
-    protected final ProductBranding _productBranding;
+    protected final ProductBranding productBranding;
 
     // Declare a flag for whether this window is its own frame title manager.
-    private final boolean _frameTitleManager;
+    private final boolean frameTitleManager;
 
     // Cache the window key prefix that is used for window layout preferences.
-    private final String _windowKeyPrefix;
+    private final String windowKeyPrefix;
 
     // Declare flag for whether this window shows the dirty flag.
-    private final boolean _showDirtyFlag;
+    private final boolean showDirtyFlag;
 
     // Declare a cache for most recently used files.
-    public LinkedList< String > _mruFilenameCache;
+    public LinkedList< String > mruFilenameCache;
 
     // Declare a root pane for centering the main content pane.
-    protected BorderPane _root;
+    protected BorderPane root;
 
     // Declare a main Content Node for clients and derived classes to fill.
-    protected Node _content;
+    protected Node content;
 
     // Cache a default title that is unique to each usage.
-    protected StringBuilder _defaultTitle;
+    protected StringBuilder defaultTitle;
 
     // Cache a default window size that is unique to each usage.
-    protected Dimension2D _defaultWindowSize;
+    protected Dimension2D defaultWindowSize;
 
     // Cache a preferred window size that is unique to each usage.
-    protected Dimension2D _preferredWindowSize;
+    protected Dimension2D preferredWindowSize;
 
     // Flag for whether this window is exempt from handling Full Screen Mode.
-    protected boolean _fullScreenModeExempt;
+    protected boolean fullScreenModeExempt;
 
     // Declare a file object to hold the most recent directory used in a file
     // chooser.
-    protected File _defaultDirectory;
+    protected File defaultDirectory;
 
     // Declare a reference to the optional MRU File actions.
-    protected MruFileActions _mruFileActions;
+    protected MruFileActions mruFileActions;
 
     // Maintain a Scene Node reference for Image Graphics Export actions.
-    protected Node _rasterGraphicsExportSource;
+    protected Node rasterGraphicsExportSource;
 
     // Maintain a Scene Node reference for Vector Graphics Export actions.
-    protected Node _vectorGraphicsExportSource;
+    protected Node vectorGraphicsExportSource;
 
     // Declare file options for the various file modes and actions.
-    protected RasterGraphicsExportOptions _rasterGraphicsExportOptions;
-    protected VectorGraphicsExportOptions _vectorGraphicsExportOptions;
+    protected RasterGraphicsExportOptions rasterGraphicsExportOptions;
+    protected VectorGraphicsExportOptions vectorGraphicsExportOptions;
 
     // The Graphics Category, when relevant, cuts across all graphics file
     // actions.
     protected String graphicsCategory;
 
     // Number format cache used for locale-specific number formatting.
-    protected NumberFormat _numberFormat;
+    protected NumberFormat numberFormat;
 
     // Percent format cache used for locale-specific percent formatting.
-    protected NumberFormat _percentFormat;
+    protected NumberFormat percentFormat;
 
     // Number format cache used for locale-specific angle formatting.
-    protected NumberFormat _angleFormat;
+    protected NumberFormat angleFormat;
 
     // Number format cache used for locale-specific number parsing.
-    protected NumberFormat _numberParse;
+    protected NumberFormat numberParse;
 
     // Percent format cache used for locale-specific percent parsing.
-    protected NumberFormat _percentParse;
+    protected NumberFormat percentParse;
 
     // Declare a flag for whether this window supports Rendered Graphics
     // Export.
-    protected boolean _supportsRenderedGraphicsExport;
+    protected boolean supportsRenderedGraphicsExport;
 
     // Declare an action pane for clients and derived classes to fill.
-    private BorderPane _actionPane;
+    private BorderPane actionPane;
 
     // Declare a project number for assigning unique default names on File->New.
     private int projectNumber;
 
     public XStage() {
-        this( "",
+        this( Modality.NONE,
               "",
+              "",
+              false,
+              false,
+              false,
               new ProductBranding(),
               GlobalUtilities.makeClientProperties() );
     }
 
-    // NOTE: Special new constructor for passing custom stage style; restructure
-    //  the other constructors for fewer variants and modify downstream uses.
-    public XStage( final StageStyle stageStyle,
-                   final String title,
-                   final String windowKeyPrefix,
-                   final ProductBranding productBranding,
-                   final ClientProperties pClientProperties ) {
-        this( stageStyle,
-              Modality.NONE,
-              title,
-              windowKeyPrefix,
-              false,
-              false,
-              false,
-              productBranding,
-              pClientProperties );
-    }
-
-    public XStage( final String title,
-                   final String windowKeyPrefix,
-                   final ProductBranding productBranding,
-                   final ClientProperties pClientProperties ) {
-        this( title,
-              windowKeyPrefix,
-              false,
-              false,
-              productBranding,
-              pClientProperties );
-    }
-
-    public XStage( final String title,
-                   final String windowKeyPrefix,
-                   final boolean showDirtyFlag,
-                   final boolean frameTitleManager,
-                   final ProductBranding productBranding,
-                   final ClientProperties pClientProperties ) {
-        final StageStyle stageStyle = StageStyle.DECORATED;
-        this( stageStyle,
-              title,
-              windowKeyPrefix,
-              showDirtyFlag,
-              frameTitleManager,
-              productBranding,
-              pClientProperties );
-    }
-
-    public XStage( final StageStyle stageStyle,
-                   final String title,
-                   final String windowKeyPrefix,
-                   final boolean showDirtyFlag,
-                   final boolean frameTitleManager,
-                   final ProductBranding productBranding,
-                   final ClientProperties pClientProperties ) {
-        this( stageStyle,
-              title,
-              windowKeyPrefix,
-              showDirtyFlag,
-              frameTitleManager,
-              false,
-              productBranding,
-              pClientProperties );
-    }
-
-    public XStage( final StageStyle stageStyle,
-                   final String title,
-                   final String windowKeyPrefix,
-                   final boolean showDirtyFlag,
-                   final boolean frameTitleManager,
-                   final boolean supportsRenderedGraphicsExport,
-                   final ProductBranding productBranding,
-                   final ClientProperties pClientProperties ) {
-        this( stageStyle,
-              Modality.NONE,
-              title,
-              windowKeyPrefix,
-              showDirtyFlag,
-              frameTitleManager,
-              supportsRenderedGraphicsExport,
-              productBranding,
-              pClientProperties );
-    }
-
-    public XStage( final String title,
-                   final String windowKeyPrefix,
-                   final boolean showDirtyFlag,
-                   final boolean frameTitleManager,
-                   final boolean supportsRenderedGraphicsExport,
-                   final ProductBranding productBranding,
-                   final ClientProperties pClientProperties ) {
-        this( Modality.NONE,
-              title,
-              windowKeyPrefix,
-              showDirtyFlag,
-              frameTitleManager,
-              supportsRenderedGraphicsExport,
-              productBranding,
-              pClientProperties );
-    }
-
     public XStage( final Modality modality,
                    final String title,
-                   final String windowKeyPrefix,
-                   final boolean showDirtyFlag,
-                   final boolean frameTitleManager,
-                   final ProductBranding productBranding,
+                   final String pWindowKeyPrefix,
+                   final boolean pShowDirtyFlag,
+                   final boolean pFrameTitleManager,
+                   final boolean pSupportsRenderedGraphicsExport,
+                   final ProductBranding pProductBranding,
                    final ClientProperties pClientProperties ) {
-        this( modality,
-              title,
-              windowKeyPrefix,
-              showDirtyFlag,
-              frameTitleManager,
-              false,
-              productBranding,
-              pClientProperties );
-    }
-
-    public XStage( final Modality modality,
-                   final String title,
-                   final String windowKeyPrefix,
-                   final boolean showDirtyFlag,
-                   final boolean frameTitleManager,
-                   final boolean supportsRenderedGraphicsExport,
-                   final ProductBranding productBranding,
-                   final ClientProperties pClientProperties ) {
-        // Always call the superclass constructor first!
-        // NOTE: The commented-out example code shows how to remove the minimize
-        //  and maximize buttons on the Mac. It isn't possible to just remove
-        //  the maximize button, nor is there a callback to ignore, and as we
-        //  need the minimize button, this code is disabled for now.
-        //final StageStyle stageStyle = SystemType.MACOS.equals(
-        //sessionContext.systemType ) ? StageStyle.UTILITY : StageStyle.DECORATED;
         final StageStyle stageStyle = StageStyle.DECORATED;
         this( stageStyle,
               modality,
               title,
-              windowKeyPrefix,
-              showDirtyFlag,
-              frameTitleManager,
-              supportsRenderedGraphicsExport,
-              productBranding,
+              pWindowKeyPrefix,
+              pShowDirtyFlag,
+              pFrameTitleManager,
+              pSupportsRenderedGraphicsExport,
+              pProductBranding,
               pClientProperties );
     }
 
     public XStage( final StageStyle stageStyle,
                    final Modality modality,
                    final String title,
-                   final String windowKeyPrefix,
-                   final boolean showDirtyFlag,
-                   final boolean frameTitleManager,
-                   final boolean supportsRenderedGraphicsExport,
-                   final ProductBranding productBranding,
+                   final String pWindowKeyPrefix,
+                   final boolean pShowDirtyFlag,
+                   final boolean pFrameTitleManager,
+                   final boolean pSupportsRenderedGraphicsExport,
+                   final ProductBranding pProductBranding,
                    final ClientProperties pClientProperties ) {
         // Always call the superclass constructor first!
         super( stageStyle );
@@ -364,12 +245,12 @@ public abstract class XStage extends Stage
         //  macOS, as we have to back this out for now.
         //setOnCloseRequest( evt -> evt.consume() );
 
-        _defaultTitle = new StringBuilder( title );
-        _windowKeyPrefix = windowKeyPrefix;
-        _showDirtyFlag = showDirtyFlag;
-        _frameTitleManager = frameTitleManager;
-        _supportsRenderedGraphicsExport = supportsRenderedGraphicsExport;
-        _productBranding = productBranding;
+        defaultTitle = new StringBuilder( title );
+        this.windowKeyPrefix = pWindowKeyPrefix;
+        this.showDirtyFlag = pShowDirtyFlag;
+        this.frameTitleManager = pFrameTitleManager;
+        this.supportsRenderedGraphicsExport = pSupportsRenderedGraphicsExport;
+        this.productBranding = pProductBranding;
         clientProperties = pClientProperties;
 
         // Make sure this isn't null, as most classes don't need to set it.
@@ -378,13 +259,13 @@ public abstract class XStage extends Stage
         // Default the pop-up window owner for warning/error dialogs to a
         // self-reference of this stage, in case a higher-level node in the GUI
         // hierarchy cannot be supplied (as in the context of a hybrid app).
-        _popupOwner = this;
+        popupOwner = this;
 
         // By default, most windows are obligated to handle Full Screen Mode.
-        _fullScreenModeExempt = false;
+        fullScreenModeExempt = false;
 
         // Make the Window Manager in the base class as it is a stock utility.
-        _windowManager = new WindowManager();
+        windowManager = new WindowManager();
 
         // Make the Print Manager at construction time, so Print Services are
         // available as early as possible. User Preferences might need to
@@ -417,7 +298,7 @@ public abstract class XStage extends Stage
     // is hard to maintain and verify as complete and correct.
     public final void addMruFileActionListeners( final MruFileActions mruFileActions ) {
         // Cache the MRU Menu Item Group, for later updates.
-        _mruFileActions = mruFileActions;
+        this.mruFileActions = mruFileActions;
 
         // Load the event handlers for the MRU File actions.
         final int mruSize = mruFileActions._mruFileActions.length;
@@ -445,7 +326,7 @@ public abstract class XStage extends Stage
     // Set the window to its configured default size.
     public final void doWindowSizeDefaultSize() {
         // Attempt to set the default window size.
-        setWindowSize( _defaultWindowSize );
+        setWindowSize( defaultWindowSize );
     }
 
     // Set the window to Full Screen and Undecorated.
@@ -460,7 +341,7 @@ public abstract class XStage extends Stage
     // Set the window to its last cached user preferred size.
     public final void doWindowSizePreferredSize() {
         // Attempt to set the preferred window size.
-        setWindowSize( _preferredWindowSize );
+        setWindowSize( preferredWindowSize );
     }
 
     /**
@@ -475,7 +356,7 @@ public abstract class XStage extends Stage
     public final void clearAllPreferences() {
         // First, clear User Preferences all of the secondary windows owned by
         // this Stage.
-        _windowManager.clearAllPreferences();
+        windowManager.clearAllPreferences();
 
         // Finally, clear User Preferences for this window as well.
         clearPreferences();
@@ -507,7 +388,7 @@ public abstract class XStage extends Stage
     @Override
     public void hideAllWindows() {
         // First, hide all of the secondary windows owned by this Stage.
-        _windowManager.hideAllWindows();
+        windowManager.hideAllWindows();
 
         // Finally, hide this window as well, by setting it invisible.
         setVisible( false );
@@ -517,7 +398,7 @@ public abstract class XStage extends Stage
     @Override
     public final void loadAllPreferences() {
         // First, load preferences for secondary windows owned by this Stage.
-        _windowManager.loadAllPreferences();
+        windowManager.loadAllPreferences();
 
         // Finally, load the User Preferences for this Stage itself.
         loadPreferences();
@@ -527,7 +408,7 @@ public abstract class XStage extends Stage
     @Override
     public final void saveAllPreferences() {
         // First, save preferences for secondary windows owned by this Stage.
-        _windowManager.saveAllPreferences();
+        windowManager.saveAllPreferences();
 
         // Finally, save the User Preferences for this Stage itself.
         savePreferences();
@@ -576,16 +457,16 @@ public abstract class XStage extends Stage
         for ( final String mruFilename : mruFilenames ) {
             // Trim all entries and make sure we don't add duplicates.
             final String mruFilenameTrimmed = mruFilename.trim();
-            if ( !mruFilenameTrimmed.isEmpty() && !_mruFilenameCache.contains(
+            if ( !mruFilenameTrimmed.isEmpty() && !mruFilenameCache.contains(
                     mruFilenameTrimmed ) ) {
-                _mruFilenameCache.add( mruFilenameTrimmed );
+                mruFilenameCache.add( mruFilenameTrimmed );
             }
         }
 
         // Update the MRU File actions in the overall File actions from the new
         // MRU filename cache.
-        if ( _mruFileActions != null ) {
-            _mruFileActions.updateMruFileActions( _mruFilenameCache );
+        if ( mruFileActions != null ) {
+            mruFileActions.updateMruFileActions( mruFilenameCache );
         }
     }
 
@@ -608,11 +489,11 @@ public abstract class XStage extends Stage
         prefs.put( "backgroundColor", backgroundColor );
 
         // Save the Default Directory to User Preferences.
-        PreferenceUtilities.saveDefaultDirectoryPreference( _defaultDirectory,
+        PreferenceUtilities.saveDefaultDirectoryPreference( defaultDirectory,
                                                             prefs );
 
         // Save the MRU Filename Cache to User Preferences.
-        PreferenceUtilities.saveMruPreferences( _mruFilenameCache, prefs );
+        PreferenceUtilities.saveMruPreferences( mruFilenameCache, prefs );
 
         return prefs;
     }
@@ -625,7 +506,7 @@ public abstract class XStage extends Stage
     @Override
     public final void restoreAllWindowLayouts( final Preferences prefs ) {
         // First, restore layouts for secondary windows owned by this Stage.
-        _windowManager.restoreAllWindowLayouts( prefs );
+        windowManager.restoreAllWindowLayouts( prefs );
 
         // Finally, restore this Stage's preferred layout.
         restoreWindowLayout( prefs );
@@ -639,7 +520,7 @@ public abstract class XStage extends Stage
     @Override
     public final void saveAllWindowLayouts( final Preferences prefs ) {
         // First, save layouts for secondary windows owned by this Stage.
-        _windowManager.saveAllWindowLayouts( prefs );
+        windowManager.saveAllWindowLayouts( prefs );
 
         // Finally, save this Stage preferred layout.
         saveWindowLayout( prefs );
@@ -665,17 +546,17 @@ public abstract class XStage extends Stage
         // If this window has no key prefix, it can't restore preferences.
         if ( ( windowKeyPrefix == null ) || windowKeyPrefix.isEmpty() ) {
             // Attempt to set the default window size.
-            setWindowSize( _defaultWindowSize );
+            setWindowSize( defaultWindowSize );
             return;
         }
 
         // Restore the preferred window size from the last session.
         final String windowWidthKey = windowKeyPrefix + "Width";
         final double windowWidthValue = prefs.getDouble( windowWidthKey,
-                                                         _defaultWindowSize.getWidth() );
+                                                         defaultWindowSize.getWidth() );
         final String windowHeightKey = windowKeyPrefix + "Height";
         final double windowHeightValue = prefs.getDouble( windowHeightKey,
-                                                          _defaultWindowSize.getHeight() );
+                                                          defaultWindowSize.getHeight() );
         setPreferredWindowSize( windowWidthValue, windowHeightValue );
 
         // Determine whether the user was in Full Screen Mode when they exited.
@@ -714,7 +595,7 @@ public abstract class XStage extends Stage
         setWindowLocation( windowXValue, windowYValue );
 
         // Attempt to explicitly set the adjusted preferred window size.
-        setWindowSize( _preferredWindowSize );
+        setWindowSize( preferredWindowSize );
 
         // If necessary, adjust this stage to be within bounds.
         adjustStageWithinBounds();
@@ -747,7 +628,7 @@ public abstract class XStage extends Stage
             setY( adjustedY );
 
             // Attempt to explicitly set the adjusted preferred window size.
-            setWindowSize( _preferredWindowSize );
+            setWindowSize( preferredWindowSize );
         }
     }
 
@@ -794,12 +675,12 @@ public abstract class XStage extends Stage
         // (the OS knows best how to apply them).
         final String windowWidthKey = windowKeyPrefix + "Width";
         final double windowWidthValue = ( fullScreenMode || maximizedMode )
-                                        ? _preferredWindowSize.getWidth()
+                                        ? preferredWindowSize.getWidth()
                                         : getWidth();
         prefs.putDouble( windowWidthKey, windowWidthValue );
         final String windowHeightKey = windowKeyPrefix + "Height";
         final double windowHeightValue = ( fullScreenMode || maximizedMode )
-                                         ? _preferredWindowSize.getHeight()
+                                         ? preferredWindowSize.getHeight()
                                          : getHeight();
         prefs.putDouble( windowHeightKey, windowHeightValue );
     }
@@ -808,16 +689,16 @@ public abstract class XStage extends Stage
     public final void setDefaultWindowSize( final double defaultWidth,
                                             final double defaultHeight ) {
         // Cache the default size so it can be reasserted via the menu.
-        _defaultWindowSize = new Dimension2D( defaultWidth, defaultHeight );
+        defaultWindowSize = new Dimension2D( defaultWidth, defaultHeight );
 
         // Also use this as the initial preferred size, in case absent from user
         // preferences. This can be overwritten later during preference loading.
-        _preferredWindowSize = new Dimension2D( defaultWidth, defaultHeight );
+        preferredWindowSize = new Dimension2D( defaultWidth, defaultHeight );
     }
 
     @Override
     public final Dimension2D getPreferredWindowSize() {
-        return _preferredWindowSize;
+        return preferredWindowSize;
     }
 
     @Override
@@ -830,11 +711,11 @@ public abstract class XStage extends Stage
         double stageWidthAdjusted = ( stageWidth
                                       > GuiUtilities.MINIMUM_WINDOW_WIDTH )
                                     ? stageWidth
-                                    : _defaultWindowSize.getWidth();
+                                    : defaultWindowSize.getWidth();
         double stageHeightAdjusted = ( stageHeight
                                        > GuiUtilities.MINIMUM_WINDOW_HEIGHT )
                                      ? stageHeight
-                                     : _defaultWindowSize.getHeight();
+                                     : defaultWindowSize.getHeight();
 
         // Get the user's screen size, for Full Screen Mode and user statistics.
         // TODO: Also get and cache the minimum point, which may not be zero.
@@ -855,8 +736,8 @@ public abstract class XStage extends Stage
                                             stageHeightAdjusted );
 
         // Cache the Window's adjusted Preferred Size on the Screen (in pixels).
-        _preferredWindowSize = new Dimension2D( stageWidthAdjusted,
-                                                stageHeightAdjusted );
+        preferredWindowSize = new Dimension2D( stageWidthAdjusted,
+                                               stageHeightAdjusted );
     }
 
     /**
@@ -925,7 +806,7 @@ public abstract class XStage extends Stage
      */
     @Override
     public final String getWindowKeyPrefix() {
-        return _windowKeyPrefix;
+        return windowKeyPrefix;
     }
 
     // NOTE: StringBuilder returns a reference and thus can result in side
@@ -933,7 +814,7 @@ public abstract class XStage extends Stage
     //  directly to another String with no side effects.
     @Override
     public final StringBuilder getDefaultTitle() {
-        return new StringBuilder( _defaultTitle );
+        return new StringBuilder( defaultTitle );
     }
 
     // Conditionally append an asterisk to the filename, if document modified.
@@ -943,7 +824,7 @@ public abstract class XStage extends Stage
     public final void updateFrameTitle( final File documentFile,
                                         final boolean documentModified ) {
         final StringBuilder frameTitle = new StringBuilder( getDefaultTitle() );
-        if ( _showDirtyFlag ) {
+        if ( showDirtyFlag ) {
             frameTitle.append( getSubtitle( documentFile.getName(),
                                             documentModified ) );
         }
@@ -1045,14 +926,14 @@ public abstract class XStage extends Stage
         //  or the CSS being on a deferred thread that executes after this one.
         final Background background = RegionUtilities.makeRegionBackground(
                 backColor );
-        _root.setBackground( background );
+        root.setBackground( background );
 
         // Try to globally change the foreground theme for elements not exposed
         // in Java API calls, using our custom dark vs. light theme CSS files.
         // NOTE: In many cases, we need to load the main CSS first, before
         //  applying styles to layout children, as there are additional CSS
         //  stylesheets to load that depend on symbols defined in the main ones.
-        final Scene scene = _content.getScene();
+        final Scene scene = content.getScene();
         GuiUtilities.setStylesheetForTheme( scene,
                                             backColor,
                                             DARK_BACKGROUND_CSS,
@@ -1119,7 +1000,7 @@ public abstract class XStage extends Stage
     public void hide() {
         // NOTE: We have to be careful if in Full Screen Mode, to avoid
         //  crashes! So we must turn Full Screen Mode off before closing.
-        if ( !_fullScreenModeExempt && isFullScreen() ) {
+        if ( !fullScreenModeExempt && isFullScreen() ) {
             setFullScreen( false );
         }
 
@@ -1129,7 +1010,7 @@ public abstract class XStage extends Stage
     // Hide all of the Object Properties Editors and Insert Dialogs.
     public void hideObjectPropertiesEditors() {
         // Forward this method to the Window Manager.
-        _windowManager.hideObjectPropertiesEditors();
+        windowManager.hideObjectPropertiesEditors();
     }
 
     // This method refreshes the Object Properties Editors when their
@@ -1137,7 +1018,7 @@ public abstract class XStage extends Stage
     // move/rotate.
     public final void refreshObjectPropertiesEditors() {
         // Forward this method to the Window manager.
-        _windowManager.refreshObjectPropertiesEditors();
+        windowManager.refreshObjectPropertiesEditors();
     }
 
     // Update the Frame Titles with the dirty flag, where appropriate.
@@ -1147,7 +1028,7 @@ public abstract class XStage extends Stage
         updateFrameTitle( documentFile, documentModified );
 
         // Forward this method to the Window Manager.
-        _windowManager.updateFrameTitles( documentFile, documentModified );
+        windowManager.updateFrameTitles( documentFile, documentModified );
     }
 
     // NOTE: This method should be overridden if a Stage works with file
@@ -1162,8 +1043,7 @@ public abstract class XStage extends Stage
     public void doExportImageGraphics() {
         // Switch on export context, so we know the data type and format to
         // save.
-        fileExportRasterGraphics( this,
-                                  _defaultDirectory,
+        fileExportRasterGraphics( this, defaultDirectory,
                                   clientProperties,
                                   getGraphicsCategory() );
     }
@@ -1180,26 +1060,25 @@ public abstract class XStage extends Stage
     }
 
     public void doExportSessionLog() {
-        fileExportSessionLog( this, _defaultDirectory, clientProperties );
+        fileExportSessionLog( this, defaultDirectory, clientProperties );
     }
 
     public void doExportVectorGraphics() {
         // Switch on export context, so we know the data type and format to
         // save.
-        fileExportVectorGraphics( this,
-                                  _defaultDirectory,
+        fileExportVectorGraphics( this, defaultDirectory,
                                   clientProperties,
                                   getGraphicsCategory() );
     }
 
     public void doImportTableData() {
         // NOTE: Use the on-line example to take file load status into account.
-        fileImportTableData( this, _defaultDirectory );
+        fileImportTableData( this, defaultDirectory );
     }
 
     protected final void doImportVectorGraphics() {
         // NOTE: Use the on-line example to take file load status into account.
-        fileImportVectorGraphics( this, _defaultDirectory );
+        fileImportVectorGraphics( this, defaultDirectory );
     }
 
     public final void doPageSetup() {
@@ -1221,19 +1100,19 @@ public abstract class XStage extends Stage
      * @return The main Content Node
      */
     public final Node getContent() {
-        return _content;
+        return content;
     }
 
     // This method enforces a certain consistent layout strategy at the
     // outermost level of stages, with the idea that every stage has a centered
     // primary content node that is separate from standard stuff like window
     // decorators, menu bars, tool bars, and action button bars.
-    public final void setContent( final Node content ) {
+    public final void setContent( final Node pContent ) {
         // Cache the main Content Node so we can apply CSS styles later on.
-        _content = content;
+        content = pContent;
 
         // Make sure the main Content Node is centered in all contexts.
-        _root.setCenter( _content );
+        root.setCenter( content );
     }
 
     // Hide secondary windows that depend on state.
@@ -1267,12 +1146,12 @@ public abstract class XStage extends Stage
 
         // Set the initial default title for the Stage's title bar.
         // NOTE: It appears safer to set this after the title bar icons.
-        setTitle( _defaultTitle.toString() );
+        setTitle( defaultTitle.toString() );
 
         // Use a Border Pane as the root for the Scene, as this makes it easier
         // to lay out traditional Windows with a Menu Bar, Tool Bars, Status
         // Bar, Action Button Bar, and main Content Node (centered).
-        _root = new BorderPane();
+        root = new BorderPane();
 
         // Make the Scene as early as possible, as it involves CSS loading,
         // which is slow. It is OK to make the Scene before finalizing content
@@ -1283,7 +1162,7 @@ public abstract class XStage extends Stage
         // that we don't use these values if the window isn't resizable, as the
         // window becomes too large in such cases, due to thread execution order
         // vs. our later preferred size assertions.
-        final Scene scene = loadScene( _root,
+        final Scene scene = loadScene( root,
                                        defaultWidth,
                                        defaultHeight,
                                        resizable );
@@ -1375,44 +1254,44 @@ public abstract class XStage extends Stage
     }
 
     protected void initVariables() {
-        _rasterGraphicsExportOptions = new RasterGraphicsExportOptions();
-        _vectorGraphicsExportOptions = new VectorGraphicsExportOptions();
+        rasterGraphicsExportOptions = new RasterGraphicsExportOptions();
+        vectorGraphicsExportOptions = new VectorGraphicsExportOptions();
 
         // Cache the number formats so that we don't have to get information
         // about locale, language, etc. from the OS each time we format a
         // number.
-        _numberFormat
+        numberFormat
                 = NumberFormat.getNumberInstance( clientProperties.locale );
-        _percentFormat
+        percentFormat
                 = NumberFormat.getPercentInstance( clientProperties.locale );
-        _angleFormat = ( NumberFormat ) _numberFormat.clone();
-        _numberParse = ( NumberFormat ) _numberFormat.clone();
-        _percentParse = ( NumberFormat ) _percentFormat.clone();
+        angleFormat = ( NumberFormat ) numberFormat.clone();
+        numberParse = ( NumberFormat ) numberFormat.clone();
+        percentParse = ( NumberFormat ) percentFormat.clone();
 
         // Use two decimal places of precision for angles, in the default
         // locale.
-        _angleFormat.setMinimumFractionDigits( 0 );
-        _angleFormat.setMaximumFractionDigits( 2 );
+        angleFormat.setMinimumFractionDigits( 0 );
+        angleFormat.setMaximumFractionDigits( 2 );
 
         // Set the precision for parsing, which needs to be more flexible than
         // formatting.
-        _numberParse.setMinimumFractionDigits( 0 );
-        _numberParse.setMaximumFractionDigits( 10 );
-        _percentParse.setMinimumFractionDigits( 0 );
-        _percentParse.setMaximumFractionDigits( 10 );
+        numberParse.setMinimumFractionDigits( 0 );
+        numberParse.setMaximumFractionDigits( 10 );
+        percentParse.setMinimumFractionDigits( 0 );
+        percentParse.setMaximumFractionDigits( 10 );
 
         // NOTE: Start project number at zero as we pre-increment on calls
         //  to getDefaultProjectFile().
         projectNumber = 0;
 
         // By default, the MRU Cache is non-null and empty.
-        _mruFilenameCache = new LinkedList<>();
+        mruFilenameCache = new LinkedList<>();
     }
 
     protected MenuBar loadActionPane( final String jarRelativeIconFilename ) {
         // The Action Pane is a way of combining the Menu Bar and Tool Bar in a
         // way that avoids gaps or stretching height beyond preferred height.
-        _actionPane = new BorderPane();
+        actionPane = new BorderPane();
 
         MenuBar menuBar = null;
         switch ( getStyle() ) {
@@ -1421,7 +1300,7 @@ public abstract class XStage extends Stage
                 // the frame title bar rather than below it as in normal stages.
                 final HeaderBar headerBar = loadHeaderBar();
                 if ( headerBar != null ) {
-                    GuiUtilities.fillTitleBar( _actionPane,
+                    GuiUtilities.fillTitleBar( actionPane,
                                                jarRelativeIconFilename,
                                                getTitle(),
                                                headerBar );
@@ -1443,7 +1322,7 @@ public abstract class XStage extends Stage
         }
 
         // Set the Action Pane to the top of the Border Layout.
-        _root.setTop( _actionPane );
+        root.setTop( actionPane );
 
         // Return the Menu Bar so that we can set it properly on the Mac.
         return menuBar;
@@ -1472,7 +1351,7 @@ public abstract class XStage extends Stage
         // Make sure the Menu Bar displays above the Tool Bar.
         // NOTE: The Menu Bar must be added to the Stage's Layout even if it is
         //  going to be set to use the System Menu Bar.
-        _actionPane.setTop( menuBar );
+        actionPane.setTop( menuBar );
     }
 
     public void setToolBar( final ToolBar toolBar ) {
@@ -1482,7 +1361,7 @@ public abstract class XStage extends Stage
         toolBar.setMaxHeight( TOOL_BAR_HEIGHT );
 
         // Make sure the Tool Bar displays beneath the Menu Bar.
-        _actionPane.setBottom( toolBar );
+        actionPane.setBottom( toolBar );
     }
 
     // Actions are not required for Stages, so this method is not declared
@@ -1615,8 +1494,8 @@ public abstract class XStage extends Stage
         if ( !isFullScreen() && !isMaximized() ) {
             // If neither in Full Screen Mode nor Maximized Mode, cache the new
             // window height as the preferred size's new height.
-            _preferredWindowSize
-                    = new Dimension2D( _preferredWindowSize.getWidth(),
+            preferredWindowSize
+                    = new Dimension2D( preferredWindowSize.getWidth(),
                                        getHeight() );
         }
     }
@@ -1625,8 +1504,8 @@ public abstract class XStage extends Stage
         if ( !isFullScreen() && !isMaximized() ) {
             // If neither in Full Screen Mode nor Maximized Mode, cache the new
             // window width as the preferred size's new width.
-            _preferredWindowSize = new Dimension2D( getWidth(),
-                                                    _preferredWindowSize.getHeight() );
+            preferredWindowSize = new Dimension2D( getWidth(),
+                                                   preferredWindowSize.getHeight() );
         }
     }
 
@@ -1696,7 +1575,7 @@ public abstract class XStage extends Stage
     }
 
     public File getDefaultDirectory() {
-        return _defaultDirectory;
+        return defaultDirectory;
     }
 
     // NOTE: Unlike most applications, we allow separate default directories
@@ -1706,7 +1585,7 @@ public abstract class XStage extends Stage
     //  overall user workflow with other applications.
     @Override
     public void setDefaultDirectory( final File defaultDirectory ) {
-        _defaultDirectory = defaultDirectory;
+        this.defaultDirectory = defaultDirectory;
     }
 
     // NOTE: The FileActionHandler interface can't return a class variable,
@@ -1715,7 +1594,7 @@ public abstract class XStage extends Stage
     //  base class, as not all implementors of FileActionHandler are Stages.
     @Override
     public Node getRasterGraphicsExportSource() {
-        return _rasterGraphicsExportSource;
+        return rasterGraphicsExportSource;
     }
 
     // Unless more granularity is supported via the Export Options, it should
@@ -1724,7 +1603,7 @@ public abstract class XStage extends Stage
     @Override
     public void updateRasterGraphicsExportSource() {
         // Set the default Node reference for Raster Graphics Export operations.
-        _rasterGraphicsExportSource = _content;
+        rasterGraphicsExportSource = content;
     }
 
     // Unless more granularity is supported via the Export Options, it should
@@ -1733,7 +1612,7 @@ public abstract class XStage extends Stage
     @Override
     public void updateVectorGraphicsExportSource() {
         // Set the default Node reference for Vector Graphics Export operations.
-        _vectorGraphicsExportSource = _content;
+        vectorGraphicsExportSource = content;
     }
 
     // NOTE: The FileActionHandler interface can't return a class variable,
@@ -1742,7 +1621,7 @@ public abstract class XStage extends Stage
     //  base class, as not all implementors of FileActionHandler are Stages.
     @Override
     public RasterGraphicsExportOptions getRasterGraphicsExportOptions() {
-        return _rasterGraphicsExportOptions;
+        return rasterGraphicsExportOptions;
     }
 
     // NOTE: The FileActionHandler interface can't return a class variable,
@@ -1751,7 +1630,7 @@ public abstract class XStage extends Stage
     //  base class, as not all implementors of FileActionHandler are Stages.
     @Override
     public VectorGraphicsExportOptions getVectorGraphicsExportOptions() {
-        return _vectorGraphicsExportOptions;
+        return vectorGraphicsExportOptions;
     }
 
     // NOTE: The FileActionHandler interface can't return a class variable,
@@ -1760,11 +1639,11 @@ public abstract class XStage extends Stage
     //  base class, as not all implementors of FileActionHandler are Stages.
     @Override
     public Node getVectorGraphicsExportSource() {
-        return _vectorGraphicsExportSource;
+        return vectorGraphicsExportSource;
     }
 
     public final boolean isFrameTitleManager() {
-        return _frameTitleManager;
+        return frameTitleManager;
     }
 
     // Callback listeners are not required for stages, so this method is not
@@ -1805,23 +1684,23 @@ public abstract class XStage extends Stage
             //  It is the caller's responsibility to determine this criteria and
             //  pass it in using the "addToCache" flag.
             final String filename = file.getCanonicalPath();
-            if ( _mruFilenameCache.contains( filename ) ) {
-                _mruFilenameCache.remove( filename );
+            if ( mruFilenameCache.contains( filename ) ) {
+                mruFilenameCache.remove( filename );
             }
-            else if ( _mruFilenameCache.size()
+            else if ( mruFilenameCache.size()
                       >= PreferenceUtilities.MRU_CACHE_SIZE ) {
                 if ( addToCache ) {
-                    _mruFilenameCache.removeLast();
+                    mruFilenameCache.removeLast();
                 }
             }
             if ( addToCache ) {
-                _mruFilenameCache.addFirst( filename );
+                mruFilenameCache.addFirst( filename );
             }
 
             // Update the MRU File actions in the overall File actions from the
             // new MRU filename cache.
-            if ( _mruFileActions != null ) {
-                _mruFileActions.updateMruFileActions( _mruFilenameCache );
+            if ( mruFileActions != null ) {
+                mruFileActions.updateMruFileActions( mruFilenameCache );
             }
         }
         catch ( final IOException ioe ) {
@@ -1838,7 +1717,7 @@ public abstract class XStage extends Stage
         // changing the cache order.
         try {
             final int mruIndex = mruId - 1;
-            final String mruFilename = _mruFilenameCache.get( mruIndex );
+            final String mruFilename = mruFilenameCache.get( mruIndex );
             final File mruFile = new File( mruFilename );
             return mruFile;
         }

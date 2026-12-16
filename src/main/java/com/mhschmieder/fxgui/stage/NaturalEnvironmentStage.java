@@ -49,6 +49,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
 import javafx.scene.paint.Color;
+import javafx.stage.Modality;
 
 public final class NaturalEnvironmentStage extends XStage {
 
@@ -60,30 +61,38 @@ public final class NaturalEnvironmentStage extends XStage {
     public static final int NATURAL_ENVIRONMENT_STAGE_Y_DEFAULT = 20;
     private static final int NATURAL_ENVIRONMENT_STAGE_WIDTH_DEFAULT = 640;
     private static final int NATURAL_ENVIRONMENT_STAGE_HEIGHT_DEFAULT = 400;
+
     // Flag for whether vector graphics are supported.
     private final boolean _vectorGraphicsSupported;
+
     // Flag for whether Use Air Attenuation should be initialized to on or off.
     private final boolean _initialUseAirAttenuation;
+
     // Declare the actions.
     public NaturalEnvironmentActions _actions;
+
     // Declare the main tool bar.
     public NaturalEnvironmentToolBar _toolBar;
+
     // Declare the main content pane.
     public NaturalEnvironmentPane _naturalEnvironmentPane;
+
     // Cache a reference to the global Natural Environment.
     public NaturalEnvironmentProperties _naturalEnvironmentProperties;
 
     @SuppressWarnings( "nls" )
-    public NaturalEnvironmentStage( final ProductBranding productBranding,
+    public NaturalEnvironmentStage( final ProductBranding pProductBranding,
                                     final ClientProperties pClientProperties,
                                     final boolean vectorGraphicsSupported,
                                     final boolean initialUseAirAttenuation ) {
         // Always call the superclass constructor first!
-        super( NATURAL_ENVIRONMENT_FRAME_TITLE_DEFAULT,
+        super( Modality.NONE,
+               NATURAL_ENVIRONMENT_FRAME_TITLE_DEFAULT,
                "naturalEnvironment2",
                true,
                true,
-               productBranding,
+               false,
+               pProductBranding,
                pClientProperties );
 
         _vectorGraphicsSupported = vectorGraphicsSupported;

@@ -46,6 +46,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.BorderPane;
+import javafx.stage.Modality;
 
 public class SessionLogViewer extends XStage {
 
@@ -62,22 +63,22 @@ public class SessionLogViewer extends XStage {
     protected TextArea _sessionLogTextArea;
 
     public SessionLogViewer( final String sessionLogFilename,
-                             final ProductBranding productBranding,
+                             final ProductBranding pProductBranding,
                              final ClientProperties pClientProperties ) {
         this( sessionLogFilename,
-              productBranding,
+              pProductBranding,
               pClientProperties,
               true );
     }
 
     public SessionLogViewer( final String sessionLogFilename,
-                             final ProductBranding productBranding,
+                             final ProductBranding pProductBranding,
                              final ClientProperties pClientProperties,
                              final boolean allowSessionLogRestart ) {
-        this( productBranding.productName + SESSION_LOG_VIEWER_TITLE_DEFAULT,
+        this( pProductBranding.productName + SESSION_LOG_VIEWER_TITLE_DEFAULT,
               "sessionLogViewer",
               sessionLogFilename,
-              productBranding,
+              pProductBranding,
               pClientProperties,
               allowSessionLogRestart );
     }
@@ -85,15 +86,22 @@ public class SessionLogViewer extends XStage {
     public SessionLogViewer( final String title,
                              final String windowKeyPrefix,
                              final String sessionLogFilename,
-                             final ProductBranding productBranding,
+                             final ProductBranding pProductBranding,
                              final ClientProperties pClientProperties,
                              final boolean allowSessionLogRestart ) {
         // Always call the superclass constructor first!
-        super( title, windowKeyPrefix, productBranding, pClientProperties );
+        super( Modality.NONE,
+               title,
+               windowKeyPrefix,
+               false,
+               false,
+               false,
+               pProductBranding,
+               pClientProperties );
 
         _sessionLogFilename = sessionLogFilename;
 
-        _defaultTitle = new StringBuilder( title );
+        defaultTitle = new StringBuilder( title );
 
         try {
             initStage( allowSessionLogRestart );
@@ -278,7 +286,7 @@ public class SessionLogViewer extends XStage {
             cssStylesheet = "*** UNSPECIFIED ***";
         }
         LogUtilities.generateSessionLogHeader( clientProperties,
-                                               _productBranding,
+                                               productBranding,
                                                cssStylesheet );
 
         // Update the Session Log File Cache to reflect the erasure.

@@ -47,6 +47,7 @@ import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
 
 public class DataTableViewer extends XStage {
 
@@ -56,26 +57,28 @@ public class DataTableViewer extends XStage {
     // Declare the table that will hold the dynamically loaded data.
     private DataTableView _tableView;
 
-    public DataTableViewer( final ProductBranding productBranding,
+    public DataTableViewer( final ProductBranding pProductBranding,
                             final ClientProperties pClientProperties ) {
         this( "CSV Viewer",
               "csvViewer",
               "/icons/led24/DocExcelCsv16.png",
-              productBranding,
+              pProductBranding,
               pClientProperties );
     }
 
     public DataTableViewer( final String title,
                             final String windowKeyPrefix,
                             final String jarRelativeIconFilename,
-                            final ProductBranding productBranding,
+                            final ProductBranding pProductBranding,
                             final ClientProperties pClientProperties ) {
         // Always call the superclass constructor first!
-        super( title,
+        super( Modality.NONE,
+               title,
                windowKeyPrefix,
                true,
                true,
-               productBranding,
+               false,
+               pProductBranding,
                pClientProperties );
 
         try {

@@ -47,6 +47,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
 import javafx.scene.paint.Color;
+import javafx.stage.Modality;
 
 public final class Region2DStage extends XStage {
 
@@ -57,14 +58,19 @@ public final class Region2DStage extends XStage {
     public static final int REGION2D_STAGE_Y_DEFAULT = 20;
     private static final int REGION2D_STAGE_WIDTH_DEFAULT = 700;
     private static final int REGION2D_STAGE_HEIGHT_DEFAULT = 440;
+
     // Flag for whether vector graphics are supported.
     protected final boolean _vectorGraphicsSupported;
+
     // Declare the actions.
     public Region2DActions _actions;
+
     // Declare the main tool bar.
     public Region2DToolBar _toolBar;
+
     // Declare the main content pane.
     protected Region2DPane _region2DPane;
+
     // Cache a reference to the global Region2D.
     protected Region2DProperties region2DProperties;
 
@@ -72,15 +78,17 @@ public final class Region2DStage extends XStage {
                           final String windowKeyPrefix,
                           final String jarRelativeIconFilename,
                           final String pGraphicsCategory,
-                          final ProductBranding productBranding,
+                          final ProductBranding pProductBranding,
                           final ClientProperties pClientProperties,
                           final boolean vectorGraphicsSupported ) {
         // Always call the superclass constructor first!
-        super( frameTitle,
+        super( Modality.NONE,
+               frameTitle,
                windowKeyPrefix,
                true,
                true,
-               productBranding,
+               false,
+               pProductBranding,
                pClientProperties );
 
         graphicsCategory = pGraphicsCategory;

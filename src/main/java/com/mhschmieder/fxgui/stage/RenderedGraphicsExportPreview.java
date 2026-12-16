@@ -142,7 +142,7 @@ public final class RenderedGraphicsExportPreview extends ExportPreview {
         // creator, as usually this DSC Header field refers to the app anyway.
         final StringBuilder savedFrom = new StringBuilder();
         savedFrom.append( "Saved from " );
-        savedFrom.append( _productBranding.productVersionProtected );
+        savedFrom.append( productBranding.productVersionProtected );
         savedFrom.append( "; Locale = " );
         savedFrom.append( clientProperties.locale.getDisplayName() );
         final String creator = savedFrom.toString();
@@ -184,7 +184,7 @@ public final class RenderedGraphicsExportPreview extends ExportPreview {
         // Until we add a GUI field for author, set this app as default author.
         final StringBuilder savedFrom = new StringBuilder();
         savedFrom.append( "Saved from " ); //$NON-NLS-1$
-        savedFrom.append( _productBranding.productVersionProtected );
+        savedFrom.append( productBranding.productVersionProtected );
         savedFrom.append( "; Locale = " ); //$NON-NLS-1$
         savedFrom.append( clientProperties.locale.getDisplayName() );
         final String author = savedFrom.toString();
@@ -325,8 +325,7 @@ public final class RenderedGraphicsExportPreview extends ExportPreview {
     @Override
     public boolean fileExport() {
         // Forward to the stock Rendered Graphics Export handler.
-        return fileExportRenderedGraphics( this,
-                                           _defaultDirectory,
+        return fileExportRenderedGraphics( this, defaultDirectory,
                                            clientProperties,
                                            getGraphicsCategory() );
     }

@@ -45,6 +45,7 @@ import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.HeaderBar;
 import javafx.scene.paint.Color;
+import javafx.stage.Modality;
 import javafx.stage.StageStyle;
 
 public final class ProjectPropertiesEditor extends XStage {
@@ -73,10 +74,12 @@ public final class ProjectPropertiesEditor extends XStage {
         // Always call the superclass constructor first!
         // NOTE: The window key prefix is bumped whenever default size changes.
         super( StageStyle.EXTENDED,
+               Modality.NONE,
                pProjectCategory + " Properties",
                pProjectCategory.toLowerCase( Locale.US ) + "Properties3",
                true,
                true,
+               false,
                pProductBranding,
                pClientProperties );
 

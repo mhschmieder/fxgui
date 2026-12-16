@@ -37,6 +37,7 @@ import com.mhschmieder.jgraphics.input.ScrollingSensitivity;
 
 import javafx.beans.property.DoubleProperty;
 import javafx.scene.Node;
+import javafx.stage.Modality;
 
 /**
  * This is a generalized Stage for hosting a simple Opacity control.
@@ -53,10 +54,17 @@ public final class OpacityStage extends XStage {
     public OpacityStage( final String title,
                          final String windowKeyPrefix,
                          final String opacityEditorLabel,
-                         final ProductBranding productBranding,
+                         final ProductBranding pProductBranding,
                          final ClientProperties pClientProperties ) {
         // Always call the superclass constructor first!
-        super( title, windowKeyPrefix, productBranding, pClientProperties );
+        super( Modality.NONE,
+               title,
+               windowKeyPrefix,
+               false,
+               false,
+               false,
+               pProductBranding,
+               pClientProperties );
 
         _opacityEditorLabel = opacityEditorLabel;
 
@@ -68,10 +76,12 @@ public final class OpacityStage extends XStage {
         }
     }
 
-    @SuppressWarnings( "nls" )
     private void initStage() {
         // First have the superclass initialize its content.
-        initStage( "/icons/ahaSoft/TransparentColor16.png", 450d, 120d, false );
+        initStage( "/icons/ahaSoft/TransparentColor16.png",
+                   450.0d,
+                   120.0d,
+                   false );
     }
 
     public double getOpacityPercent() {

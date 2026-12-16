@@ -42,6 +42,7 @@ import javafx.application.HostServices;
 import javafx.application.Platform;
 import javafx.scene.control.MenuBar;
 import javafx.scene.image.Image;
+import javafx.stage.Modality;
 import javafx.stage.Window;
 
 // This class implements the basic features that all applications should share.
@@ -69,16 +70,17 @@ public abstract class MainApplicationStage extends XStage
     protected MainApplicationStage( final String title,
                                     final String windowKeyPrefix,
                                     final String jarRelativeSplashScreenFileName,
-                                    final boolean supportsRenderedGraphicsExport,
-                                    final ProductBranding productBranding,
+                                    final boolean pSupportsRenderedGraphicsExport,
+                                    final ProductBranding pProductBranding,
                                     final ClientProperties pClientProperties ) {
         // Always call the superclass constructor first!
-        super( title,
+        super( Modality.NONE,
+               title,
                windowKeyPrefix,
                true,
                true,
-               supportsRenderedGraphicsExport,
-               productBranding,
+               pSupportsRenderedGraphicsExport,
+               pProductBranding,
                pClientProperties );
 
         _splashScreenFileName = jarRelativeSplashScreenFileName;
@@ -111,7 +113,7 @@ public abstract class MainApplicationStage extends XStage
 
         // Use the fully qualified application name, which defaults to the
         // basic product name augmented by the optional product level.
-        _defaultTitle = new StringBuilder( _productBranding.applicationName );
+        defaultTitle = new StringBuilder( productBranding.applicationName );
 
         // Make the container for the necessary third-party attributions.
         // NOTE: This is done in this super-class, in case there are any
@@ -132,11 +134,10 @@ public abstract class MainApplicationStage extends XStage
         // Make the About Box, using the designated Splash Screen Image.
         _aboutBox = new AboutBox( splashScreenImage,
                                   true,
-                                  clientProperties.systemType,
-                                  _productBranding,
+                                  clientProperties.systemType, productBranding,
                                   _thirdPartyAttributions,
                                   true );
-        _windowManager.addPopup( _aboutBox );
+        windowManager.addPopup( _aboutBox );
 
         // TODO: Find a way to pass in necessary arguments for a general
         //  construction of the EULA and Preferences Pane here, as otherwise
@@ -175,7 +176,7 @@ public abstract class MainApplicationStage extends XStage
     public void about() {
         // Display the About Box until the user dismisses it.
         if ( !_aboutBox.isShowing() ) {
-            _aboutBox.show( _popupOwner );
+            _aboutBox.show( popupOwner );
         }
     }
 
@@ -192,7 +193,7 @@ public abstract class MainApplicationStage extends XStage
     public final void preferences() {
         // Display the Preferences Notice until the user dismisses it.
         if ( !_preferencesNotice.isShowing() ) {
-            _preferencesNotice.show( _popupOwner );
+            _preferencesNotice.show( popupOwner );
         }
     }
 
@@ -214,7 +215,7 @@ public abstract class MainApplicationStage extends XStage
 
     public final void doEula() {
         // Display the EULA until the user dismisses it.
-        eula( _popupOwner );
+        eula( popupOwner );
     }
 
     public final void eula( final Window popupOwner ) {

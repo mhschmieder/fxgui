@@ -78,6 +78,7 @@ public abstract class ExportPreview extends XStage {
                windowKeyPrefix,
                showDirtyFlag,
                frameTitleManager,
+               false,
                productBranding,
                pClientProperties );
 
@@ -145,7 +146,7 @@ public abstract class ExportPreview extends XStage {
 
         // Set the Export Options (when present) and Action Buttons to the
         // bottom of the layout.
-        _root.setBottom( buttonPane );
+        root.setBottom( buttonPane );
 
         // Load the event handler for the Export Button.
         _exportButton.setOnAction( evt -> export() );

@@ -41,6 +41,7 @@ import com.mhschmieder.jphysics.measure.DistanceUnit;
 
 import javafx.scene.Node;
 import javafx.scene.control.ToolBar;
+import javafx.stage.Modality;
 
 public final class DrawingLimitsStage extends XStage {
 
@@ -61,19 +62,21 @@ public final class DrawingLimitsStage extends XStage {
     public DrawingLimitsPane drawingLimitsPane;
 
     // Cache the Auto-Sync label, as it is needed by lazy initialization.
-    protected String autoSyncLabel;
+    private final String autoSyncLabel;
 
     // Cache a reference to the global Drawing Limits.
-    protected DrawingLimitsProperties drawingLimitsProperties;
+    private DrawingLimitsProperties drawingLimitsProperties;
 
     public DrawingLimitsStage( final String pAutoSyncLabel,
                                final ProductBranding pProductBranding,
                                final ClientProperties pClientProperties ) {
         // Always call the superclass constructor first!
-        super( DRAWING_LIMITS_FRAME_TITLE_DEFAULT,
+        super( Modality.NONE,
+               DRAWING_LIMITS_FRAME_TITLE_DEFAULT,
                "drawingLimits",
                true,
                true,
+               false,
                pProductBranding,
                pClientProperties );
 

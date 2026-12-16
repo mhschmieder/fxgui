@@ -38,6 +38,7 @@ import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.scene.Node;
 import javafx.scene.control.ToolBar;
+import javafx.stage.Modality;
 
 public final class DitheringStage extends XStage {
 
@@ -60,8 +61,12 @@ public final class DitheringStage extends XStage {
                            final ClientProperties pClientProperties,
                            final boolean pInitialDisableDithering ) {
         // Always call the superclass constructor first!
-        super( DITHERING_FRAME_TITLE_DEFAULT,
+        super( Modality.NONE,
+               DITHERING_FRAME_TITLE_DEFAULT,
                "dithering",
+               false,
+               false,
+               false,
                pProductBranding,
                pClientProperties );
 

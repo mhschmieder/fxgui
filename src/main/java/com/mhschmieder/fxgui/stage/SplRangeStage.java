@@ -38,6 +38,7 @@ import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.scene.Node;
 import javafx.scene.control.ToolBar;
+import javafx.stage.Modality;
 
 public final class SplRangeStage extends XStage {
 
@@ -60,8 +61,12 @@ public final class SplRangeStage extends XStage {
                           final ClientProperties pClientProperties,
                           final boolean pUseExtendedRange ) {
         // Always call the superclass constructor first!
-        super( SPL_RANGE_FRAME_TITLE_DEFAULT,
+        super( Modality.NONE,
+               SPL_RANGE_FRAME_TITLE_DEFAULT,
                "splRange",
+               false,
+               false,
+               false,
                pProductBranding,
                pClientProperties );
 
