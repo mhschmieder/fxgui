@@ -30,6 +30,8 @@
  */
 package com.mhschmieder.fxgui.application;
 
+import ch.qos.logback.classic.LoggerContext;
+import ch.qos.logback.core.rolling.RollingFileAppender;
 import com.mhschmieder.fxgui.concurrent.task.MainApplicationLoadTask;
 import com.mhschmieder.fxgui.demo.DemoStage;
 import com.mhschmieder.fxgui.stage.MainApplicationStage;
@@ -37,21 +39,22 @@ import com.mhschmieder.jcommons.branding.ProductBranding;
 import com.mhschmieder.jcommons.branding.ProductVersion;
 import com.mhschmieder.jcommons.io.IoUtilities;
 import com.mhschmieder.jcommons.io.LogUtilities;
+import com.mhschmieder.jcommons.io.LoggerOutputStream;
 import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jcommons.util.GlobalUtilities;
 import com.mhschmieder.jcommons.util.SystemUtilities;
-
-import java.io.File;
-import java.util.Map;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-
 import javafx.application.Application;
 import javafx.application.HostServices;
 import javafx.application.Platform;
 import javafx.stage.Stage;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.slf4j.event.Level;
+
+import java.io.PrintStream;
+import java.util.Map;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
 
 /**
  * An extension of JavaFX Application class that shows how to make use of this
@@ -63,14 +66,17 @@ import javafx.stage.Stage;
  */
 public class XApplication extends Application {
 
-    public static final Logger LOG
-            = Logger.getLogger( XApplication.class.getName() );
+    public static final Logger LOGGER
+            = LoggerFactory.getLogger( XApplication.class.getName() );
+
     /**
      * Declare an executor for convenient access to concurrency and threading.
      */
     private final ScheduledExecutorService executor
-            = Executors.newScheduledThreadPool( 1,
-                                                Executors.defaultThreadFactory() );
+            = Executors.newScheduledThreadPool(
+            1,
+            Executors.defaultThreadFactory() );
+
     // Declare class-level variables for context that might be needed by several
     // overridden methods called by the JVM during Application start() and
     // stop() methods. Everything else can be local method variables.
@@ -120,10 +126,10 @@ public class XApplication extends Application {
 
         // Get the encapsulated application parameters to forward to the session
         // context initialization. This includes JNLP parameters and
-        // command-line
-        // JVM arguments. The preferred CSS Style Sheet can be passed here too.
-        // NOTE: We currently set system parameters and do not pass command
-        //  line arguments, but it is worth revisiting this strategy.
+        // command-line JVM arguments. The preferred CSS Style Sheet can be
+        // passed here too.
+        // NOTE: We currently set system parameters and do not pass command line
+        //  arguments, but it is worth revisiting this strategy.
         final Parameters parameters = getParameters();
         final Map< String, String > namedArguments = parameters.getNamed();
 
@@ -133,8 +139,7 @@ public class XApplication extends Application {
         // Layout the Splash Screen so it is ready to go when we get a Stage.
         // NOTE: This is OK to do on the JavaFX Launcher Thread vs. the JavaFX
         //  Application Thread, as we hold off on working with Scenes or Stages,
-        //  and as the image loading might take awhile so should be
-        //  front-loaded.
+        //  and as image loading might take awhile so should be front-loaded.
         splashScreenManager = new SplashScreenManager(
                 jarRelativeSplashScreenFilename,
                 productBranding );
@@ -143,6 +148,10 @@ public class XApplication extends Application {
         LogUtilities.generateSessionLogHeader( clientProperties,
                                                productBranding,
                                                cssStylesheet );
+
+        // NOTE: This is considered safer than calling allowing the last window
+        //  closed to automatically invoke System.exit().
+        Platform.setImplicitExit( false );
     }
 
     /**
@@ -259,33 +268,72 @@ public class XApplication extends Application {
     /**
      * Sets up logging for the full application life cycle.
      * <p>
-     * TODO: Your application should override this method if it uses log4j or
-     *  has another preferred way of redirecting logging and System prints.
+     * This redirects STDERR and STDOUT to account for legacy use (and
+     * third-party library use) of System.err.println(), System.out.println(),
+     * and Exception.printStackTrace() -- all of which are now deprecated.
+     * <p>
+     * NOTE: Be sure to set up the configuration of Logback by placing a custom
+     *  logback.xml file in src/main/resources at the top level of your app. It
+     *  is easy to find examples of these files online for customization.
+     * <p>
+     * TODO: Your application should override this method if it uses something
+     *  other than slf4j (log4j is now deprecated) or if it has another
+     *  preferred way of redirecting logging and System prints.
      */
     public void setUpLogging() {
-        // Redirect STDERR and STDOUT to account for legacy use (and third-party
-        // library use) of System.err.println(), System.out.println(), and
-        // Exception.printStackTrace() -- all of which are now deprecated.
-        // NOTE: The default temporary directory may not be writable.
-        try {
-            final String sessionLogName = getSessionLogName();
-            final File sessionLogFile = File.createTempFile( sessionLogName,
-                                                             ".txt" );
+        // NOTE: This is to prevent a current exception in internal Java from
+        //  polluting the log file as removing the last item from a TableView
+        //  throws an ArrayIndexOutOfBoundsException why trying to sync to the
+        //  backend sorted list collection of selected items.
+        Thread.setDefaultUncaughtExceptionHandler( ( t, e ) -> {
+            if ( "JavaFX Application Thread".equals( t.getName() )
+                 && e instanceof ArrayIndexOutOfBoundsException
+                 && e.getStackTrace().length > 0
+                 && e.getStackTrace()[ 0 ].getClassName()
+                                          .startsWith( "java.lang.System" ) ) {
+                // Swallow the thread and exit.
+                return;
+            }
 
-            // During early development, it is best to leave the log file on
-            // disc.
-            // In a mature application, this file is used instead to refresh
-            // a log
-            // viewer with export capabilities, either automatically or on
-            // demand.
-            sessionLogFile.deleteOnExit();
-
-            sessionLogFilename = sessionLogFile.getCanonicalPath();
-            LogUtilities.redirectLogging( sessionLogFilename );
-        }
-        catch ( final Exception e ) {
             e.printStackTrace();
-        }
+        } );
+
+        // NOTE: The shutdown hook is used to roll over the log file on closing
+        //  the application. AIM has inconsistencies where a large file from the
+        //  prior session is not being moved to the next index and creating a
+        //  fresh file on start. The current suspicion is the the file had not
+        //  gotten a lock to copy over in time before writing the initial
+        //  information to the log file causing the rollover to fail out.
+        //
+        // NOTE: This will only run on any normal exit. Not necessarily
+        //  guaranteed if forced exit from an aspect such as Task Manager or
+        //  potentially from the IDE.
+        final Thread shutdownHook = Thread.ofVirtual().unstarted( () -> {
+            // NOTE: This logic and custom class is specific for starting a new
+            //  log file on app startup. This functionality is one of two
+            //  aspects not supported out of the box compared to log4j2.
+            final LoggerContext context
+                    = ( LoggerContext ) LoggerFactory.getILoggerFactory();
+            final RollingFileAppender< ? > appender
+                    = ( RollingFileAppender< ? > ) context.getLogger(
+                    "ROOT" ).getAppender( "ROLLING" );
+            if ( appender != null ) {
+                appender.rollover();
+            }
+        } );
+        Runtime.getRuntime().addShutdownHook( shutdownHook );
+
+        // NOTE: This approach does not give us something to assign to the class
+        //  variable "sessionLogFilename", but it isn't used in all apps. This
+        //  is a safer approach though as the default temporary directory (our
+        //  previous approach) may not be writable or accessible.
+        final Logger rootLogger = LoggerFactory.getLogger( "root" );
+
+        System.setOut( new PrintStream( new LoggerOutputStream(
+                rootLogger, Level.INFO ), true ) );
+
+        System.setErr( new PrintStream( new LoggerOutputStream(
+                rootLogger, Level.ERROR ), true ) );
     }
 
     /**
@@ -320,7 +368,7 @@ public class XApplication extends Application {
         // cleaner
         // and safer than calling System.exit(), which is deprecated.
         Runtime.getRuntime().addShutdownHook( new Thread( () -> {
-            LOG.log( Level.INFO, "System Shutting Down" );
+            LOGGER.info( "System Shutting Down" );
             executor.shutdownNow();
         } ) );
 

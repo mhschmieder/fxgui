@@ -34,6 +34,7 @@ import com.mhschmieder.fxcontrols.action.BackgroundColorChoices;
 import com.mhschmieder.fxcontrols.action.MruFileActions;
 import com.mhschmieder.fxcontrols.action.WindowSizeActions;
 import com.mhschmieder.fxcontrols.action.XAction;
+import com.mhschmieder.fxcontrols.util.MessageFactory;
 import com.mhschmieder.fxcontrols.util.RegionUtilities;
 import com.mhschmieder.fxgraphics.image.ImageUtilities;
 import com.mhschmieder.fxgraphics.io.RasterGraphicsExportOptions;
@@ -41,10 +42,14 @@ import com.mhschmieder.fxgraphics.io.VectorGraphicsExportOptions;
 import com.mhschmieder.fxgraphics.paint.ColorConstants;
 import com.mhschmieder.fxgraphics.paint.ForegroundManager;
 import com.mhschmieder.fxgui.application.ApplicationWindowHandler;
+import com.mhschmieder.fxgui.dialog.DialogUtilities;
 import com.mhschmieder.fxgui.event.FileActionHandler;
 import com.mhschmieder.fxgui.print.PrintManager;
 import com.mhschmieder.fxgui.util.GuiUtilities;
 import com.mhschmieder.jcommons.branding.ProductBranding;
+import com.mhschmieder.jcommons.io.FileMode;
+import com.mhschmieder.jcommons.io.FileUtilities;
+import com.mhschmieder.jcommons.io.FilenameUtilities;
 import com.mhschmieder.jcommons.io.IoUtilities;
 import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jcommons.util.GlobalUtilities;
@@ -57,9 +62,11 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.text.NumberFormat;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Optional;
 import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
 import java.util.stream.Stream;
@@ -69,6 +76,7 @@ import javafx.geometry.Rectangle2D;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.MenuBar;
 import javafx.scene.control.ToolBar;
 import javafx.scene.image.Image;
@@ -296,14 +304,15 @@ public abstract class XStage extends Stage
     // The MRU File List is handled uniformly, when supported, so register all
     // the action callbacks here as otherwise we would have cut/paste code that
     // is hard to maintain and verify as complete and correct.
-    public final void addMruFileActionListeners( final MruFileActions mruFileActions ) {
+    public final void addMruFileActionListeners(
+            final MruFileActions pMruFileActions ) {
         // Cache the MRU Menu Item Group, for later updates.
-        this.mruFileActions = mruFileActions;
+        mruFileActions = pMruFileActions;
 
         // Load the event handlers for the MRU File actions.
-        final int mruSize = mruFileActions._mruFileActions.length;
+        final int mruSize = pMruFileActions._mruFileActions.length;
         for ( int i = 0; i < mruSize; i++ ) {
-            final XAction mruFileAction = mruFileActions._mruFileActions[ i ];
+            final XAction mruFileAction = pMruFileActions._mruFileActions[ i ];
             final int mruFileNumber = i + 1;
             mruFileAction.setEventHandler( evt -> doMruFile( mruFileNumber ) );
         }
@@ -387,7 +396,7 @@ public abstract class XStage extends Stage
     // Hide all of Windows associated with this Stage, including this Stage.
     @Override
     public void hideAllWindows() {
-        // First, hide all of the secondary windows owned by this Stage.
+        // First, hide all the secondary windows owned by this Stage.
         windowManager.hideAllWindows();
 
         // Finally, hide this window as well, by setting it invisible.
@@ -419,9 +428,9 @@ public abstract class XStage extends Stage
     //  not declared abstract and is instead given a default implementation
     //  that at least loads basic shared functionality such as window layout,
     //  background color, default directory, and MRU filename cache.
-    // TODO: Make a preferences object instead, with get/set methods, which
-    //  can be set from CSV, XML, or stored User Preferences? See the example
-    //  in Listing 3.3 on p. 37 of "More Java Pitfalls" (Wiley), and include
+    // TODO: Make a preferences object instead, with get/set methods, which can
+    //  be set from CSV, XML, or stored User Preferences? See the example in
+    //  Listing 3.3 on p. 37 of "More Java Pitfalls" (Wiley), and include
     //  static default values for better modularity, or follow the examples
     //  from Gralev, using an XML file for default preferences, first loading
     //  all from the top app node then pass the hash set via Java Properties?
@@ -440,9 +449,9 @@ public abstract class XStage extends Stage
         setBackgroundColor( backgroundColor );
 
         // Reset the default directory for local file operations.
-        final File defaultDirectory
+        final File newDefaultDirectory
                 = PreferenceUtilities.loadDefaultDirectoryPreference( prefs );
-        setDefaultDirectory( defaultDirectory );
+        setDefaultDirectory( newDefaultDirectory );
 
         // Re-populate the MRU filename cache from the previous session.
         final String[] mruFilenames = PreferenceUtilities.loadMruPreferences(
@@ -541,26 +550,26 @@ public abstract class XStage extends Stage
     @Override
     public final void restoreWindowLayout( final Preferences prefs ) {
         // Get the window key prefix for Window Layout Preferences.
-        final String windowKeyPrefix = getWindowKeyPrefix();
+        final String currentWindowKeyPrefix = getWindowKeyPrefix();
 
         // If this window has no key prefix, it can't restore preferences.
-        if ( ( windowKeyPrefix == null ) || windowKeyPrefix.isEmpty() ) {
+        if ( ( currentWindowKeyPrefix == null ) || currentWindowKeyPrefix.isEmpty() ) {
             // Attempt to set the default window size.
             setWindowSize( defaultWindowSize );
             return;
         }
 
         // Restore the preferred window size from the last session.
-        final String windowWidthKey = windowKeyPrefix + "Width";
+        final String windowWidthKey = currentWindowKeyPrefix + "Width";
         final double windowWidthValue = prefs.getDouble( windowWidthKey,
                                                          defaultWindowSize.getWidth() );
-        final String windowHeightKey = windowKeyPrefix + "Height";
+        final String windowHeightKey = currentWindowKeyPrefix + "Height";
         final double windowHeightValue = prefs.getDouble( windowHeightKey,
                                                           defaultWindowSize.getHeight() );
         setPreferredWindowSize( windowWidthValue, windowHeightValue );
 
         // Determine whether the user was in Full Screen Mode when they exited.
-        final String fullScreenModeKey = windowKeyPrefix + "FullScreenMode";
+        final String fullScreenModeKey = currentWindowKeyPrefix + "FullScreenMode";
         final boolean fullScreenMode = prefs.getBoolean( fullScreenModeKey,
                                                          false );
         if ( fullScreenMode ) {
@@ -573,7 +582,7 @@ public abstract class XStage extends Stage
         }
 
         // Determine whether the user was in Maximized Mode when they exited.
-        final String maximizedModeKey = windowKeyPrefix + "MaximizedMode";
+        final String maximizedModeKey = currentWindowKeyPrefix + "MaximizedMode";
         final boolean maximizedMode = prefs.getBoolean( maximizedModeKey,
                                                         false );
         if ( maximizedMode ) {
@@ -588,10 +597,10 @@ public abstract class XStage extends Stage
         // Restore the window's cached layout location from the last session.
         // NOTE: Default location accounts for issues with corner areas on some
         //  OS versions, but may be too much for smaller screens.
-        final String windowXKey = windowKeyPrefix + "X";
-        final double windowXValue = prefs.getDouble( windowXKey, 100d );
-        final String windowYKey = windowKeyPrefix + "Y";
-        final double windowYValue = prefs.getDouble( windowYKey, 100d );
+        final String windowXKey = currentWindowKeyPrefix + "X";
+        final double windowXValue = prefs.getDouble( windowXKey, 100.0d );
+        final String windowYKey = currentWindowKeyPrefix + "Y";
+        final double windowYValue = prefs.getDouble( windowYKey, 100.0d );
         setWindowLocation( windowXValue, windowYValue );
 
         // Attempt to explicitly set the adjusted preferred window size.
@@ -643,28 +652,28 @@ public abstract class XStage extends Stage
     @Override
     public final void saveWindowLayout( final Preferences prefs ) {
         // Get the window key prefix for Window Layout Preferences.
-        final String windowKeyPrefix = getWindowKeyPrefix();
+        final String currentWindowKeyPrefix = getWindowKeyPrefix();
 
         // If this window has no key prefix, it can't save preferences.
-        if ( ( windowKeyPrefix == null ) || windowKeyPrefix.isEmpty() ) {
+        if ( ( currentWindowKeyPrefix == null ) || currentWindowKeyPrefix.isEmpty() ) {
             return;
         }
 
         // Save the window's preferred layout location.
-        final String windowXKey = windowKeyPrefix + "X";
+        final String windowXKey = currentWindowKeyPrefix + "X";
         final double windowXValue = getX();
         prefs.putDouble( windowXKey, windowXValue );
-        final String windowYKey = windowKeyPrefix + "Y";
+        final String windowYKey = currentWindowKeyPrefix + "Y";
         final double windowYValue = getY();
         prefs.putDouble( windowYKey, windowYValue );
 
         // Determine whether the user was in Full Screen Mode when they exited.
-        final String fullScreenModeKey = windowKeyPrefix + "FullScreenMode";
+        final String fullScreenModeKey = currentWindowKeyPrefix + "FullScreenMode";
         final boolean fullScreenMode = isFullScreen();
         prefs.putBoolean( fullScreenModeKey, fullScreenMode );
 
         // Determine whether the user was in Maximized Mode when they exited.
-        final String maximizedModeKey = windowKeyPrefix + "MaximizedMode";
+        final String maximizedModeKey = currentWindowKeyPrefix + "MaximizedMode";
         final boolean maximizedMode = isMaximized();
         prefs.putBoolean( maximizedModeKey, maximizedMode );
 
@@ -673,12 +682,12 @@ public abstract class XStage extends Stage
         // save the last cached Preferred Size instead, as Full Screen Mode Size
         // and Maximized Mode Size should only be modes and never used directly
         // (the OS knows best how to apply them).
-        final String windowWidthKey = windowKeyPrefix + "Width";
+        final String windowWidthKey = currentWindowKeyPrefix + "Width";
         final double windowWidthValue = ( fullScreenMode || maximizedMode )
                                         ? preferredWindowSize.getWidth()
                                         : getWidth();
         prefs.putDouble( windowWidthKey, windowWidthValue );
-        final String windowHeightKey = windowKeyPrefix + "Height";
+        final String windowHeightKey = currentWindowKeyPrefix + "Height";
         final double windowHeightValue = ( fullScreenMode || maximizedMode )
                                          ? preferredWindowSize.getHeight()
                                          : getHeight();
@@ -1174,9 +1183,9 @@ public abstract class XStage extends Stage
         final MenuBar menuBar = loadActionPane( jarRelativeIconFilename );
 
         // Load and set the main Content Node, if valid.
-        final Node content = loadContent();
-        if ( content != null ) {
-            setContent( content );
+        final Node loadedContent = loadContent();
+        if ( loadedContent != null ) {
+            setContent( loadedContent );
         }
 
         // The main window construction is complete; now we can set the scene.
@@ -1466,7 +1475,7 @@ public abstract class XStage extends Stage
                                   newSceneWidth ) -> handleWindowWidthChange() );
         getScene().heightProperty()
                   .addListener( ( observableValue, oldSceneHeight,
-                                  newSceneHeight ) -> handleWindowHeighthChange() );
+                                  newSceneHeight ) -> handleWindowHeightChange() );
     }
 
     // NOTE: Not all stages have file loaders, so a concrete no-op
@@ -1481,10 +1490,10 @@ public abstract class XStage extends Stage
                                      newSceneWidth ) -> handleWindowWidthChange() );
         getScene().heightProperty()
                   .removeListener( ( observableValue, oldSceneHeight,
-                                     newSceneHeight ) -> handleWindowHeighthChange() );
+                                     newSceneHeight ) -> handleWindowHeightChange() );
     }
 
-    protected void handleWindowHeighthChange() {
+    protected void handleWindowHeightChange() {
         // The correct way to listen for window resizes is to add Change
         // Listeners to the width and height properties of the scene.
         // NOTE: These events happen incrementally, which is way too much.
@@ -1509,6 +1518,19 @@ public abstract class XStage extends Stage
         }
     }
 
+    public File getDefaultDirectory() {
+        return defaultDirectory;
+    }
+
+    // NOTE: Unlike most applications, we allow separate default directories
+    //  per window as usually there is different functionality that may use
+    //  files that need to be in different locations due to how they are used in
+    //  overall user workflow with other applications.
+    @Override
+    public void setDefaultDirectory( final File pDefaultDirectory ) {
+        defaultDirectory = pDefaultDirectory;
+    }
+
     /**
      * Returns a project file with a unique name to avoid overwriting files.
      *
@@ -1521,25 +1543,25 @@ public abstract class XStage extends Stage
                                        final String defaultFileSuffix ) {
         // If the current default directory is null, switch to the current
         // user directory as more likely to always be valid and non-null.
-        File defaultDirectory = getDefaultDirectory();
-        if ( defaultDirectory == null ) {
-            defaultDirectory = new File( System.getProperty( "user.dir" ) );
+        File defaultProjectDirectory = getDefaultDirectory();
+        if ( defaultProjectDirectory == null ) {
+            defaultProjectDirectory = new File( System.getProperty( "user.dir" ) );
         }
         Path defaultDirectoryPath = null;
 
         try {
             // Check if the default directory exists and is writable. Otherwise,
             // use the current user directory (if valid).
-            defaultDirectoryPath = defaultDirectory.toPath();
+            defaultDirectoryPath = defaultProjectDirectory.toPath();
             if ( !Files.isDirectory( defaultDirectoryPath )
                  || !Files.isWritable( defaultDirectoryPath ) ) {
-                defaultDirectory = FileUtils.getUserDirectory();
-                defaultDirectoryPath = defaultDirectory.toPath();
+                defaultProjectDirectory = FileUtils.getUserDirectory();
+                defaultDirectoryPath = defaultProjectDirectory.toPath();
                 if ( !Files.isDirectory( defaultDirectoryPath )
                      || !Files.isWritable( defaultDirectoryPath ) ) {
                     // As a last resort, use the system's temporary directory.
-                    defaultDirectory = FileUtils.getTempDirectory();
-                    defaultDirectoryPath = defaultDirectory.toPath();
+                    defaultProjectDirectory = FileUtils.getTempDirectory();
+                    defaultDirectoryPath = defaultProjectDirectory.toPath();
                 }
             }
         }
@@ -1554,7 +1576,7 @@ public abstract class XStage extends Stage
             final String defaultFilename = defaultBaseFilename
                                            + Integer.toString( projectNumber )
                                            + defaultFileSuffix;
-            final File defaultFile = new File( defaultDirectory,
+            final File defaultFile = new File( defaultProjectDirectory,
                                                defaultFilename );
 
             try ( final Stream< Path > directoryEntries = Files.list(
@@ -1574,19 +1596,94 @@ public abstract class XStage extends Stage
         return defaultProjectFile;
     }
 
-    public File getDefaultDirectory() {
-        return defaultDirectory;
+    protected File autoSaveProject( final File file,
+                                    final String fileSuffix,
+                                    final String version ) {
+        // Unconditionally replace the file suffix, so we have a string buffer
+        // to work with that includes the full canonical file path.
+        final StringBuilder fileNameBuffer
+                = FilenameUtilities
+                          .getFilenameWithNewSuffix( file, fileSuffix );
+
+        // Append the current release version string to the legacy file name and
+        // re-save, so we don't step on the legacy file accidentally when the
+        // user does a later re-save.
+        final File versionTaggedFile = FileUtilities.getUniqueVersionTaggedFile(
+                fileNameBuffer,
+                version );
+
+        final boolean fileRenamed = fileSave( versionTaggedFile,
+                                              FileMode.SAVE );
+
+        // Ignore errors, as there's not much we can do at this point, given
+        // that an error on file save is likely to be a system integration error
+        // or coding problem. Any errors will be caught on manual save if the
+        // user makes a real change in the project.
+        if ( fileRenamed ) {
+            // Update frame title before referencing it in the alert box.
+            updateFrameTitles( versionTaggedFile, false );
+
+            // Throw up an alert box that we saved the file under a new name in
+            // the new project format.
+            final String legacyFileRenamedMessage
+                    = MessageFactory.getLegacyFileRenamedMessage( file );
+            final String masthead
+                    = MessageFactory.getLegacyFileRenamedMasthead( file );
+            final String title = MessageFactory.getFileAutoSaveTitle();
+            final Optional< ButtonType > response
+                    = DialogUtilities.showConfirmationAlert(
+                    legacyFileRenamedMessage,
+                    masthead,
+                    title,
+                    false );
+
+            response.filter( buttonType -> ButtonType.OK.equals( buttonType )
+                                           || ButtonType.YES.equals( buttonType ) )
+                    .ifPresent( buttonType -> openLegacyProjectViewer( file ) );
+        }
+
+        return versionTaggedFile;
     }
 
-    // NOTE: Unlike most applications, we allow separate default directories
-    //  per window as usually there is different functionality that may use
-    //  files
-    //  that need to be in different locations due to how they are used in
-    //  overall user workflow with other applications.
-    @Override
-    public void setDefaultDirectory( final File defaultDirectory ) {
-        this.defaultDirectory = defaultDirectory;
+    protected void openLegacyProjectViewer( final File file ) {
+        String legacyProjectContent = null;
+        try {
+            legacyProjectContent
+                    = Files.readString( Paths.get( file.getCanonicalPath() ) );
+        }
+        catch ( final Exception e ) {
+            e.printStackTrace();
+        }
+
+        if ( ( legacyProjectContent == null )
+             || legacyProjectContent.isBlank() ) {
+            return;
+        }
+
+        final String legacyProjectBanner = "Legacy Project Content: "
+                                           + file.getName();
+        final NoticeBox legacyProjectViewer
+                = new NoticeBox( clientProperties.systemType,
+                                 legacyProjectBanner,
+                                 legacyProjectContent,
+                                 80,
+                                 40 );
+        legacyProjectViewer.show( this );
     }
+
+    // NOTE: Not all stages have projects, so this defaults to "unchanged".
+    // TODO: Move this to an interface as a default method?
+    public boolean isProjectChanged() {
+        return false;
+    }
+
+    // NOTE: Not all stages have projects, so we provide a default no-op method.
+    // TODO: Move this to an interface as a default method?
+    public void setProjectChanged( final boolean projectChanged ) {}
+
+    // NOTE: Not all stages have projects, so we provide a default no-op method.
+    // TODO: Move this to an interface as a default method?
+    public void updateProject() {}
 
     // NOTE: The FileActionHandler interface can't return a class variable,
     //  but is a better place to declare this method with its default

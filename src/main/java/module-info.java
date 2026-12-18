@@ -42,6 +42,8 @@ module fxgui {
     exports com.mhschmieder.fxgui.stage;
     exports com.mhschmieder.fxgui.swing;
     exports com.mhschmieder.fxgui.util;
+    requires ch.qos.logback.classic;
+    requires ch.qos.logback.core;
     requires commons.math3;
     requires fxcontrols;
     requires fxdxfimport;
@@ -65,4 +67,5 @@ module fxgui {
     requires org.apache.commons.rng.core;
     requires org.controlsfx.controls;
     requires org.jsoup;
+    requires org.slf4j;
 }
