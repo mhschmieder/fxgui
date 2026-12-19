@@ -98,6 +98,7 @@ public final class DitheringStage extends XStage {
     public ToolBar loadToolBar() {
         // Build the Tool Bar for this Stage.
         toolBar = new PredictToolBar( predictActions,
+                                      false,
                                       null,
                                       clientProperties );
 

@@ -194,6 +194,7 @@ public final class Region2DStage extends XStage {
     public ToolBar loadToolBar() {
         // Build the Tool Bar for this Stage.
         toolBar = new PredictToolBar( actions.predictActions,
+                                      false,
                                       actions.resetAction,
                                       clientProperties );
 
