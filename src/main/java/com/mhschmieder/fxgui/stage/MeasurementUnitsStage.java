@@ -30,8 +30,8 @@
  */
 package com.mhschmieder.fxgui.stage;
 
-import com.mhschmieder.fxcontrols.action.MeasurementUnitsActions;
-import com.mhschmieder.fxgui.layout.MeasurementUnitsHeaderBar;
+import com.mhschmieder.fxcontrols.action.DefaultActions;
+import com.mhschmieder.fxgui.layout.DefaultHeaderBar;
 import com.mhschmieder.fxcontrols.model.MeasurementUnitProperties;
 import com.mhschmieder.fxgui.layout.MeasurementUnitsPane;
 import com.mhschmieder.jcommons.branding.ProductBranding;
@@ -52,14 +52,14 @@ public final class MeasurementUnitsStage extends XStage {
             = "Measurement Units";
 
     // Default window locations and dimensions.
-    private static final int MEASUREMENT_UNITS_FRAME_WIDTH_DEFAULT = 320;
-    private static final int MEASUREMENT_UNITS_FRAME_HEIGHT_DEFAULT = 260;
+    private static final double MEASUREMENT_UNITS_FRAME_WIDTH_DEFAULT = 320.0d;
+    private static final double MEASUREMENT_UNITS_FRAME_HEIGHT_DEFAULT = 260.0d;
 
     // Declare the actions.
-    public MeasurementUnitsActions actions;
+    public DefaultActions actions;
 
     // Declare the Header Bar.
-    public MeasurementUnitsHeaderBar headerBar;
+    public DefaultHeaderBar headerBar;
 
     // Declare the main content pane.
     public MeasurementUnitsPane measurementUnitsPane;
@@ -69,7 +69,7 @@ public final class MeasurementUnitsStage extends XStage {
                                   final boolean needMassUnits,
                                   final boolean needTemperatureUnits,
                                   final boolean needPressureUnits,
-                                  final ProductBranding productBranding,
+                                  final ProductBranding pProductBranding,
                                   final ClientProperties pClientProperties ) {
         // Always call the superclass constructor first!
         // NOTE: The window key prefix is bumped whenever default size changes.
@@ -80,7 +80,7 @@ public final class MeasurementUnitsStage extends XStage {
                false,
                false,
                false,
-               productBranding,
+               pProductBranding,
                pClientProperties );
 
         try {
@@ -113,7 +113,7 @@ public final class MeasurementUnitsStage extends XStage {
     @Override
     public HeaderBar loadHeaderBar() {
         // Build the Header Bar for this Extended Stage.
-        headerBar = new MeasurementUnitsHeaderBar( clientProperties, actions );
+        headerBar = new DefaultHeaderBar( clientProperties, actions );
 
         // Return the Header Bar so the superclass can use it.
         return headerBar;
@@ -123,7 +123,9 @@ public final class MeasurementUnitsStage extends XStage {
     @Override
     protected void loadActions() {
         // Make all the actions.
-        actions = new MeasurementUnitsActions( clientProperties );
+        actions = new DefaultActions(
+                "Reset to Default Scientific Units",
+                clientProperties );
     }
 
     // Add all the relevant action handlers.
@@ -148,7 +150,7 @@ public final class MeasurementUnitsStage extends XStage {
                 // Trigger the Reset action.
                 doReset();
 
-                // Consume the ENTER key so it doesn't get processed twice.
+                // Consume the ENTER key so that it doesn't get processed twice.
                 keyEvent.consume();
             }
         } );

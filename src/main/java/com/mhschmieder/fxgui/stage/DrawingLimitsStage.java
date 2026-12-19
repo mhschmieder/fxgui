@@ -30,7 +30,7 @@
  */
 package com.mhschmieder.fxgui.stage;
 
-import com.mhschmieder.fxcontrols.action.SimulationActions;
+import com.mhschmieder.fxcontrols.action.PredictActions;
 import com.mhschmieder.fxcontrols.control.PredictToolBar;
 import com.mhschmieder.fxcontrols.model.DrawingLimitsProperties;
 import com.mhschmieder.fxcontrols.model.Extents2DProperties;
@@ -53,7 +53,7 @@ public final class DrawingLimitsStage extends XStage {
     private static final double DRAWING_LIMITS_FRAME_HEIGHT_DEFAULT = 280.0d;
 
     // Declare the actions.
-    public SimulationActions simulationActions;
+    public PredictActions predictActions;
 
     // Declare the main tool bar.
     public PredictToolBar toolBar;
@@ -102,7 +102,9 @@ public final class DrawingLimitsStage extends XStage {
     @Override
     public ToolBar loadToolBar() {
         // Build the Tool Bar for this Stage.
-        toolBar = new PredictToolBar( clientProperties, simulationActions );
+        toolBar = new PredictToolBar( predictActions,
+                                      null,
+                                      clientProperties );
 
         // Return the Tool Bar so the superclass can use it.
         return toolBar;
@@ -112,7 +114,7 @@ public final class DrawingLimitsStage extends XStage {
     @Override
     protected void loadActions() {
         // Make all of the actions.
-        simulationActions = new SimulationActions( clientProperties );
+        predictActions = new PredictActions( clientProperties );
     }
 
     @Override

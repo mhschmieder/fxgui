@@ -30,7 +30,7 @@
  */
 package com.mhschmieder.fxgui.stage;
 
-import com.mhschmieder.fxcontrols.action.SimulationActions;
+import com.mhschmieder.fxcontrols.action.PredictActions;
 import com.mhschmieder.fxcontrols.control.PredictToolBar;
 import com.mhschmieder.fxgui.layout.DitheringPane;
 import com.mhschmieder.jcommons.branding.ProductBranding;
@@ -46,10 +46,10 @@ public final class DitheringStage extends XStage {
             = "Dithering Amount";
 
     // Initial value for dithering disablement (can't be passed to layout pane).
-    protected final boolean initialDisableDithering;
+    private final boolean initialDisableDithering;
 
     // Declare the actions.
-    public SimulationActions simulationActions;
+    public PredictActions predictActions;
 
     // Declare the main tool bar.
     public PredictToolBar toolBar;
@@ -97,7 +97,9 @@ public final class DitheringStage extends XStage {
     @Override
     public ToolBar loadToolBar() {
         // Build the Tool Bar for this Stage.
-        toolBar = new PredictToolBar( clientProperties, simulationActions );
+        toolBar = new PredictToolBar( predictActions,
+                                      null,
+                                      clientProperties );
 
         // Return the Tool Bar so the superclass can use it.
         return toolBar;
@@ -107,7 +109,7 @@ public final class DitheringStage extends XStage {
     @Override
     protected void loadActions() {
         // Make all the actions.
-        simulationActions = new SimulationActions( clientProperties );
+        predictActions = new PredictActions( clientProperties );
     }
 
     @Override

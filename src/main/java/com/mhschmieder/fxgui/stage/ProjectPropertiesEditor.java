@@ -30,8 +30,8 @@
  */
 package com.mhschmieder.fxgui.stage;
 
-import com.mhschmieder.fxcontrols.action.ProjectPropertiesActions;
-import com.mhschmieder.fxgui.layout.ProjectPropertiesHeaderBar;
+import com.mhschmieder.fxcontrols.action.DefaultActions;
+import com.mhschmieder.fxgui.layout.DefaultHeaderBar;
 import com.mhschmieder.fxcontrols.model.ProjectProperties;
 import com.mhschmieder.fxgui.layout.ProjectPropertiesPane;
 import com.mhschmieder.jcommons.branding.ProductBranding;
@@ -57,26 +57,27 @@ public final class ProjectPropertiesEditor extends XStage {
             = 400.0d;
 
     // Declare the actions.
-    public ProjectPropertiesActions actions;
+    public DefaultActions actions;
 
     // Declare the main Header Bar.
-    public ProjectPropertiesHeaderBar headerBar;
+    public DefaultHeaderBar headerBar;
 
     // Declare the main content pane.
     public ProjectPropertiesPane projectPropertiesPane;
 
     // Cache the Project Category for reference during label creation.
-    protected String projectCategory;
+    private String projectCategory;
 
-    public ProjectPropertiesEditor( final ProductBranding pProductBranding,
-                                    final String pProjectCategory,
+    public ProjectPropertiesEditor( final String pProjectCategory,
+                                    final ProductBranding pProductBranding,
                                     final ClientProperties pClientProperties ) {
         // Always call the superclass constructor first!
         // NOTE: The window key prefix is bumped whenever default size changes.
         super( StageStyle.EXTENDED,
                Modality.NONE,
                pProjectCategory + " Properties",
-               pProjectCategory.toLowerCase( Locale.US ) + "Properties3",
+               pProjectCategory.toLowerCase( Locale.US )
+               + "Properties3",
                true,
                true,
                false,
@@ -105,7 +106,7 @@ public final class ProjectPropertiesEditor extends XStage {
     @Override
     public HeaderBar loadHeaderBar() {
         // Build the Header Bar for this Extended Stage.
-        headerBar = new ProjectPropertiesHeaderBar( clientProperties, actions );
+        headerBar = new DefaultHeaderBar( clientProperties, actions );
 
         // Return the Header Bar so the superclass can use it.
         return headerBar;
@@ -114,9 +115,13 @@ public final class ProjectPropertiesEditor extends XStage {
     // Load the relevant actions for this Stage.
     @Override
     protected void loadActions() {
+        // The tool tip for "Reset" is unique per context so it isn't in the
+        // locale-sensitive resources for the generic action lookup.
+        final String tooltipText = "Reset " + projectCategory
+                                   + " Properties to Blank Fields";
+
         // Make all the actions.
-        actions = new ProjectPropertiesActions( projectCategory,
-                                                clientProperties );
+        actions = new DefaultActions( tooltipText, clientProperties );
     }
 
     // Add all the relevant action handlers.

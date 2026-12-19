@@ -32,7 +32,7 @@ package com.mhschmieder.fxgui.stage;
 
 import com.mhschmieder.fxcontrols.action.Region2DActions;
 import com.mhschmieder.fxcontrols.control.MenuFactory;
-import com.mhschmieder.fxcontrols.control.Region2DToolBar;
+import com.mhschmieder.fxcontrols.control.PredictToolBar;
 import com.mhschmieder.fxcontrols.model.Region2DProperties;
 import com.mhschmieder.fxgraphics.geometry.Region2D;
 import com.mhschmieder.fxgui.layout.Region2DPane;
@@ -63,13 +63,13 @@ public final class Region2DStage extends XStage {
     protected final boolean _vectorGraphicsSupported;
 
     // Declare the actions.
-    public Region2DActions _actions;
+    public Region2DActions actions;
 
     // Declare the main tool bar.
-    public Region2DToolBar _toolBar;
+    public PredictToolBar toolBar;
 
     // Declare the main content pane.
-    protected Region2DPane _region2DPane;
+    protected Region2DPane region2DPane;
 
     // Cache a reference to the global Region2D.
     protected Region2DProperties region2DProperties;
@@ -114,12 +114,12 @@ public final class Region2DStage extends XStage {
 
     @Override
     public String getBackgroundColor() {
-        return _actions.getSelectedBackgroundColorName();
+        return actions.getSelectedBackgroundColorName();
     }
 
     @Override
     public void selectBackgroundColor( final String backgroundColorName ) {
-        _actions.selectBackgroundColor( backgroundColorName );
+        actions.selectBackgroundColor( backgroundColorName );
     }
 
     @Override
@@ -129,48 +129,49 @@ public final class Region2DStage extends XStage {
         super.setForegroundFromBackground( backColor );
 
         // Forward this method to the Region2D Pane.
-        _region2DPane.setForegroundFromBackground( backColor );
+        region2DPane.setForegroundFromBackground( backColor );
     }
 
     // Add all of the relevant action handlers.
     @Override
     protected void addActionHandlers() {
         // Load the action handlers for the "Export" actions.
-        _actions.fileActions._exportActions._exportRasterGraphicsAction.setEventHandler(
-                evt -> doExportImageGraphics() );
-        _actions.fileActions._exportActions._exportVectorGraphicsAction.setEventHandler(
-                evt -> doExportVectorGraphics() );
+        actions.fileActions._exportActions._exportRasterGraphicsAction
+                .setEventHandler( evt -> doExportImageGraphics() );
+        actions.fileActions._exportActions._exportVectorGraphicsAction
+                .setEventHandler( evt -> doExportVectorGraphics() );
 
         // Load the action handlers for the "Background Color" choices.
-        addBackgroundColorChoiceHandlers( _actions.settingsActions._backgroundColorChoices );
+        addBackgroundColorChoiceHandlers( actions.settingsActions
+                                                  ._backgroundColorChoices );
 
         // Load the action handlers for the "Window Size" actions.
-        addWindowSizeActionHandlers( _actions.settingsActions._windowSizeActions );
+        addWindowSizeActionHandlers( actions.settingsActions
+                                             ._windowSizeActions );
 
         // Load the action handlers for the "Tools" actions.
         // NOTE: These are registered at the top-most level of the application.
 
         // Load the action handler for the "Reset" action.
-        _actions.resetAction.setEventHandler( evt -> doReset() );
+        actions.resetAction.setEventHandler( evt -> doReset() );
     }
 
     // Add the Tool Bar's event listeners.
-    // TODO: Use appropriate methodology to add an action linked to both
-    // the toolbar buttons and their associated menu items, so that when one
-    // is disabled the other is as well. Is this already true of what we do?
+    // TODO: Use appropriate methodology to add an action linked to both the
+    //  toolbar buttons and their associated menu items, so that when one is
+    //  disabled the other is as well. Is this already true of what we do?
     @Override
     protected void addToolBarListeners() {
         // Detect the ENTER key while the Reset Button has focus, and use it to
         // trigger its action (standard expected behavior).
-        _toolBar._resetButton.setOnKeyReleased( keyEvent -> {
+        toolBar.resetButton.setOnKeyReleased( keyEvent -> {
             final KeyCombination keyCombo
                     = new KeyCodeCombination( KeyCode.ENTER );
             if ( keyCombo.match( keyEvent ) ) {
                 // Trigger the Reset action.
                 doReset();
 
-                // Consume the ENTER key so it doesn't get processed
-                // twice.
+                // Consume the ENTER key so it doesn't get processed twice.
                 keyEvent.consume();
             }
         } );
@@ -181,8 +182,7 @@ public final class Region2DStage extends XStage {
     protected MenuBar loadMenuBar() {
         // Build the Menu Bar for this Stage.
         final MenuBar menuBar
-                = MenuFactory.getRegion2DMenuBar( clientProperties,
-                                                  _actions,
+                = MenuFactory.getRegion2DMenuBar( clientProperties, actions,
                                                   _vectorGraphicsSupported );
 
         // Return the Menu Bar so the superclass can use it.
@@ -193,42 +193,44 @@ public final class Region2DStage extends XStage {
     @Override
     public ToolBar loadToolBar() {
         // Build the Tool Bar for this Stage.
-        _toolBar = new Region2DToolBar( clientProperties, _actions );
+        toolBar = new PredictToolBar( actions.predictActions,
+                                      actions.resetAction,
+                                      clientProperties );
 
         // Return the Tool Bar so the superclass can use it.
-        return _toolBar;
+        return toolBar;
     }
 
     // Load the relevant actions for this Stage.
     @Override
     protected void loadActions() {
         // Make all the actions.
-        _actions = new Region2DActions( clientProperties, graphicsCategory );
+        actions = new Region2DActions( graphicsCategory, clientProperties );
     }
 
     @Override
     protected Node loadContent() {
         // Instantiate and return the custom Content Node.
-        _region2DPane = new Region2DPane( clientProperties,
-                                          Region2D.SIZE_METERS_MINIMUM,
-                                          Region2D.SIZE_METERS_MAXIMUM,
-                                          graphicsCategory );
-        return _region2DPane;
+        region2DPane = new Region2DPane( clientProperties,
+                                         Region2D.SIZE_METERS_MINIMUM,
+                                         Region2D.SIZE_METERS_MAXIMUM,
+                                         graphicsCategory );
+        return region2DPane;
     }
 
     // Reset all fields to the default values, regardless of state.
-    // NOTE: This is done from the view vs. the model, as there may be more
-    // than one component per property.
+    // NOTE: This is done from the view vs. the model, as there may be more than
+    //  one component per property.
     @Override
     protected void reset() {
         // Forward this method to the Region2D Pane.
-        _region2DPane.reset();
+        region2DPane.reset();
     }
 
     @Override
     public void updateView() {
         // Forward this reference to the Region2D Pane.
-        _region2DPane.updateView();
+        region2DPane.updateView();
     }
 
     protected void doReset() {
@@ -242,7 +244,7 @@ public final class Region2DStage extends XStage {
         region2DProperties = pRegion2DProperties;
 
         // Forward this reference to the Region2D Pane.
-        _region2DPane.setRegion2D( pRegion2DProperties );
+        region2DPane.setRegion2D( pRegion2DProperties );
     }
 
     /**
@@ -250,6 +252,6 @@ public final class Region2DStage extends XStage {
      */
     public void updateDistanceUnit( final DistanceUnit distanceUnit ) {
         // Forward this reference to the Region2D Pane.
-        _region2DPane.updateDistanceUnit( distanceUnit );
+        region2DPane.updateDistanceUnit( distanceUnit );
     }
 }

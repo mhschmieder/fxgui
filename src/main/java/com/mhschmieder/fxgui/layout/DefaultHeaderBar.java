@@ -21,16 +21,16 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  *
- * This file is part of the fxcontrols Library
+ * This file is part of the fxgui Library
  *
- * You should have received a copy of the MIT License along with the fxcontrols
+ * You should have received a copy of the MIT License along with the fxgui
  * Library. If not, see <https://opensource.org/licenses/MIT>.
  *
- * Project: https://github.com/mhschmieder/fxcontrols
+ * Project: https://github.com/mhschmieder/fxgui
  */
 package com.mhschmieder.fxgui.layout;
 
-import com.mhschmieder.fxcontrols.action.ProjectPropertiesActions;
+import com.mhschmieder.fxcontrols.action.DefaultActions;
 import com.mhschmieder.fxcontrols.control.LabeledControlFactory;
 import com.mhschmieder.jcommons.util.ClientProperties;
 
@@ -38,19 +38,25 @@ import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.layout.HeaderBar;
 
-public final class ProjectPropertiesHeaderBar extends HeaderBar {
+/**
+ * This is a bare-bones default header bar for buttons that are common to many
+ * header bars, and it can be used as a base class for extended header bars. It
+ * currently contains only a Reset Button, but it may eventually add additional
+ * buttons that are common enough to want to avoid copy/paste code.
+ */
+public class DefaultHeaderBar extends HeaderBar {
 
     // Declare Header Bar buttons for shortcuts, etc.
     public Button resetButton;
 
     // Default constructor
-    public ProjectPropertiesHeaderBar( final ClientProperties pClientProperties,
-                                       final ProjectPropertiesActions projectPropertiesActions ) {
+    public DefaultHeaderBar( final ClientProperties pClientProperties,
+                             final DefaultActions defaultActions ) {
         // Always call the superclass constructor first!
         super();
 
         try {
-            initHeaderBar( pClientProperties, projectPropertiesActions );
+            initHeaderBar( pClientProperties, defaultActions );
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
@@ -59,12 +65,12 @@ public final class ProjectPropertiesHeaderBar extends HeaderBar {
 
     private void initHeaderBar(
             final ClientProperties pClientProperties,
-            final ProjectPropertiesActions projectPropertiesActions ) {
+            final DefaultActions defaultActions ) {
         // Make the nodes for the Header Bar.
         // NOTE: If more nodes are needed, put them in a BorderPane or HBox.
         resetButton = LabeledControlFactory.getResetButton(
                 pClientProperties,
-                projectPropertiesActions.resetAction );
+                defaultActions.resetAction );
         final double buttonWidth = 96.0d;
         resetButton.setMinWidth( buttonWidth );
         resetButton.setMaxWidth( buttonWidth );
