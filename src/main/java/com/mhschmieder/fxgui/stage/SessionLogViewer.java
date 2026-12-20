@@ -30,6 +30,7 @@
  */
 package com.mhschmieder.fxgui.stage;
 
+import com.mhschmieder.fxcontrols.action.SessionLogActions;
 import com.mhschmieder.fxcontrols.control.ControlUtilities;
 import com.mhschmieder.fxcontrols.control.SessionLogViewerToolBar;
 import com.mhschmieder.jcommons.branding.ProductBranding;
@@ -55,6 +56,9 @@ public class SessionLogViewer extends XStage {
 
     // Declare a string to hold the filename for this Session Log File Cache.
     private final String _sessionLogFilename;
+
+    // Declare the actions.
+    public SessionLogActions actions;
 
     // Declare the main tool bar.
     public SessionLogViewerToolBar _toolBar;
@@ -121,22 +125,20 @@ public class SessionLogViewer extends XStage {
         // TODO: Write forwarding methods down the hierarchy to avoid
         //  indirection.
         if ( !allowSessionLogRestart ) {
-            _toolBar._sessionLogNewUpdateButtons._newSessionLogButton.setDisable(
-                    true );
-            _toolBar._sessionLogNewUpdateButtons._newSessionLogButton.setVisible(
-                    false );
+            _toolBar.sessionLogButtons.sessionLogNewButton.setDisable( true );
+            _toolBar.sessionLogButtons.sessionLogNewButton.setVisible( false );
         }
     }
 
     public SessionLogViewer( final String title,
                              final String windowKeyPrefix,
                              final String sessionLogFilename,
-                             final ProductBranding productBranding,
+                             final ProductBranding pProductBranding,
                              final ClientProperties pClientProperties ) {
         this( title,
               windowKeyPrefix,
               sessionLogFilename,
-              productBranding,
+              pProductBranding,
               pClientProperties,
               true );
     }
@@ -148,32 +150,32 @@ public class SessionLogViewer extends XStage {
     @Override
     protected final void addToolBarListeners() {
         // Load the event handler for the File Export Session Log Button.
-        _toolBar._fileActionButtons._fileExportSessionLogButton.setOnAction(
+        _toolBar.fileActionButtons._fileExportSessionLogButton.setOnAction(
                 evt -> doExportSessionLog() );
 
         // Load the event handler for the File Page Setup Button.
-        _toolBar._fileActionButtons._filePrintButton.setOnAction(
+        _toolBar.fileActionButtons._filePrintButton.setOnAction(
                 evt -> doPageSetup() );
 
         // Load the event handler for the File Print Button.
-        _toolBar._fileActionButtons._filePrintButton.setOnAction(
+        _toolBar.fileActionButtons._filePrintButton.setOnAction(
                 evt -> doPrint() );
 
         // Load the event handler for the Wrap Text Toggle Button.
-        _toolBar._textFormattingButtons._wrapTextButton.setOnAction(
+        _toolBar.textFormattingButtons._wrapTextButton.setOnAction(
                 evt -> doWrapTextMode() );
 
         // Load the event handler for the New Session Log Button.
-        _toolBar._sessionLogNewUpdateButtons._newSessionLogButton.setOnAction(
+        _toolBar.sessionLogButtons.sessionLogNewButton.setOnAction(
                 evt -> doNewSessionLog() );
 
         // Load the event handler for the Update Session Log Button.
-        _toolBar._sessionLogNewUpdateButtons._updateSessionLogButton.setOnAction(
+        _toolBar.sessionLogButtons.sessionLogUpdateButton.setOnAction(
                 evt -> doUpdateSessionLog() );
 
         // Detect the ENTER key while the File Export Session Log Button has
         // focus, and use it to trigger its action (standard expected behavior).
-        _toolBar._fileActionButtons._fileExportSessionLogButton.setOnKeyReleased(
+        _toolBar.fileActionButtons._fileExportSessionLogButton.setOnKeyReleased(
                 keyEvent -> {
                     final KeyCombination keyCombo = new KeyCodeCombination(
                             KeyCode.ENTER );
@@ -189,7 +191,7 @@ public class SessionLogViewer extends XStage {
 
         // Detect the ENTER key while the File Page Setup Button has focus, and
         // use it to trigger its action (standard expected behavior).
-        _toolBar._fileActionButtons._filePageSetupButton.setOnKeyReleased(
+        _toolBar.fileActionButtons._filePageSetupButton.setOnKeyReleased(
                 keyEvent -> {
                     final KeyCombination keyCombo = new KeyCodeCombination(
                             KeyCode.ENTER );
@@ -205,7 +207,7 @@ public class SessionLogViewer extends XStage {
 
         // Detect the ENTER key while the File Print Button has focus, and use
         // it to trigger its action (standard expected behavior).
-        _toolBar._fileActionButtons._filePrintButton.setOnKeyReleased(
+        _toolBar.fileActionButtons._filePrintButton.setOnKeyReleased(
                 keyEvent -> {
             final KeyCombination keyCombo
                     = new KeyCodeCombination( KeyCode.ENTER );
@@ -221,7 +223,7 @@ public class SessionLogViewer extends XStage {
 
         // Detect the ENTER key while the Wrap Text Toggle Button has focus, and
         // use it to trigger its action (standard expected behavior).
-        _toolBar._textFormattingButtons._wrapTextButton.setOnKeyReleased(
+        _toolBar.textFormattingButtons._wrapTextButton.setOnKeyReleased(
                 keyEvent -> {
                     final KeyCombination keyCombo = new KeyCodeCombination(
                             KeyCode.ENTER );
@@ -237,7 +239,7 @@ public class SessionLogViewer extends XStage {
 
         // Detect the ENTER key while the New Session Log Button has focus, and
         // use it to trigger its action (standard expected behavior).
-        _toolBar._sessionLogNewUpdateButtons._newSessionLogButton.setOnKeyReleased(
+        _toolBar.sessionLogButtons.sessionLogNewButton.setOnKeyReleased(
                 keyEvent -> {
                     final KeyCombination keyCombo = new KeyCodeCombination(
                             KeyCode.ENTER );
@@ -253,7 +255,7 @@ public class SessionLogViewer extends XStage {
 
         // Detect the ENTER key while the Update Session Log Button has focus,
         // and use it to trigger its action (standard expected behavior).
-        _toolBar._sessionLogNewUpdateButtons._updateSessionLogButton.setOnKeyReleased(
+        _toolBar.sessionLogButtons.sessionLogUpdateButton.setOnKeyReleased(
                 keyEvent -> {
                     final KeyCombination keyCombo = new KeyCodeCombination(
                             KeyCode.ENTER );
@@ -308,7 +310,7 @@ public class SessionLogViewer extends XStage {
     }
 
     protected final void doWrapTextMode() {
-        setWrapTextMode( _toolBar._textFormattingButtons._wrapTextButton.isSelected() );
+        setWrapTextMode( _toolBar.textFormattingButtons._wrapTextButton.isSelected() );
     }
 
     protected final void setWrapTextMode( final boolean wrapText ) {
@@ -318,7 +320,8 @@ public class SessionLogViewer extends XStage {
 
     protected final void doWrapTextToggle() {
         // Toggle the state of the Wrap Text Toggle Button.
-        _toolBar._textFormattingButtons._wrapTextButton.setSelected( !_toolBar._textFormattingButtons._wrapTextButton.isSelected() );
+        _toolBar.textFormattingButtons._wrapTextButton.setSelected(
+                !_toolBar.textFormattingButtons._wrapTextButton.isSelected() );
 
         // Now propagate that to the Wrap Text Mode setter.
         doWrapTextMode();
@@ -328,10 +331,17 @@ public class SessionLogViewer extends XStage {
     @Override
     public final ToolBar loadToolBar() {
         // Build the Tool Bar for this Frame.
-        _toolBar = new SessionLogViewerToolBar( clientProperties );
+        _toolBar = new SessionLogViewerToolBar( actions, clientProperties );
 
         // Return the Tool Bar so the superclass can use it.
         return _toolBar;
+    }
+
+    // Load the relevant actions for this Stage.
+    @Override
+    protected void loadActions() {
+        // Make all the actions.
+        actions = new SessionLogActions( clientProperties );
     }
 
     @Override

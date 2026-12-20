@@ -31,7 +31,7 @@
 package com.mhschmieder.fxgui.stage;
 
 import com.mhschmieder.fxcontrols.action.LayerManagerActions;
-import com.mhschmieder.fxcontrols.control.LayerManagerToolBar;
+import com.mhschmieder.fxcontrols.control.LayerPropertiesToolBar;
 import com.mhschmieder.fxcontrols.control.LayerPropertiesTable;
 import com.mhschmieder.fxcontrols.control.MenuFactory;
 import com.mhschmieder.fxcontrols.model.LayerProperties;
@@ -64,10 +64,10 @@ public final class LayerManager extends XStage {
     public static final int LAYER_MANAGER_STAGE_HEIGHT_DEFAULT = 300;
 
     // Declare the actions.
-    public LayerManagerActions _actions;
+    public LayerManagerActions actions;
 
     // Declare the main tool bar.
-    public LayerManagerToolBar _toolBar;
+    public LayerPropertiesToolBar _toolBar;
 
     // Declare the main content pane.
     protected LayerManagerPane _layerManagerPane;
@@ -165,12 +165,12 @@ public final class LayerManager extends XStage {
 
     @Override
     public String getBackgroundColor() {
-        return _actions.getSelectedBackgroundColorName();
+        return actions.getSelectedBackgroundColorName();
     }
 
     @Override
     public void selectBackgroundColor( final String backgroundColorName ) {
-        _actions.selectBackgroundColor( backgroundColorName );
+        actions.selectBackgroundColor( backgroundColorName );
     }
 
     @Override
@@ -187,21 +187,21 @@ public final class LayerManager extends XStage {
     @Override
     protected void addActionHandlers() {
         // Load the action handlers for the "File" actions.
-        _actions.fileActions._closeWindowAction.setEventHandler( evt -> doCloseWindow() );
-        _actions.fileActions._pageSetupAction.setEventHandler( evt -> doPageSetup() );
-        _actions.fileActions._printAction.setEventHandler( evt -> doPrint() );
+        actions.fileActions._closeWindowAction.setEventHandler( evt -> doCloseWindow() );
+        actions.fileActions._pageSetupAction.setEventHandler( evt -> doPageSetup() );
+        actions.fileActions._printAction.setEventHandler( evt -> doPrint() );
 
         // Load the action handlers for the "Export" actions.
-        _actions.fileActions._exportActions._exportRasterGraphicsAction.setEventHandler(
+        actions.fileActions._exportActions._exportRasterGraphicsAction.setEventHandler(
                 evt -> doExportImageGraphics() );
-        _actions.fileActions._exportActions._exportVectorGraphicsAction.setEventHandler(
+        actions.fileActions._exportActions._exportVectorGraphicsAction.setEventHandler(
                 evt -> doExportVectorGraphics() );
 
         // Load the action handlers for the "Background Color" choices.
-        addBackgroundColorChoiceHandlers( _actions.settingsActions._backgroundColorChoices );
+        addBackgroundColorChoiceHandlers( actions.settingsActions._backgroundColorChoices );
 
         // Load the action handlers for the "Window Size" actions.
-        addWindowSizeActionHandlers( _actions.settingsActions._windowSizeActions );
+        addWindowSizeActionHandlers( actions.settingsActions._windowSizeActions );
 
         // Load the action handlers for the "Tools" actions.
         // NOTE: These are registered at the top-most level of the application.
@@ -215,10 +215,12 @@ public final class LayerManager extends XStage {
     @Override
     protected void addToolBarListeners() {
         // Load the event handler for the Create Layer Button.
-        _toolBar._layerActionButtons._createButton.setOnAction( evt -> createLayer() );
+        _toolBar.layerPropertiesButtons.layerCreateButton.setOnAction(
+                evt -> createLayer() );
 
         // Load the event handler for the Delete Layer(s) Button.
-        _toolBar._layerActionButtons._deleteButton.setOnAction( evt -> deleteLayers() );
+        _toolBar.layerPropertiesButtons.layerDeleteButton.setOnAction(
+                evt -> deleteLayers() );
     }
 
     // Create a new Layer cloned from the selected Layer.
@@ -293,8 +295,7 @@ public final class LayerManager extends XStage {
     protected MenuBar loadMenuBar() {
         // Build the Menu Bar for this Stage.
         final MenuBar menuBar = MenuFactory.getLayerManagerMenuBar(
-                clientProperties,
-                _actions );
+                clientProperties, actions );
 
         // Return the Menu Bar so the superclass can use it.
         return menuBar;
@@ -304,7 +305,7 @@ public final class LayerManager extends XStage {
     @Override
     public ToolBar loadToolBar() {
         // Build the Tool Bar for this Stage.
-        _toolBar = new LayerManagerToolBar( clientProperties, _actions );
+        _toolBar = new LayerPropertiesToolBar( actions, clientProperties );
 
         // Return the Tool Bar so the superclass can use it.
         return _toolBar;
@@ -314,7 +315,7 @@ public final class LayerManager extends XStage {
     @Override
     protected void loadActions() {
         // Make all the actions.
-        _actions = new LayerManagerActions( clientProperties );
+        actions = new LayerManagerActions( clientProperties );
     }
 
     @Override
