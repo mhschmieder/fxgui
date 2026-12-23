@@ -103,7 +103,7 @@ public class SplashScreenManager {
         // Create a Progress Bar the same width as the Splash Screen Image.
         loadProgress = new ProgressBar();
         loadProgress.setPrefWidth( GuiUtilities.SPLASH_WIDTH );
-        progressText = "Loading " + productBranding.productVersion;
+        progressText = "Loading " + productBranding.productReleaseName();
         progressLabel = new Label( progressText );
 
         splashScreenLayout = new VBox();

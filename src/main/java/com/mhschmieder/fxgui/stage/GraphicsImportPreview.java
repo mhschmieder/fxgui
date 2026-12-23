@@ -263,7 +263,7 @@ public final class GraphicsImportPreview extends XStage {
     protected Node loadContent() {
         // Instantiate and return the custom Content Node.
         _graphicsImportPreviewPane = new GraphicsImportPreviewPane(
-                productBranding.productName,
+                productBranding.productName(),
                 clientProperties );
         return _graphicsImportPreviewPane;
     }

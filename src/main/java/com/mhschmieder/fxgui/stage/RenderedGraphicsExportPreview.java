@@ -85,11 +85,10 @@ public final class RenderedGraphicsExportPreview extends ExportPreview {
     protected RenderedGraphicsTitledVectorizationPanel
             _renderedGraphicsExportSource;
 
-    @SuppressWarnings( "nls" )
     public RenderedGraphicsExportPreview( final String auxiliaryLabel,
                                           final String informationTablesLabel,
                                           final String optionalItemLabel,
-                                          final ProductBranding productBranding,
+                                          final ProductBranding pProductBranding,
                                           final ClientProperties pClientProperties ) {
         // Always call the superclass constructor first!
         super( Modality.WINDOW_MODAL,
@@ -97,7 +96,7 @@ public final class RenderedGraphicsExportPreview extends ExportPreview {
                "renderedGraphicsExportPreview",
                true,
                true,
-               productBranding,
+               pProductBranding,
                pClientProperties );
 
         _renderedGraphicsExportOptions = new RenderedGraphicsExportOptions();
@@ -114,12 +113,11 @@ public final class RenderedGraphicsExportPreview extends ExportPreview {
         }
     }
 
-    @SuppressWarnings( "nls" )
     private void initStage() {
         // First have the superclass initialize its content.
         initStage( "/icons/fatCow/FileExtensionEps16.png",
-                   1000d,
-                   1000d,
+                   1_000.0d,
+                   1_000.0d,
                    true,
                    true );
     }
@@ -142,7 +140,8 @@ public final class RenderedGraphicsExportPreview extends ExportPreview {
         // creator, as usually this DSC Header field refers to the app anyway.
         final StringBuilder savedFrom = new StringBuilder();
         savedFrom.append( "Saved from " );
-        savedFrom.append( productBranding.productVersionProtected );
+        savedFrom.append(
+                productBranding.fullVendorProductReleaseProtectedName() );
         savedFrom.append( "; Locale = " );
         savedFrom.append( clientProperties.locale.getDisplayName() );
         final String creator = savedFrom.toString();
@@ -183,9 +182,10 @@ public final class RenderedGraphicsExportPreview extends ExportPreview {
 
         // Until we add a GUI field for author, set this app as default author.
         final StringBuilder savedFrom = new StringBuilder();
-        savedFrom.append( "Saved from " ); //$NON-NLS-1$
-        savedFrom.append( productBranding.productVersionProtected );
-        savedFrom.append( "; Locale = " ); //$NON-NLS-1$
+        savedFrom.append( "Saved from " );
+        savedFrom.append(
+                productBranding.fullVendorProductReleaseProtectedName() );
+        savedFrom.append( "; Locale = " );
         savedFrom.append( clientProperties.locale.getDisplayName() );
         final String author = savedFrom.toString();
 

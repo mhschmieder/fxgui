@@ -113,12 +113,12 @@ public abstract class MainApplicationStage extends XStage
 
         // Use the fully qualified application name, which defaults to the
         // basic product name augmented by the optional product level.
-        defaultTitle = new StringBuilder( productBranding.applicationName );
+        defaultTitle = new StringBuilder( productBranding.productName() );
 
         // Make the container for the necessary third-party attributions.
-        // NOTE: This is done in this super-class, in case there are any
-        //  general licenses to add that cover all downstream derived main
-        //  application stages.
+        // NOTE: This is done in this super-class, in case there are any general
+        //  licenses to add that cover all downstream derived main application
+        //  stages.
         _thirdPartyAttributions = new ArrayList<>();
     }
 

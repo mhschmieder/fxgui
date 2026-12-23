@@ -254,11 +254,11 @@ public abstract class XStage extends Stage
         //setOnCloseRequest( evt -> evt.consume() );
 
         defaultTitle = new StringBuilder( title );
-        this.windowKeyPrefix = pWindowKeyPrefix;
-        this.showDirtyFlag = pShowDirtyFlag;
-        this.frameTitleManager = pFrameTitleManager;
-        this.supportsRenderedGraphicsExport = pSupportsRenderedGraphicsExport;
-        this.productBranding = pProductBranding;
+        windowKeyPrefix = pWindowKeyPrefix;
+        showDirtyFlag = pShowDirtyFlag;
+        frameTitleManager = pFrameTitleManager;
+        supportsRenderedGraphicsExport = pSupportsRenderedGraphicsExport;
+        productBranding = pProductBranding;
         clientProperties = pClientProperties;
 
         // Make sure this isn't null, as most classes don't need to set it.
@@ -324,12 +324,16 @@ public abstract class XStage extends Stage
     }
 
     // Window size is handled uniformly, when supported, so register all the
-    // action handlers here as otherwise we would have cut/paste code that
-    // is hard to maintain and verify as complete and correct.
-    public final void addWindowSizeActionHandlers( final WindowSizeActions windowSizeActions ) {
-        windowSizeActions._windowSizePreferredSizeAction.setEventHandler( evt -> doWindowSizePreferredSize() );
-        windowSizeActions._windowSizeDefaultSizeAction.setEventHandler( evt -> doWindowSizeDefaultSize() );
-        windowSizeActions._windowSizeMaximumSizeAction.setEventHandler( evt -> doWindowSizeMaximumSize() );
+    // action handlers here as otherwise we would have cut/paste code that is
+    // hard to maintain and verify as complete and correct.
+    public final void addWindowSizeActionHandlers(
+            final WindowSizeActions windowSizeActions ) {
+        windowSizeActions._windowSizePreferredSizeAction.setEventHandler(
+                evt -> doWindowSizePreferredSize() );
+        windowSizeActions._windowSizeDefaultSizeAction.setEventHandler(
+                evt -> doWindowSizeDefaultSize() );
+        windowSizeActions._windowSizeMaximumSizeAction.setEventHandler(
+                evt -> doWindowSizeMaximumSize() );
     }
 
     // Set the window to its configured default size.
@@ -363,15 +367,15 @@ public abstract class XStage extends Stage
 
     // Clear all of the User Preferences for all Windows.
     public final void clearAllPreferences() {
-        // First, clear User Preferences all of the secondary windows owned by
-        // this Stage.
+        // First, clear User Preferences all the secondary windows owned by this
+        // Stage.
         windowManager.clearAllPreferences();
 
         // Finally, clear User Preferences for this window as well.
         clearPreferences();
     }
 
-    // Clear all of the User Preferences for this Stage.
+    // Clear all the User Preferences for this Stage.
     public final void clearPreferences() {
         // Get the user node for this package/class, so that we get the
         // preferences specific to this stage and the application's user.
@@ -924,15 +928,14 @@ public abstract class XStage extends Stage
         // NOTE: It appears to be more reliable to set this before loading CSS,
         //  as otherwise we seem to occasionally get cases where subtle changes
         //  in background color cause the CSS loading to be ignored. Perhaps
-        //  this
-        //  is because a switch from dark to light background causes the removal
-        //  of one CSS before adding the new one. So maybe there is a race
-        //  condition of sorts, regarding derivation within the infrastructure.
-        //  More likely still, Core JavaFX CSS calls get triggered by the
-        //  background property change and/or Java API calls happen, that
-        //  step on
-        //  our own custom CSS settings, due to Java taking precedence over CSS,
-        //  or the CSS being on a deferred thread that executes after this one.
+        //  this is because a switch from dark to light background causes the
+        //  removal of one CSS before adding the new one. So maybe there is a
+        //  race condition of sorts, regarding derivation within the
+        //  infrastructure. More likely still, Core JavaFX CSS calls get
+        //  triggered by the background property change and/or Java API calls
+        //  happen, that step on our own custom CSS settings, due to Java taking
+        //  precedence over CSS, or the CSS being on a deferred thread that
+        //  executes after this one.
         final Background background = RegionUtilities.makeRegionBackground(
                 backColor );
         root.setBackground( background );
@@ -1007,8 +1010,8 @@ public abstract class XStage extends Stage
 
     @Override
     public void hide() {
-        // NOTE: We have to be careful if in Full Screen Mode, to avoid
-        //  crashes! So we must turn Full Screen Mode off before closing.
+        // NOTE: We have to be careful if in Full Screen Mode, to avoid crashes!
+        // So, we must turn Full Screen Mode off before closing.
         if ( !fullScreenModeExempt && isFullScreen() ) {
             setFullScreen( false );
         }
@@ -1016,7 +1019,7 @@ public abstract class XStage extends Stage
         super.hide();
     }
 
-    // Hide all of the Object Properties Editors and Insert Dialogs.
+    // Hide all the Object Properties Editors and Insert Dialogs.
     public void hideObjectPropertiesEditors() {
         // Forward this method to the Window Manager.
         windowManager.hideObjectPropertiesEditors();
@@ -1042,8 +1045,8 @@ public abstract class XStage extends Stage
 
     // NOTE: This method should be overridden if a Stage works with file
     //  objects in an MDI context and instead needs to close the current
-    //  document
-    //  (usually the window) and switch to another active and loaded document.
+    //  document (usually the window) and switch to another active and loaded
+    //  document.
     public void doCloseWindow() {
         // Hide this window by setting invisible (was close() in Swing).
         setVisible( false );

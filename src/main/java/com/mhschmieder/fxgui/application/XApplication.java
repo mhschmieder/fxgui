@@ -255,12 +255,12 @@ public class XApplication extends Application {
      * Try to set system-specific properties, where relevant.
      * <p>
      * NOTE: This method should be overridden by your application to provide a
-     * custom set of system property settings that are needed at startup.
+     *  custom set of system property settings that are needed at startup.
      */
     public void setSystemProperties() {
         // NOTE: Effectively a no-op in this default implementation.
         SystemUtilities.setSystemProperties( clientProperties.systemType,
-                                             productBranding.productName,
+                                             productBranding.productName(),
                                              false,
                                              false );
     }
@@ -354,10 +354,10 @@ public class XApplication extends Application {
      * be deferred until inside the start() method or any methods it invokes.
      * <p>
      * NOTE: The initialization order is designed to minimize the chance that a
-     * startup error could result in a blank Session Log or before the header.
+     *  startup error could result in a blank Session Log or before the header.
      * <p>
      * NOTE: As the Session Log Header has to redundantly grab the system
-     * properties anyway, it makes sense to prioritize Session Context loading.
+     *  properties anyway, it makes sense to prioritize Session Context loading.
      *
      * @param namedArguments The named arguments passed to the application
      *                       launcher, including JNLP parameters and
@@ -365,8 +365,7 @@ public class XApplication extends Application {
      */
     public void initVariables( final Map< String, String > namedArguments ) {
         // Add a shutdown hook so that JavaFX can close the app, which is
-        // cleaner
-        // and safer than calling System.exit(), which is deprecated.
+        // cleaner and safer than calling System.exit(), which is deprecated.
         Runtime.getRuntime().addShutdownHook( new Thread( () -> {
             LOGGER.info( "System Shutting Down" );
             executor.shutdownNow();
@@ -401,22 +400,19 @@ public class XApplication extends Application {
      * well as eliminating the need for repeated queries to system properties.
      * <p>
      * NOTE: This method should be overridden by your application to provide the
-     * preferred branding details of your application's build, date, etc.
+     *  preferred branding details of your application's build, date, etc.
      *
      * @return an instance of {@link ProductVersion}
      */
     public ProductVersion getProductVersion() {
         // Get Product Version for the application using demo placeholders.
-        return new ProductVersion( "",
-                                   "JavaFX",
-                                   "Demo",
-                                   "",
+        return new ProductVersion( 2026,
+                                   "jxlab",
+                                   "JavaFX Demo",
                                    1,
                                    0,
                                    0,
-                                   0L,
-                                   "",
-                                   "10 May 2024" );
+                                   "22 December 2026" );
     }
 
     /**
@@ -431,8 +427,8 @@ public class XApplication extends Application {
      * @return an instance of {@link ProductBranding}
      */
     public ProductBranding getProductBranding() {
-        // Get Product Branding for the application using demo placeholders.
-        return new ProductBranding( "", productVersion );
+        // Get Product Branding for the application using the Product Version.
+        return new ProductBranding( productVersion );
     }
 
     /**

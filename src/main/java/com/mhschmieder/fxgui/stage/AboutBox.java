@@ -88,16 +88,16 @@ public final class AboutBox extends Popup {
 
         // Create a root pane to host the (optional) banner label, attribution
         // for third-party libraries, and the Splash Screen Image.
-        // NOTE: Some applications may have Splash Screens that already have
-        // the version and revision date built-in.
+        // NOTE: Some applications may have Splash Screens that already have the
+        //  version and revision date built-in.
         // TODO: Add spacing vs. comma separation, with two text nodes.
         final VBox root = new VBox();
         final ObservableList< Node > nodes = root.getChildren();
         if ( useAppInfo ) {
             final String revisionNotice = "Release Version: "
-                                          + productBranding.productVersion
+                                          + productBranding.productReleaseName()
                                           + ",  Last Updated: "
-                                          + productBranding.revisionDate;
+                                          + productBranding.productDate();
 
             final HBox banner = GuiUtilities.getBanner( revisionNotice );
             nodes.add( banner );

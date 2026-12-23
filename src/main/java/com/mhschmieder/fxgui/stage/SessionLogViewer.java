@@ -79,7 +79,8 @@ public class SessionLogViewer extends XStage {
                              final ProductBranding pProductBranding,
                              final ClientProperties pClientProperties,
                              final boolean allowSessionLogRestart ) {
-        this( pProductBranding.productName + SESSION_LOG_VIEWER_TITLE_DEFAULT,
+        this( pProductBranding.productName()
+              + SESSION_LOG_VIEWER_TITLE_DEFAULT,
               "sessionLogViewer",
               sessionLogFilename,
               pProductBranding,
