@@ -70,10 +70,9 @@ public final class PolarLineEditor extends ObjectPropertiesEditor {
     // Projection Zones usage context, for constructing tooltips.
     protected String _projectionZonesUsageContext;
 
-    @SuppressWarnings( "nls" )
     public PolarLineEditor( final boolean insertMode,
                             final GraphicalObjectCollection< PolarLine > polarLineCollection,
-                            final ProductBranding productBranding,
+                            final ProductBranding pProductBranding,
                             final ClientProperties pClientProperties,
                             final boolean pResetApplicable,
                             final String polarLineType,
@@ -84,7 +83,7 @@ public final class PolarLineEditor extends ObjectPropertiesEditor {
         super( insertMode,
                polarLineType,
                "polarLine",
-               productBranding,
+               pProductBranding,
                pClientProperties,
                pResetApplicable );
 

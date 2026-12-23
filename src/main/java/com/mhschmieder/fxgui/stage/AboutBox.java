@@ -131,8 +131,8 @@ public final class AboutBox extends Popup {
         // issues such as incorrect image width, so we only disable for Linux.
         // NOTE: Apparently, some Macs also crash when transparency is used
         // along with mouse focus listeners, as we show against a Swing window.
-        if ( !SystemType.LINUX.equals( systemType ) && useAppInfo ) {
-            setOpacity( 0.92125d );
+        if ( systemType != SystemType.LINUX && useAppInfo ) {
+            setOpacity( 0.921_25d );
         }
 
         // Enforce that the About Box is 100% on-screen in all circumstances.
@@ -145,13 +145,14 @@ public final class AboutBox extends Popup {
         setAutoHide( true );
 
         // Do not prevent additional event handling by the pop-up owner.
-        // TODO: Re-evaluate this after switching to a Window vs. Node owner,
-        // as currently this behaves the same way, true or false.
-        // NOTE: Switched back to the default, because it seems to be a cause
-        // of crashes on retina displays and dual monitor systems (Mac OS X) if
-        // the mouse event is allowed to be forwarded to the AWT/Swing window
-        // underneath (e.g. Sound Field) or by the Tool Bar (probably triggering
-        // the Predict Button and likely running on the wrong thread).
+        // TODO: Re-evaluate this after switching to a Window vs. Node owner, as
+        //  currently this behaves the same way, true or false.
+        // NOTE: Switched back to the default, because it seems to be a cause of
+        //  crashes on retina displays and dual monitor systems (Mac OS X) if
+        //  the mouse event is allowed to be forwarded to the AWT/Swing window
+        //  underneath (e.g. Sound Field) or by the Tool Bar (probably
+        //  triggering the Predict Button and likely running on the wrong
+        //  thread).
         setConsumeAutoHidingEvents( true );
 
         // Make sure the image itself can receive mouse pick events.

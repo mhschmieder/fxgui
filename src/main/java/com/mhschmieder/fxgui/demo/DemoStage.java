@@ -42,13 +42,13 @@ import javafx.scene.Node;
  */
 public class DemoStage extends MainApplicationStage {
 
-    public DemoStage( final ProductBranding productBranding,
+    public DemoStage( final ProductBranding pProductBranding,
                       final ClientProperties pClientProperties ) {
         super( "JavaFX Demo",
                "demoStage",
                "/java/JavaFxLogo64.png",
                false,
-               productBranding,
+               pProductBranding,
                pClientProperties );
     }
 

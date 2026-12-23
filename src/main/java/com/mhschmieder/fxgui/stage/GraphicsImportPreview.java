@@ -81,7 +81,7 @@ public final class GraphicsImportPreview extends XStage {
     // For the sake of post-processing, keep track of user cancellation.
     private boolean canceled;
 
-    public GraphicsImportPreview( final ProductBranding productBranding,
+    public GraphicsImportPreview( final ProductBranding pProductBranding,
                                   final ClientProperties pClientProperties ) {
         // Always call the superclass constructor first!
         super( Modality.WINDOW_MODAL,
@@ -90,7 +90,7 @@ public final class GraphicsImportPreview extends XStage {
                true,
                true,
                false,
-               productBranding,
+               pProductBranding,
                pClientProperties );
 
         // Always default to not canceled, until user edits begin.

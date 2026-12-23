@@ -46,34 +46,33 @@ import javafx.scene.Node;
 public final class CartesianLineEditor extends ObjectPropertiesEditor {
 
     // Declare the main content pane.
-    protected CartesianLinePane _cartesianLinePane;
+    private CartesianLinePane _cartesianLinePane;
 
     // Maintain a reference to the current Cartesian Line object.
-    protected CartesianLine _cartesianLineReference;
+    private CartesianLine _cartesianLineReference;
 
     // Maintain a reference to the Cartesian Line collection.
-    protected GraphicalObjectCollection< CartesianLine >
+    private GraphicalObjectCollection< CartesianLine >
             _cartesianLineCollection;
 
     // Allow for customization of Cartesian Line Type (name identifier, not
     // behavior).
-    protected String _cartesianLineType;
+    private String _cartesianLineType;
 
     // Allow for customization of Projector Type (name identifier, not
     // behavior).
-    protected String _projectorType;
+    private String _projectorType;
 
     // Allow for customization of Projection Zones Type (name identifier, not
     // behavior).
-    protected String _projectionZonesType;
+    private String _projectionZonesType;
 
     // Projection Zones usage context, for constructing tooltips.
-    protected String _projectionZonesUsageContext;
+    private String _projectionZonesUsageContext;
 
-    @SuppressWarnings( "nls" )
     public CartesianLineEditor( final boolean insertMode,
                                 final GraphicalObjectCollection< CartesianLine > cartesianLineCollection,
-                                final ProductBranding productBranding,
+                                final ProductBranding pProductBranding,
                                 final ClientProperties pClientProperties,
                                 final boolean pResetApplicable,
                                 final String cartesianLineType,
@@ -84,7 +83,7 @@ public final class CartesianLineEditor extends ObjectPropertiesEditor {
         super( insertMode,
                cartesianLineType,
                "cartesianLine",
-               productBranding,
+               pProductBranding,
                pClientProperties,
                pResetApplicable );
 
@@ -106,13 +105,12 @@ public final class CartesianLineEditor extends ObjectPropertiesEditor {
         }
     }
 
-    @SuppressWarnings( "nls" )
     private void initStage() {
         // First have the superclass initialize its content.
         initStage( "/icons/wooThemes/Ruler16.png",
                    _cartesianLineType,
-                   1080d,
-                   460d,
+                   1_080.0d,
+                   460.0d,
                    false,
                    false,
                    false );

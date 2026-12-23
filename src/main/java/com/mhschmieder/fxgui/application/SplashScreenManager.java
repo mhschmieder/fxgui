@@ -78,7 +78,7 @@ public class SplashScreenManager {
         // Layout the Splash Screen so it is ready to go when we get a Stage.
         // NOTE: This is OK to do on the JavaFX Launcher Thread vs. the JavaFX
         //  Application Thread, as we hold off on working with Scenes or Stages,
-        //  and as the image loading might take awhile so should be
+        //  and as the image loading might take a while so should be
         //  front-loaded.
         layoutSplashScreen( jarRelativeSplashScreenFilename, productBranding );
     }

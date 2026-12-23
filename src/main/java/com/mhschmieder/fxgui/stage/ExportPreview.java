@@ -70,7 +70,7 @@ public abstract class ExportPreview extends XStage {
                           final String windowKeyPrefix,
                           final boolean showDirtyFlag,
                           final boolean frameTitleManager,
-                          final ProductBranding productBranding,
+                          final ProductBranding pProductBranding,
                           final ClientProperties pClientProperties ) {
         // Always call the superclass constructor first!
         super( modality,
@@ -79,7 +79,7 @@ public abstract class ExportPreview extends XStage {
                showDirtyFlag,
                frameTitleManager,
                false,
-               productBranding,
+               pProductBranding,
                pClientProperties );
 
         // Always default to not canceled, until user edits begin.
