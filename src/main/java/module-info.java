@@ -44,7 +44,6 @@ module fxgui {
     exports com.mhschmieder.fxgui.util;
     requires ch.qos.logback.classic;
     requires ch.qos.logback.core;
-    requires commons.math3;
     requires fxcontrols;
     requires fxdxfimport;
     requires fxgraphics;

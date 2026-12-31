@@ -31,8 +31,8 @@
 package com.mhschmieder.fxgui.stage;
 
 import com.mhschmieder.fxcontrols.action.DefaultActions;
-import com.mhschmieder.fxgui.layout.DefaultHeaderBar;
 import com.mhschmieder.fxcontrols.model.ProjectProperties;
+import com.mhschmieder.fxgui.layout.DefaultHeaderBar;
 import com.mhschmieder.fxgui.layout.ProjectPropertiesPane;
 import com.mhschmieder.jcommons.branding.ProductBranding;
 import com.mhschmieder.jcommons.util.ClientProperties;

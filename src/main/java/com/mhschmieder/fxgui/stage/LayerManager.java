@@ -31,8 +31,8 @@
 package com.mhschmieder.fxgui.stage;
 
 import com.mhschmieder.fxcontrols.action.LayerManagerActions;
-import com.mhschmieder.fxcontrols.control.LayerPropertiesToolBar;
 import com.mhschmieder.fxcontrols.control.LayerPropertiesTable;
+import com.mhschmieder.fxcontrols.control.LayerPropertiesToolBar;
 import com.mhschmieder.fxcontrols.control.MenuFactory;
 import com.mhschmieder.fxcontrols.model.LayerProperties;
 import com.mhschmieder.fxcontrols.util.LayerPropertiesManagement;
