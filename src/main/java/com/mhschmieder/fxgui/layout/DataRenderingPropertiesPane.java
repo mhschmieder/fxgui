@@ -41,7 +41,7 @@ import com.mhschmieder.fxgraphics.paint.ForegroundManager;
 import com.mhschmieder.fxgui.util.GuiUtilities;
 import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jgraphics.image.DataSmoothing;
-import com.mhschmieder.jmath.geometry.euclidean.LightSourceDirection;
+import com.mhschmieder.jgraphics.render.LightSourceDirection;
 
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
