@@ -37,8 +37,7 @@ import com.mhschmieder.fxgraphics.paint.ColorConstants;
 import com.mhschmieder.fxgui.util.GuiUtilities;
 import com.mhschmieder.jcommons.text.NumberFormatUtilities;
 import com.mhschmieder.jcommons.util.SystemType;
-import com.mhschmieder.jmath.MathUtilities;
-import org.apache.commons.math3.util.FastMath;
+import com.mhschmieder.jmath.util.XPrecision;
 
 import java.text.NumberFormat;
 import java.util.List;
@@ -305,9 +304,10 @@ public class ProgressMonitor extends Stage {
         //  round down and clamp to avoid exceeding 100% (represented as 1.0).
         final double progressRatio = ( double ) currentStep / numberOfSteps;
         final double progressRatioClamped
-                = FastMath.min( MathUtilities.roundDownDecimal( progressRatio,
-                                                                numberOfDecimalPlaces ),
-                                1.0d );
+                = StrictMath.min( XPrecision.roundDownDecimal(
+                        progressRatio,
+                        numberOfDecimalPlaces ),
+                                  1.0d );
 
         // Show the percentage of executed steps in the Progress Bar.
         // NOTE: For consistency, we always show exactly two decimal places.

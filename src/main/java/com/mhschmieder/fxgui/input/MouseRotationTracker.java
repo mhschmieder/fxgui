@@ -33,7 +33,7 @@ package com.mhschmieder.fxgui.input;
 import com.mhschmieder.fxgraphics.input.RotationManager;
 import com.mhschmieder.jphysics.measure.AngleConversion;
 import com.mhschmieder.jphysics.measure.AngleUnit;
-import org.apache.commons.math3.util.MathUtils;
+import org.hipparchus.util.MathUtils;
 
 import java.text.NumberFormat;
 

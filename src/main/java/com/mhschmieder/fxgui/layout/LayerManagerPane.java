@@ -38,7 +38,6 @@ import com.mhschmieder.fxcontrols.util.RegionUtilities;
 import com.mhschmieder.fxgraphics.paint.ForegroundManager;
 import com.mhschmieder.fxgui.stage.XStage;
 import com.mhschmieder.jcommons.util.ClientProperties;
-import org.apache.commons.math3.util.FastMath;
 
 import javafx.beans.InvalidationListener;
 import javafx.collections.ObservableList;
@@ -161,7 +160,8 @@ public final class LayerManagerPane extends BorderPane implements
     public String getNewLayerNameDefault() {
         // Forward this method to the Layer Properties Table.
         // return _layerPropertiesTable.getNewLayerNameDefault();
-        return LayerPropertiesManagement.LAYER_NAME_DEFAULT + FastMath.random();
+        return LayerPropertiesManagement.LAYER_NAME_DEFAULT
+               + StrictMath.random();
     }
 
     // TODO: Determine the need for this method as compared to similar methods
@@ -173,12 +173,13 @@ public final class LayerManagerPane extends BorderPane implements
         // Forward this method to the Layer Properties Table.
         // return _layerPropertiesTable.getUniqueLayerName( layerNameCandidate
         // );
-        return LayerPropertiesManagement.LAYER_NAME_DEFAULT + FastMath.random();
+        return LayerPropertiesManagement.LAYER_NAME_DEFAULT
+               + StrictMath.random();
     }
 
-    // TODO: Determine the need for this method as compared to similar
-    // methods for graphical objects, and restore the forwarding while
-    // implementing the method on the table class itself.
+    // TODO: Determine the need for this method as compared to similar methods
+    //  for graphical objects, and restore the forwarding while implementing the
+    //  method on the table class itself.
     @SuppressWarnings( "static-method" )
     public boolean isLayerNameUnique( final String layerNameCandidate ) {
         // Forward this method to the Layer Properties Table.

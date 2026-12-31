@@ -32,7 +32,6 @@ package com.mhschmieder.fxgui.concurrent.task;
 
 import com.mhschmieder.jgraphics.render.RenderingProgress;
 import com.mhschmieder.jgraphics.render.RenderingState;
-import org.apache.commons.math3.util.FastMath;
 
 import java.time.Month;
 import java.util.concurrent.CompletionService;
@@ -83,8 +82,8 @@ public abstract class RenderTask extends Task< Image > {
         }
 
         pixelWriter = image.getPixelWriter();
-        width = ( int ) FastMath.ceil( image.getWidth() );
-        height = ( int ) FastMath.ceil( image.getHeight() );
+        width = ( int ) StrictMath.ceil( image.getWidth() );
+        height = ( int ) StrictMath.ceil( image.getHeight() );
     }
 
     @Override
@@ -130,7 +129,7 @@ public abstract class RenderTask extends Task< Image > {
     private int getRenderThreadCount() {
         final int numberOfAvailableProcessors = Runtime.getRuntime()
                                                        .availableProcessors();
-        return Math.clamp( width, 1, numberOfAvailableProcessors );
+        return StrictMath.clamp( width, 1, numberOfAvailableProcessors );
     }
 
     /**

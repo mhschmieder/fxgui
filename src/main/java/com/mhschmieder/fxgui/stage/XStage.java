@@ -56,7 +56,6 @@ import com.mhschmieder.jcommons.util.GlobalUtilities;
 import com.mhschmieder.jcommons.util.PreferenceUtilities;
 import com.mhschmieder.jcommons.util.SystemType;
 import org.apache.commons.io.FileUtils;
-import org.apache.commons.math3.util.FastMath;
 
 import java.io.File;
 import java.io.IOException;
@@ -626,9 +625,9 @@ public abstract class XStage extends Stage
             final Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
 
             // Adjust and cache the preferred size for this window.
-            final double adjustedWidth = FastMath.min( getWidth(),
+            final double adjustedWidth = StrictMath.min( getWidth(),
                                                        bounds.getWidth() );
-            final double adjustedHeight = FastMath.min( getHeight(),
+            final double adjustedHeight = StrictMath.min( getHeight(),
                                                         bounds.getHeight() );
             setPreferredWindowSize( adjustedWidth, adjustedHeight );
 
@@ -743,9 +742,9 @@ public abstract class XStage extends Stage
         // NOTE: We subtract a bit of a margin to make sure the Window can be
         //  grabbed, resized, dragged, just in case decorations cause overflow,
         //  and also to account for the dock and other related OS-level stuff.
-        stageWidthAdjusted = FastMath.min( screenWidth - 60,
+        stageWidthAdjusted = StrictMath.min( screenWidth - 60,
                                            stageWidthAdjusted );
-        stageHeightAdjusted = FastMath.min( screenHeight - 60,
+        stageHeightAdjusted = StrictMath.min( screenHeight - 60,
                                             stageHeightAdjusted );
 
         // Cache the Window's adjusted Preferred Size on the Screen (in pixels).

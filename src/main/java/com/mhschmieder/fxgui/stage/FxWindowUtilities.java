@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.fxgui.stage;
 
-import org.apache.commons.math3.util.FastMath;
-
 import java.util.List;
 import java.util.prefs.Preferences;
 
@@ -326,9 +324,9 @@ public final class FxWindowUtilities {
 
         // Likewise, as the Screen Size or resolution may have changed since the
         // previous session, we ensure that the Preferred Size can still fit.
-        windowWidthAdjusted = FastMath.min( maximumWindowSize.getWidth(),
+        windowWidthAdjusted = StrictMath.min( maximumWindowSize.getWidth(),
                                             windowWidthAdjusted );
-        windowHeightAdjusted = FastMath.min( maximumWindowSize.getHeight(),
+        windowHeightAdjusted = StrictMath.min( maximumWindowSize.getHeight(),
                                              windowHeightAdjusted );
 
         // Cache the window's adjusted Preferred Size on the Screen (in pixels).
@@ -355,9 +353,9 @@ public final class FxWindowUtilities {
         // Adjust and cache the preferred size for this window.
         final double boundsWidth = bounds.getWidth();
         final double boundsHeight = bounds.getHeight();
-        final double adjustedWidth = FastMath.min( window.getWidth(),
+        final double adjustedWidth = StrictMath.min( window.getWidth(),
                                                    boundsWidth );
-        final double adjustedHeight = FastMath.min( window.getHeight(),
+        final double adjustedHeight = StrictMath.min( window.getHeight(),
                                                     boundsHeight );
 
         // Adjust and set the window's location on the screen (in pixels).

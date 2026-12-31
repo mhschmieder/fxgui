@@ -42,7 +42,6 @@ import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jgraphics.input.ScrollingSensitivity;
 import com.mhschmieder.jphysics.PhysicsConstants;
 import com.mhschmieder.jphysics.measure.TemperatureUnit;
-import org.apache.commons.math3.util.FastMath;
 
 import javafx.application.Platform;
 import javafx.beans.property.DoubleProperty;
@@ -191,7 +190,7 @@ public final class TemperaturePane extends VBox implements ForegroundManager {
                               // in a JavaFX runLater thread to ensure all FX
                               // event code
                               // precedes the custom selection.
-                              if ( ( FastMath.abs( storedValue - sliderValue )
+                              if ( ( StrictMath.abs( storedValue - sliderValue )
                                      >= epsilon ) ) {
                                   Platform.runLater( () -> setTemperatureK(
                                           sliderValue ) );

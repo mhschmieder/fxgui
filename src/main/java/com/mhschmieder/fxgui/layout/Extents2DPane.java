@@ -37,7 +37,6 @@ import com.mhschmieder.fxgraphics.paint.ForegroundManager;
 import com.mhschmieder.fxgui.util.GuiUtilities;
 import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.measure.DistanceUnit;
-import org.apache.commons.math3.util.FastMath;
 
 import javafx.application.Platform;
 import javafx.geometry.HPos;
@@ -175,7 +174,7 @@ public final class Extents2DPane extends GridPane implements ForegroundManager {
                                          // in a JavaFX runLater thread to
                                          // ensure all FX event code
                                          // precedes the custom selection.
-                                         if ( ( FastMath.abs(
+                                         if ( ( StrictMath.abs(
                                                  storedValue - editorValue )
                                                 >= EPSILON_TOLERANCE ) ) {
                                              Platform.runLater( () -> setMinimumX(
@@ -199,7 +198,7 @@ public final class Extents2DPane extends GridPane implements ForegroundManager {
                                          // in a JavaFX runLater thread to
                                          // ensure all FX event code
                                          // precedes the custom selection.
-                                         if ( ( FastMath.abs(
+                                         if ( ( StrictMath.abs(
                                                  storedValue - editorValue )
                                                 >= EPSILON_TOLERANCE ) ) {
                                              Platform.runLater( () -> setMinimumY(
@@ -222,7 +221,7 @@ public final class Extents2DPane extends GridPane implements ForegroundManager {
                                       // in a JavaFX runLater thread to
                                       // ensure all FX event code
                                       // precedes the custom selection.
-                                      if ( ( FastMath.abs(
+                                      if ( ( StrictMath.abs(
                                               storedValue - editorValue )
                                              >= EPSILON_TOLERANCE ) ) {
                                           Platform.runLater( () -> setSizeX(
@@ -245,7 +244,7 @@ public final class Extents2DPane extends GridPane implements ForegroundManager {
                                       // in a JavaFX runLater thread to
                                       // ensure all FX event code
                                       // precedes the custom selection.
-                                      if ( ( FastMath.abs(
+                                      if ( ( StrictMath.abs(
                                               storedValue - editorValue )
                                              >= EPSILON_TOLERANCE ) ) {
                                           Platform.runLater( () -> setSizeY(

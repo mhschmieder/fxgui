@@ -68,4 +68,5 @@ module fxgui {
     requires org.controlsfx.controls;
     requires org.jsoup;
     requires org.slf4j;
+    requires hipparchus.core;
 }

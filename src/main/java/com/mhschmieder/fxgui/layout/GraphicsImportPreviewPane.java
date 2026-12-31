@@ -45,7 +45,6 @@ import com.mhschmieder.fxgui.util.GuiUtilities;
 import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jcommons.util.SystemType;
 import com.mhschmieder.jphysics.measure.DistanceUnit;
-import org.apache.commons.math3.util.FastMath;
 
 import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
@@ -445,7 +444,7 @@ public final class GraphicsImportPreviewPane extends GridPane implements
 
         // Try for slightly coarser resolution, to improve performance.
         _scrollDeltaY = event.getDeltaY();
-        if ( FastMath.abs( _scrollDeltaY ) < 3.0d ) {
+        if ( StrictMath.abs( _scrollDeltaY ) < 3.0d ) {
             return;
         }
 
@@ -471,7 +470,7 @@ public final class GraphicsImportPreviewPane extends GridPane implements
                   ? 1.000_1d
                   : 1.000_3d;
         final double zoomExponent = event.getDeltaY();
-        zoomFactor = FastMath.pow( zoomBasis, zoomExponent );
+        zoomFactor = StrictMath.pow( zoomBasis, zoomExponent );
 
         final Point2D zoomPositionPx = new Point2D(
                 event.getSceneX() / _modelSpaceToScreenScaleFactor,
@@ -935,9 +934,9 @@ public final class GraphicsImportPreviewPane extends GridPane implements
         //  reasonable tick increment, and then round the min and max to be
         //  integer multipliers of that increment, maintaining full containment.
         final Bounds computedBounds = _geometryContainer.getBoundsInLocal();
-        final double minDimension = FastMath.min( computedBounds.getWidth(),
+        final double minDimension = StrictMath.min( computedBounds.getWidth(),
                                                   computedBounds.getHeight() );
-        final double tickUnit = FastMath.round( minDimension / 10.0d );
+        final double tickUnit = StrictMath.round( minDimension / 10.0d );
 
         _xAxis = LabeledControlFactory.getUnitlessAxis( "X",
                                                         computedBounds.getMinX(),
@@ -1024,14 +1023,14 @@ public final class GraphicsImportPreviewPane extends GridPane implements
                 // The graphic minX is closer to the left limit than the graphic
                 // minY is to the bottom limit.
                 _modelSpaceToScreenScaleFactor = anchorPaneGapHorizontal
-                                                 / FastMath.abs(
+                                                 / StrictMath.abs(
                         geometryPreviewGroupLayoutBounds.getWidth() );
             } // TODO: Switch to more of a "fuzzyEQ" strategy here.
             else if ( ( float ) geometryPreviewGroupLayoutBounds.getHeight()
                       != 0.0f ) {
                 // Scale the height to fit exactly.
                 _modelSpaceToScreenScaleFactor = anchorPaneGapVertical
-                                                 / FastMath.abs(
+                                                 / StrictMath.abs(
                         geometryPreviewGroupLayoutBounds.getHeight() );
             }
             else {

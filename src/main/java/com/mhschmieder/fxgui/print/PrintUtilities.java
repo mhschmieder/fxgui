@@ -32,7 +32,6 @@ package com.mhschmieder.fxgui.print;
 
 import com.mhschmieder.fxcontrols.util.MessageFactory;
 import com.mhschmieder.fxgui.dialog.DialogUtilities;
-import org.apache.commons.math3.util.FastMath;
 
 import javafx.geometry.Bounds;
 import javafx.print.JobSettings;
@@ -70,7 +69,7 @@ public final class PrintUtilities {
                               / bounds.getWidth();
         final double scaleY = pageLayout.getPrintableHeight()
                               / bounds.getHeight();
-        final double minimumScale = FastMath.min( scaleX, scaleY );
+        final double minimumScale = StrictMath.min( scaleX, scaleY );
         return new Scale( minimumScale, minimumScale );
     }
 

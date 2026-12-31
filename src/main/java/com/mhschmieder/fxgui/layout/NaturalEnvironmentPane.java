@@ -40,7 +40,6 @@ import com.mhschmieder.jphysics.measure.Altitude;
 import com.mhschmieder.jphysics.measure.DistanceUnit;
 import com.mhschmieder.jphysics.measure.PressureUnit;
 import com.mhschmieder.jphysics.measure.TemperatureUnit;
-import org.apache.commons.math3.util.FastMath;
 
 import javafx.application.Platform;
 import javafx.geometry.Insets;
@@ -139,7 +138,7 @@ public final class NaturalEnvironmentPane extends HBox implements
                                          // in a JavaFX runLater thread to
                                          // ensure all FX event code
                                          // precedes the custom selection.
-                                         if ( ( FastMath.abs(
+                                         if ( ( StrictMath.abs(
                                                  storedValue - sliderValue )
                                                 >= eps ) ) {
                                              Platform.runLater( () -> _pressurePane.setPressurePa(
@@ -157,17 +156,17 @@ public final class NaturalEnvironmentPane extends HBox implements
                                          //  entire ranges of values between the
                                          //  altitude choices.
                                          eps = 1e-2;
-                                         if ( FastMath.abs( sliderValue
+                                         if ( StrictMath.abs( sliderValue
                                                             - PhysicsConstants.PRESSURE_LOW_ALTITUDE_PA )
                                               <= eps ) {
                                              _altitudePane.setAltitude( Altitude.LOW );
                                          }
-                                         else if ( FastMath.abs( sliderValue
+                                         else if ( StrictMath.abs( sliderValue
                                                                  - PhysicsConstants.PRESSURE_MEDIUM_ALTITUDE_PA )
                                                    <= eps ) {
                                              _altitudePane.setAltitude( Altitude.MEDIUM );
                                          }
-                                         else if ( FastMath.abs( sliderValue
+                                         else if ( StrictMath.abs( sliderValue
                                                                  - PhysicsConstants.PRESSURE_HIGH_ALTITUDE_PA )
                                                    <= eps ) {
                                              _altitudePane.setAltitude( Altitude.HIGH );

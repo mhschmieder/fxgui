@@ -31,7 +31,6 @@
 package com.mhschmieder.fxgui.concurrent.task;
 
 import com.mhschmieder.fxgui.application.MainApplicationWindowHandler;
-import org.apache.commons.math3.util.FastMath;
 
 import javafx.application.Platform;
 import javafx.concurrent.Task;
@@ -45,7 +44,7 @@ public final class MainApplicationLoadTask extends Task< Void > {
     // to initialize the main application.
     private static final int THREAD_SLEEP_INTERVAL_MS = 500;
     private static final int MAXIMUM_THREAD_SLEEP_TIME_MS = 15000;
-    private static final int MAXIMUM_THREAD_SLEEP_INCREMENTS = FastMath.round(
+    private static final int MAXIMUM_THREAD_SLEEP_INCREMENTS = StrictMath.round(
             MAXIMUM_THREAD_SLEEP_TIME_MS / THREAD_SLEEP_INTERVAL_MS );
 
     // Cache the progress text so we can initialize it via the constructor.

@@ -42,7 +42,6 @@ import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jcommons.util.SystemType;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HeaderBar;
-import org.apache.commons.math3.util.FastMath;
 import org.apache.commons.rng.UniformRandomProvider;
 import org.apache.commons.rng.core.source32.Well44497b;
 import org.controlsfx.tools.Borders;
@@ -405,14 +404,14 @@ public final class GuiUtilities {
                                                    final Scene scene,
                                                    final Insets insets,
                                                    final double borderWidth ) {
-        final double resizeMarginTop = FastMath.max( borderWidth,
+        final double resizeMarginTop = StrictMath.max( borderWidth,
                                                      0.5d * insets.getTop() );
-        final double resizeMarginLeft = FastMath.max( borderWidth,
+        final double resizeMarginLeft = StrictMath.max( borderWidth,
                                                       0.5d * insets.getLeft() );
-        final double resizeMarginBottom = FastMath.max( borderWidth,
+        final double resizeMarginBottom = StrictMath.max( borderWidth,
                                                         0.5d
                                                         * insets.getBottom() );
-        final double resizeMarginRight = FastMath.max( borderWidth,
+        final double resizeMarginRight = StrictMath.max( borderWidth,
                                                        0.5d
                                                        * insets.getRight() );
 
@@ -454,23 +453,23 @@ public final class GuiUtilities {
 
         final Insets insets = region.getInsets();
 
-        final double diffMinY = FastMath.abs(
+        final double diffMinY = StrictMath.abs(
                 ( layoutBounds.getMinY() - mouseY ) + insets.getTop() );
-        final double diffMinX = FastMath.abs(
+        final double diffMinX = StrictMath.abs(
                 ( layoutBounds.getMinX() - mouseX ) + insets.getLeft() );
-        final double diffMaxY = FastMath.abs(
+        final double diffMaxY = StrictMath.abs(
                 layoutBounds.getMaxY() - mouseY - insets.getBottom() );
-        final double diffMaxX = FastMath.abs(
+        final double diffMaxX = StrictMath.abs(
                 layoutBounds.getMaxX() - mouseX - insets.getRight() );
 
-        final double resizeMarginTop = FastMath.max( borderWidth,
+        final double resizeMarginTop = StrictMath.max( borderWidth,
                                                      0.5d * insets.getTop() );
-        final double resizeMarginLeft = FastMath.max( borderWidth,
+        final double resizeMarginLeft = StrictMath.max( borderWidth,
                                                       0.5d * insets.getLeft() );
-        final double resizeMarginBottom = FastMath.max( borderWidth,
+        final double resizeMarginBottom = StrictMath.max( borderWidth,
                                                         0.5d
                                                         * insets.getBottom() );
-        final double resizeMarginRight = FastMath.max( borderWidth,
+        final double resizeMarginRight = StrictMath.max( borderWidth,
                                                        0.5d
                                                        * insets.getRight() );
 
@@ -560,7 +559,7 @@ public final class GuiUtilities {
                ? stage.getMaxWidth()
                : ( resizeWidthCandidate < stage.getMinWidth() )
                  ? stage.getMinWidth()
-                 : FastMath.min( resizeWidthCandidate, allowedWidth );
+                 : StrictMath.min( resizeWidthCandidate, allowedWidth );
     }
 
     public static Screen findActiveScreen( final Window window ) {
@@ -612,7 +611,7 @@ public final class GuiUtilities {
                ? stage.getMaxHeight()
                : ( resizeHeightCandidate < stage.getMinHeight() )
                  ? stage.getMinHeight()
-                 : FastMath.min( resizeHeightCandidate, allowedHeight );
+                 : StrictMath.min( resizeHeightCandidate, allowedHeight );
     }
 
     public static void updateToggleButtonSilently(
@@ -637,10 +636,10 @@ public final class GuiUtilities {
     // As with some other methods here, this one actually comes from fxgui's
     // ColorUtilities class, which we use very little of.
     public static String colorToRgba( final Color color ) {
-        return "rgba(" + Double.toString( FastMath.floor(
+        return "rgba(" + Double.toString( StrictMath.floor(
                 color.getRed() * 255.0d ) ) + ", "
-               + Double.toString( FastMath.floor( color.getGreen() * 255.0d ) )
-               + ", " + Double.toString( FastMath.floor(
+               + Double.toString( StrictMath.floor( color.getGreen() * 255.0d ) )
+               + ", " + Double.toString( StrictMath.floor(
                 color.getBlue() * 255.0d ) ) + ", "
                + Double.toString( color.getOpacity() ) + ")";
     }
@@ -681,7 +680,7 @@ public final class GuiUtilities {
 
         final double lHeight = label.prefHeight( Region.USE_COMPUTED_SIZE ) + 16.0d;
         final double tHeight = t.prefHeight( Region.USE_COMPUTED_SIZE ) + 16.0d;
-        final double finalHeight = FastMath.max( lHeight, tHeight );
+        final double finalHeight = StrictMath.max( lHeight, tHeight );
 
         textArea.setMinHeight( finalHeight );
         textArea.setPrefHeight( finalHeight );

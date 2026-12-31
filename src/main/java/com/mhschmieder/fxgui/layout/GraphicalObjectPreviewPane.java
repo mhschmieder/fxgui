@@ -32,7 +32,6 @@ package com.mhschmieder.fxgui.layout;
 
 import com.mhschmieder.fxgraphics.geometry.GraphicalObject;
 import com.mhschmieder.fxgraphics.shape.ShapeGroup;
-import org.apache.commons.math3.util.FastMath;
 
 import javafx.collections.ObservableList;
 import javafx.geometry.Bounds;
@@ -176,11 +175,11 @@ public final class GraphicalObjectPreviewPane extends StackPane {
 
         // Pick the smaller of the height ratio and width ratio to use as the
         // pixel mapping from object geometry to on-screen preview node.
-        final double widthRatio = maxNodeWidth / FastMath.abs(
+        final double widthRatio = maxNodeWidth / StrictMath.abs(
                 graphicalObjectGeometryWidth );
-        final double heightRatio = maxNodeHeight / FastMath.abs(
+        final double heightRatio = maxNodeHeight / StrictMath.abs(
                 graphicalObjectGeometryHeight );
-        double scaleFactor = FastMath.min( widthRatio, heightRatio );
+        double scaleFactor = StrictMath.min( widthRatio, heightRatio );
 
         // This is a hack to deal with issues with Loudspeaker and Microphone
         // bounding boxes being too large when using Inside Stroke.
