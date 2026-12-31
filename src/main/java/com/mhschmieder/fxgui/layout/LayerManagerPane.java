@@ -33,7 +33,6 @@ package com.mhschmieder.fxgui.layout;
 import com.mhschmieder.fxcontrols.control.ControlUtilities;
 import com.mhschmieder.fxcontrols.control.LayerPropertiesTable;
 import com.mhschmieder.fxcontrols.model.LayerProperties;
-import com.mhschmieder.fxcontrols.util.LayerPropertiesManagement;
 import com.mhschmieder.fxcontrols.util.RegionUtilities;
 import com.mhschmieder.fxgraphics.paint.ForegroundManager;
 import com.mhschmieder.fxgui.stage.XStage;
@@ -112,7 +111,8 @@ public final class LayerManagerPane extends BorderPane implements
         // Management options when the selection changes.
         if ( layerSelectionChangeListener == null ) {
             layerSelectionChangeListener
-                    = listener -> layerManager.updateContextualSettings();
+                    = listener ->
+                              layerManager.updateContextualSettings();
         }
         layerPropertiesTable.getSelectionModel()
                             .selectedIndexProperty()
@@ -155,40 +155,24 @@ public final class LayerManagerPane extends BorderPane implements
     // TODO: Determine the need for this method as compared to similar methods
     //  for graphical objects, and restore the forwarding while implementing the
     //  method on the table class itself.
-    // TODO: Switch from Apache Math to Apache RNG for the Random Generator.
-    @SuppressWarnings( "static-method" )
     public String getNewLayerNameDefault() {
         // Forward this method to the Layer Properties Table.
-        // return _layerPropertiesTable.getNewLayerNameDefault();
-        return LayerPropertiesManagement.LAYER_NAME_DEFAULT
-               + StrictMath.random();
+        return layerPropertiesTable.getNewLayerNameDefault();
     }
 
-    // TODO: Determine the need for this method as compared to similar methods
-    //  for graphical objects, and restore the forwarding while implementing the
-    //  method on the table class itself.
-    // TODO: Switch from Apache Math to Apache RNG for the Random Generator.
-    @SuppressWarnings( "static-method" )
     public String getUniqueLayerName( final String layerNameCandidate ) {
         // Forward this method to the Layer Properties Table.
-        // return _layerPropertiesTable.getUniqueLayerName( layerNameCandidate
-        // );
-        return LayerPropertiesManagement.LAYER_NAME_DEFAULT
-               + StrictMath.random();
+        return layerPropertiesTable.getUniqueLayerName( layerNameCandidate );
     }
 
-    // TODO: Determine the need for this method as compared to similar methods
-    //  for graphical objects, and restore the forwarding while implementing the
-    //  method on the table class itself.
-    @SuppressWarnings( "static-method" )
     public boolean isLayerNameUnique( final String layerNameCandidate ) {
         // Forward this method to the Layer Properties Table.
-        // return _layerPropertiesTable.isLayerNameUnique( layerNameCandidate );
-        return true;
+        return layerPropertiesTable.isLayerNameUnique( layerNameCandidate );
     }
 
     // Reset all fields to the default values, regardless of state.
     public void reset() {
+        // Forward this method to the Layer Properties Table.
         layerPropertiesTable.reset();
     }
 
@@ -210,7 +194,8 @@ public final class LayerManagerPane extends BorderPane implements
         layerPropertiesTable.setForegroundFromBackground( backColor );
     }
 
-    public void setLayerCollection( final ObservableList< LayerProperties > layerCollection ) {
+    public void setLayerCollection(
+            final ObservableList< LayerProperties > layerCollection ) {
         // Forward this method to the Layer Properties Table.
         layerPropertiesTable.setLayerCollection( layerCollection );
     }

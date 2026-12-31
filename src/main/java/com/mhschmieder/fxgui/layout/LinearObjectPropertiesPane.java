@@ -70,19 +70,21 @@ public class LinearObjectPropertiesPane extends BorderPane {
     public static final int ROW_PROPERTIES_FIRST = ROW_HEADER + 1;
     public static final int ROW_PROPERTIES_LAST = ROW_PROPERTIES_FIRST;
     public static final int ROW_LAST = ROW_PROPERTIES_LAST;
+
     // Declare the table column header names.
     private static final String COLUMN_HEADER_LINEAR_OBJECT_LABEL
-            = "Unique Label";         //$NON-NLS-1$
+            = "Unique Label";
     private static final String COLUMN_HEADER_LAYER = "Layer";
-    //$NON-NLS-1$
     private static final String COLUMN_HEADER_PROJECTOR_DEFAULT = "Projector";
-    //$NON-NLS-1$
     private static final String COLUMN_HEADER_PROJECTION_ZONES_DEFAULT
-            = "Projection Zones"; //$NON-NLS-1$
+            = "Projection Zones";
+
     // Declare the Linear Object Properties Controls.
     public LinearObjectPropertiesControls _linearObjectPropertiesControls;
+
     // Declare the main GUI nodes that are needed beyond initialization time.
     protected GridPane _linearObjectPropertiesGrid;
+
     // Cache the Linear Object Properties, for data binding.
     protected LinearObjectProperties _linearObjectProperties;
 
