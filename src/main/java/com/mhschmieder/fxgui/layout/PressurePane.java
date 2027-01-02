@@ -38,7 +38,6 @@ import com.mhschmieder.fxcontrols.util.RegionUtilities;
 import com.mhschmieder.fxgraphics.paint.ColorUtilities;
 import com.mhschmieder.fxgraphics.paint.ForegroundManager;
 import com.mhschmieder.fxgui.util.GuiUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jgraphics.input.ScrollingSensitivity;
 import com.mhschmieder.jphysics.PhysicsConstants;
 import com.mhschmieder.jphysics.measure.PressureUnit;
@@ -65,26 +64,25 @@ public final class PressurePane extends VBox implements ForegroundManager {
     // when the Pressure Unit changes.
     // protected DoubleConverter _numberConverter;
 
-    public PressurePane( final ClientProperties clientProperties ) {
+    public PressurePane() {
         // Always call the superclass constructor first!
         super( 6.0d );
 
         pressurePa = new SimpleDoubleProperty();
 
-        initPane( clientProperties );
+        initPane();
     }
 
-    private void initPane( final ClientProperties clientProperties ) {
+    private void initPane() {
         // Make a bolded label to clearly identify the functionality.
         _pressureLabel = GuiUtilities.getColumnHeader( "Atmospheric Pressure" );
-        //$NON-NLS-1$
 
         // Create a default Pressure Slider.
-        _pressureSlider = new PressureSlider( clientProperties );
+        _pressureSlider = new PressureSlider();
 
         // Conform the associated textField (text field) to the slider
         // attributes.
-        _pressureEditor = ControlFactory.makePressureEditor( clientProperties );
+        _pressureEditor = ControlFactory.makePressureEditor();
         _pressureEditor.setPrefWidth( 100.0d );
         _pressureEditor.setMaxWidth( 100.0d );
 

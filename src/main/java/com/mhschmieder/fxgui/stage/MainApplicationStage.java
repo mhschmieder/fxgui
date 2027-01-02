@@ -33,7 +33,6 @@ package com.mhschmieder.fxgui.stage;
 import com.mhschmieder.fxgraphics.image.ImageUtilities;
 import com.mhschmieder.fxgui.application.MainApplicationWindowHandler;
 import com.mhschmieder.jcommons.branding.ProductBranding;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -71,8 +70,7 @@ public abstract class MainApplicationStage extends XStage
                                     final String windowKeyPrefix,
                                     final String jarRelativeSplashScreenFileName,
                                     final boolean pSupportsRenderedGraphicsExport,
-                                    final ProductBranding pProductBranding,
-                                    final ClientProperties pClientProperties ) {
+                                    final ProductBranding pProductBranding ) {
         // Always call the superclass constructor first!
         super( Modality.NONE,
                title,
@@ -80,8 +78,7 @@ public abstract class MainApplicationStage extends XStage
                true,
                true,
                pSupportsRenderedGraphicsExport,
-               pProductBranding,
-               pClientProperties );
+               pProductBranding );
 
         _splashScreenFileName = jarRelativeSplashScreenFileName;
 
@@ -134,7 +131,7 @@ public abstract class MainApplicationStage extends XStage
         // Make the About Box, using the designated Splash Screen Image.
         _aboutBox = new AboutBox( splashScreenImage,
                                   true,
-                                  clientProperties.systemType, productBranding,
+                                  productBranding,
                                   _thirdPartyAttributions,
                                   true );
         windowManager.addPopup( _aboutBox );
@@ -218,10 +215,10 @@ public abstract class MainApplicationStage extends XStage
         eula( popupOwner );
     }
 
-    public final void eula( final Window popupOwner ) {
+    public final void eula( final Window pPopupOwner ) {
         // Display the EULA until the user dismisses it.
         if ( !_eula.isShowing() ) {
-            _eula.show( popupOwner );
+            _eula.show( pPopupOwner );
         }
     }
 

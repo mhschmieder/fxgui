@@ -32,7 +32,6 @@ package com.mhschmieder.fxgui.layout;
 
 import com.mhschmieder.fxcontrols.control.ControlUtilities;
 import com.mhschmieder.fxcontrols.control.DoubleEditor;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Point2D;
@@ -46,19 +45,17 @@ public class UnitlessPositionPane extends BorderPane {
     public DoubleEditor _xPositionEditor;
     public DoubleEditor _yPositionEditor;
 
-    public UnitlessPositionPane( final ClientProperties clientProperties ) {
-        this( clientProperties, "X", "Y" );
+    public UnitlessPositionPane() {
+        this( "X", "Y" );
     }
 
-    public UnitlessPositionPane( final ClientProperties clientProperties,
-                                 final String xPositionLabelText,
+    public UnitlessPositionPane( final String xPositionLabelText,
                                  final String yPositionLabelText ) {
         // Always call the superclass constructor first!
         super();
 
         try {
-            initPane( clientProperties,
-                      xPositionLabelText,
+            initPane( xPositionLabelText,
                       yPositionLabelText );
         }
         catch ( final Exception ex ) {
@@ -66,11 +63,9 @@ public class UnitlessPositionPane extends BorderPane {
         }
     }
 
-    private final void initPane( final ClientProperties clientProperties,
-                                 final String xPositionLabelText,
-                                 final String yPositionLabelText ) {
-        _xPositionEditor = new DoubleEditor( clientProperties,
-                                             "0", //$NON-NLS-1$
+    private void initPane( final String xPositionLabelText,
+                           final String yPositionLabelText ) {
+        _xPositionEditor = new DoubleEditor( "0",
                                              null,
                                              true,
                                              0,
@@ -79,8 +74,7 @@ public class UnitlessPositionPane extends BorderPane {
                                              10 );
         _xPositionEditor.setValueIncrement( 0.5d );
 
-        _yPositionEditor = new DoubleEditor( clientProperties,
-                                             "0", //$NON-NLS-1$
+        _yPositionEditor = new DoubleEditor( "0", //$NON-NLS-1$
                                              null,
                                              true,
                                              0,

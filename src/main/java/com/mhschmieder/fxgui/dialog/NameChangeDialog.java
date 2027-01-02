@@ -32,11 +32,6 @@ package com.mhschmieder.fxgui.dialog;
 
 import com.mhschmieder.fxcontrols.control.TextEditor;
 import com.mhschmieder.fxgui.util.GuiUtilities;
-import com.mhschmieder.jcommons.util.GlobalUtilities;
-
-import java.lang.System.Logger;
-import java.lang.System.Logger.Level;
-import java.util.Collections;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
@@ -48,7 +43,7 @@ import javafx.scene.layout.VBox;
 
 public class NameChangeDialog extends XDialog {
 
-    private static final Logger LOGGER
+    private static final System.Logger LOGGER
             = System.getLogger( NameChangeDialog.class.getName() );
 
     public StringProperty name;
@@ -74,7 +69,7 @@ public class NameChangeDialog extends XDialog {
             initDialog( objectType, originalName );
         }
         catch ( final Exception e ) {
-            LOGGER.log( Level.ERROR, e.getMessage(), e );
+            LOGGER.log( System.Logger.Level.ERROR, e.getMessage(), e );
         }
     }
 
@@ -83,9 +78,7 @@ public class NameChangeDialog extends XDialog {
         name = new SimpleStringProperty( originalName );
         final DialogPane dialogPane = getDialogPane();
         dialogPane.getButtonTypes().add( ButtonType.OK );
-        final TextEditor textEditor = new TextEditor( true,
-                                                      GlobalUtilities.makeClientProperties(
-                                                              Collections.emptyMap() ) );
+        final TextEditor textEditor = new TextEditor( true );
         final HBox nameBox = GuiUtilities.getLabeledTextFieldPane(
                 objectType + " " + "Name", textEditor );
         final VBox content = new VBox( nameBox );

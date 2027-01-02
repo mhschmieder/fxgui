@@ -33,7 +33,6 @@ package com.mhschmieder.fxgui.dialog;
 
 import com.mhschmieder.fxgui.layout.CartesianPositionPane;
 import com.mhschmieder.fxgui.util.GuiUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.measure.DistanceUnit;
 
 import javafx.geometry.Insets;
@@ -50,20 +49,15 @@ import javafx.scene.layout.BorderPane;
 public class ConfirmCoordinatesDialog extends XDialog {
 
     public CartesianPositionPane _positionPane;
-    /**
-     * Cache the Client Properties (System Type, Locale, etc.).
-     */
-    public ClientProperties clientProperties;
+
     protected Point2D _coordinatesCandidate;
 
     public ConfirmCoordinatesDialog( final String title,
                                      final String masthead,
-                                     final ClientProperties pClientProperties,
                                      final Point2D coordinatesCandidate ) {
         // Always call the superclass constructor first!
-        super( title, masthead ); // , pClientProperties.systemType );
+        super( title, masthead );
 
-        clientProperties = pClientProperties;
         _coordinatesCandidate = coordinatesCandidate;
 
         try {
@@ -74,17 +68,17 @@ public class ConfirmCoordinatesDialog extends XDialog {
         }
     }
 
-    private final void initDialog() {
-        _positionPane = new CartesianPositionPane( clientProperties );
+    private void initDialog() {
+        _positionPane = new CartesianPositionPane();
 
         final Node positionBorderNode = GuiUtilities.getTitledBorderWrappedNode(
                 _positionPane,
-                "Reference Point Position" ); //$NON-NLS-1$
+                "Reference Point Position" );
 
         final BorderPane borderPane = new BorderPane();
         borderPane.setCenter( positionBorderNode );
 
-        borderPane.setPadding( new Insets( 16d ) );
+        borderPane.setPadding( new Insets( 16.0d ) );
 
         final DialogPane dialogPane = getDialogPane();
         dialogPane.setContent( borderPane );

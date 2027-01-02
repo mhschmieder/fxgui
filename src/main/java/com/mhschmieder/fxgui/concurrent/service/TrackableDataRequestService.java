@@ -35,7 +35,6 @@ import com.mhschmieder.fxgui.dialog.DialogUtilities;
 import com.mhschmieder.fxgui.stage.DataRequestStatusViewer;
 import com.mhschmieder.jcommons.net.DataServerResponse;
 import com.mhschmieder.jcommons.net.HttpServletRequestProperties;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.concurrent.Task;
 
@@ -52,9 +51,8 @@ public class TrackableDataRequestService extends DataRequestService {
     protected DataRequestStatusViewer dataRequestStatusViewer;
 
     public TrackableDataRequestService( final HttpServletRequestProperties pServerRequestProperties,
-                                        final ClientProperties pClientProperties,
                                         final DataRequestStatusViewer pDataRequestStatusViewer ) {
-        super( pServerRequestProperties, pClientProperties );
+        super( pServerRequestProperties );
 
         dataRequestStatusViewer = pDataRequestStatusViewer;
 
@@ -134,7 +132,6 @@ public class TrackableDataRequestService extends DataRequestService {
      */
     protected DataRequestTask makeDataRequestTask() {
         return new DataRequestTask( httpServletRequestProperties,
-                                    dataRequestParameters,
-                                    clientProperties );
+                                    dataRequestParameters );
     }
 }

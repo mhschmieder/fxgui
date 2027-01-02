@@ -34,7 +34,6 @@ import com.mhschmieder.fxcontrols.util.RegionUtilities;
 import com.mhschmieder.fxgraphics.paint.ColorUtilities;
 import com.mhschmieder.fxgraphics.paint.ForegroundManager;
 import com.mhschmieder.fxgui.util.GuiUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.acoustics.FrequencySignalUtilities;
 
 import java.text.NumberFormat;
@@ -74,17 +73,12 @@ public final class FrequencyRangeInformationPane extends VBox implements
     public Label _startFrequencyLabel;
     public Label _stopFrequencyLabel;
 
-    // Cache the Client Properties for System Type, Locale etc.
-    public ClientProperties _clientProperties;
-
     // Number format cache used for locale-specific number formatting.
     protected NumberFormat _numberFormat;
 
-    public FrequencyRangeInformationPane( final ClientProperties pClientProperties ) {
+    public FrequencyRangeInformationPane() {
         // Always call the superclass constructor first!
         super();
-
-        _clientProperties = pClientProperties;
 
         try {
             initPane();
@@ -98,8 +92,7 @@ public final class FrequencyRangeInformationPane extends VBox implements
         // Cache the number formats so that we don't have to get information
         // about locale, language, etc. from the OS each time we format a
         // number.
-        _numberFormat
-                = NumberFormat.getNumberInstance( _clientProperties.locale );
+        _numberFormat = NumberFormat.getNumberInstance();
 
         _relativeBandwidthLabel = GuiUtilities.getStatusLabel(
                 RELATIVE_BANDWIDTH_LABEL_DEFAULT );

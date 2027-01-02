@@ -33,7 +33,6 @@ package com.mhschmieder.fxgui.layout;
 import com.mhschmieder.fxcontrols.control.ControlUtilities;
 import com.mhschmieder.fxcontrols.model.DrawingLimitsProperties;
 import com.mhschmieder.fxcontrols.model.Extents2DProperties;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.measure.DistanceUnit;
 
 import javafx.geometry.Insets;
@@ -52,8 +51,7 @@ public final class DrawingLimitsPane extends GridPane {
     // Cache a reference to the Auto-Sync Boundary.
     protected Extents2DProperties autoSyncBoundary;
 
-    public DrawingLimitsPane( final ClientProperties pClientProperties,
-                              final String autoSyncLabel,
+    public DrawingLimitsPane( final String autoSyncLabel,
                               final boolean initialAutoSync,
                               final double extentsSizeMinimumMeters,
                               final double extentsSizeMaximumMeters,
@@ -62,8 +60,7 @@ public final class DrawingLimitsPane extends GridPane {
         super();
 
         try {
-            initPane( pClientProperties,
-                      autoSyncLabel,
+            initPane( autoSyncLabel,
                       initialAutoSync,
                       extentsSizeMinimumMeters,
                       extentsSizeMaximumMeters,
@@ -74,8 +71,7 @@ public final class DrawingLimitsPane extends GridPane {
         }
     }
 
-    private void initPane( final ClientProperties pClientProperties,
-                           final String autoSyncLabel,
+    private void initPane( final String autoSyncLabel,
                            final boolean initialAutoSync,
                            final double extentsSizeMinimumMeters,
                            final double extentsSizeMaximumMeters,
@@ -83,8 +79,7 @@ public final class DrawingLimitsPane extends GridPane {
         _autoSyncCheckBox = ControlUtilities.getCheckBox( autoSyncLabel,
                                                           initialAutoSync );
 
-        _extents2DPane = new Extents2DPane( pClientProperties,
-                                            extentsSizeMinimumMeters,
+        _extents2DPane = new Extents2DPane( extentsSizeMinimumMeters,
                                             extentsSizeMaximumMeters,
                                             propertiesCategory );
 

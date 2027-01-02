@@ -34,7 +34,6 @@ import com.mhschmieder.fxcontrols.control.GraphicsExportOptionsToggleGroup;
 import com.mhschmieder.fxgraphics.image.ImageSize;
 import com.mhschmieder.fxgraphics.io.RasterGraphicsExportOptions;
 import com.mhschmieder.fxgui.layout.ImageSizePane;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -55,7 +54,6 @@ public final class RasterGraphicsExportOptionsDialog
 
     public RasterGraphicsExportOptionsDialog( final String title,
                                               final String masthead,
-                                              final ClientProperties clientProperties,
                                               final RasterGraphicsExportOptions imageGraphicsExportOptionsCandidate,
                                               final boolean hasChart,
                                               final boolean hasAuxiliary,
@@ -63,14 +61,13 @@ public final class RasterGraphicsExportOptionsDialog
                                               final String graphicsExportChartLabel,
                                               final String graphicsExportAuxiliaryLabel ) {
         // Always call the superclass constructor first!
-        super( title, masthead, clientProperties );
+        super( title, masthead );
 
         _imageGraphicsExportOptionsCandidate
                 = imageGraphicsExportOptionsCandidate;
 
         try {
-            initDialog( clientProperties,
-                        hasChart,
+            initDialog( hasChart,
                         hasAuxiliary,
                         graphicsExportAllLabel,
                         graphicsExportChartLabel,
@@ -81,8 +78,7 @@ public final class RasterGraphicsExportOptionsDialog
         }
     }
 
-    private void initDialog( final ClientProperties clientProperties,
-                             final boolean hasChart,
+    private void initDialog( final boolean hasChart,
                              final boolean hasAuxiliary,
                              final String graphicsExportAllLabel,
                              final String graphicsExportChartLabel,
@@ -96,8 +92,8 @@ public final class RasterGraphicsExportOptionsDialog
                 graphicsExportAuxiliaryLabel );
 
         // NOTE: We only show Export Options where there is at least one choice
-        // for refined scope. Otherwise the user has nothing to choose as we
-        // will be exporting all data automatically in such cases.
+        //  for refined scope. Otherwise, the user has nothing to choose as we
+        //  will be exporting all data automatically in such cases.
         final ObservableList< Node > nodes
                 = FXCollections.observableArrayList();
         if ( hasChart || hasAuxiliary ) {
@@ -112,8 +108,8 @@ public final class RasterGraphicsExportOptionsDialog
 
         final ImageSize imageSizeCandidate
                 = _imageGraphicsExportOptionsCandidate.getImageSize();
-        final ImageSizePane imageSizePane = new ImageSizePane( clientProperties,
-                                                               imageSizeCandidate.isAutoSize() );
+        final ImageSizePane imageSizePane = new ImageSizePane(
+                imageSizeCandidate.isAutoSize() );
         imageSizePane.setImageSize( imageSizeCandidate );
         nodes.add( imageSizePane );
 

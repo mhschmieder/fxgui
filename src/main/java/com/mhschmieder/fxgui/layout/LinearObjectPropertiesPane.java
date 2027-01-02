@@ -38,7 +38,6 @@ import com.mhschmieder.fxgraphics.geometry.GraphicalObject;
 import com.mhschmieder.fxgraphics.geometry.LinearObject;
 import com.mhschmieder.fxgraphics.layers.Layer;
 import com.mhschmieder.fxgui.util.GuiUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import java.util.List;
 
@@ -88,19 +87,16 @@ public class LinearObjectPropertiesPane extends BorderPane {
     // Cache the Linear Object Properties, for data binding.
     protected LinearObjectProperties _linearObjectProperties;
 
-    public LinearObjectPropertiesPane( final ClientProperties pClientProperties,
-                                       final String linearObjectLabelDefault,
+    public LinearObjectPropertiesPane( final String linearObjectLabelDefault,
                                        final GraphicalObjectCollection< ? extends LinearObject > linearObjectCollection ) {
-        this( pClientProperties,
-              linearObjectLabelDefault,
+        this( linearObjectLabelDefault,
               linearObjectCollection,
               COLUMN_HEADER_PROJECTOR_DEFAULT,
               COLUMN_HEADER_PROJECTION_ZONES_DEFAULT,
               null );
     }
 
-    public LinearObjectPropertiesPane( final ClientProperties pClientProperties,
-                                       final String linearObjectLabelDefault,
+    public LinearObjectPropertiesPane( final String linearObjectLabelDefault,
                                        final GraphicalObjectCollection< ? extends LinearObject > linearObjectCollection,
                                        final String projectorType,
                                        final String projectionZonesType,
@@ -117,8 +113,7 @@ public class LinearObjectPropertiesPane extends BorderPane {
                 LinearObject.NUMBER_OF_PROJECTION_ZONES_DEFAULT );
 
         try {
-            initPane( pClientProperties,
-                      linearObjectLabelDefault,
+            initPane( linearObjectLabelDefault,
                       linearObjectCollection,
                       projectorType,
                       projectionZonesType,
@@ -129,12 +124,11 @@ public class LinearObjectPropertiesPane extends BorderPane {
         }
     }
 
-    private final void initPane( final ClientProperties pClientProperties,
-                                 final String linearObjectLabelDefault,
-                                 final GraphicalObjectCollection< ? extends LinearObject > linearObjectCollection,
-                                 final String projectorType,
-                                 final String projectionZonesType,
-                                 final String projectionZonesUsageContext ) {
+    private void initPane( final String linearObjectLabelDefault,
+                           final GraphicalObjectCollection< ? extends LinearObject > linearObjectCollection,
+                           final String projectorType,
+                           final String projectionZonesType,
+                           final String projectionZonesUsageContext ) {
         // Make the grid of individual Linear Object Properties controls.
         _linearObjectPropertiesGrid = new GridPane();
 
@@ -155,7 +149,7 @@ public class LinearObjectPropertiesPane extends BorderPane {
         GridPane.setHalignment( projectionZonesLabel, HPos.CENTER );
 
         _linearObjectPropertiesGrid.setPadding( new Insets( 6.0d ) );
-        _linearObjectPropertiesGrid.setHgap( 16d );
+        _linearObjectPropertiesGrid.setHgap( 16.0d );
         _linearObjectPropertiesGrid.setVgap( 2.0d );
 
         _linearObjectPropertiesGrid.add( linearObjectLabelLabel,
@@ -172,7 +166,6 @@ public class LinearObjectPropertiesPane extends BorderPane {
         // Make the individual Linear Object Properties Controls and place in a
         // Grid.
         _linearObjectPropertiesControls = new LinearObjectPropertiesControls(
-                pClientProperties,
                 true,
                 linearObjectLabelDefault,
                 linearObjectCollection,

@@ -36,7 +36,6 @@ import com.mhschmieder.fxgraphics.io.RenderedGraphicsExportOptions;
 import com.mhschmieder.fxgraphics.paint.ForegroundManager;
 import com.mhschmieder.fxgui.swing.RenderedGraphicsTitledVectorizationPanel;
 import com.mhschmieder.fxgui.util.GuiUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import java.awt.EventQueue;
 
@@ -56,9 +55,6 @@ import javafx.scene.paint.Color;
 public final class RenderedGraphicsExportPreviewPane extends BorderPane implements
                                                                         ForegroundManager {
 
-    // Cache the Client Properties (System Type, Locale, Client Type, etc.).
-    public ClientProperties clientProperties;
-
     private HBox titleBox;
     private TextEditor titleEditor;
 
@@ -73,12 +69,9 @@ public final class RenderedGraphicsExportPreviewPane extends BorderPane implemen
     private RenderedGraphicsTitledVectorizationPanel
             renderedGraphicsExportSource;
 
-    public RenderedGraphicsExportPreviewPane( final ClientProperties pClientProperties,
-                                              final RenderedGraphicsExportOptions pRenderedGraphicsExportOptions ) {
+    public RenderedGraphicsExportPreviewPane( final RenderedGraphicsExportOptions pRenderedGraphicsExportOptions ) {
         // Always call the superclass constructor first!
         super();
-
-        clientProperties = pClientProperties;
 
         renderedGraphicsExportOptions = pRenderedGraphicsExportOptions;
 
@@ -97,8 +90,7 @@ public final class RenderedGraphicsExportPreviewPane extends BorderPane implemen
         titleEditor = new TextEditor( title,
                                       "Title for EPS Document Header",
                                       true,
-                                      true,
-                                      clientProperties );
+                                      true );
         titleEditor.setPrefWidth( 480.0d );
         titleEditor.setMinWidth( 480.0d );
 

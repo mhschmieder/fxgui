@@ -33,7 +33,6 @@ package com.mhschmieder.fxgui.concurrent.service;
 import com.mhschmieder.jcommons.net.DataRequestParameters;
 import com.mhschmieder.jcommons.net.DataServerResponse;
 import com.mhschmieder.jcommons.net.HttpServletRequestProperties;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 /**
  * Abstract base class for service commonality between server data requests.
@@ -46,10 +45,9 @@ public abstract class DataRequestService
      */
     protected DataRequestParameters dataRequestParameters;
 
-    public DataRequestService( final HttpServletRequestProperties pServerRequestProperties,
-                               final ClientProperties pClientProperties ) {
+    public DataRequestService( final HttpServletRequestProperties pServerRequestProperties ) {
         // Always call the superclass constructor first!
-        super( pServerRequestProperties, pClientProperties );
+        super( pServerRequestProperties );
     }
 
     public void setDataRequestParameters( final DataRequestParameters pDataRequestParameters ) {

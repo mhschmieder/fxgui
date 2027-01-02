@@ -32,7 +32,6 @@ package com.mhschmieder.fxgui.demo;
 
 import com.mhschmieder.fxgui.stage.MainApplicationStage;
 import com.mhschmieder.jcommons.branding.ProductBranding;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.scene.Node;
 
@@ -42,19 +41,20 @@ import javafx.scene.Node;
  */
 public class DemoStage extends MainApplicationStage {
 
-    public DemoStage( final ProductBranding pProductBranding,
-                      final ClientProperties pClientProperties ) {
+    public DemoStage( final ProductBranding pProductBranding ) {
         super( "JavaFX Demo",
                "demoStage",
                "/java/JavaFxLogo64.png",
                false,
-               pProductBranding,
-               pClientProperties );
+               pProductBranding );
     }
 
     @Override
     public void initStage( boolean resizable ) {
-        initStage( "/java/JavaFxLogo64.png", 200.0d, 240.0d, resizable );
+        initStage( "/java/JavaFxLogo64.png",
+                   200.0d,
+                   240.0d,
+                   resizable );
 
         // Now that the GUI itself is built, we can initialize the application.
         initApplication();

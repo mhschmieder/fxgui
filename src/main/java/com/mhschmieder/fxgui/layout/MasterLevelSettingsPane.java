@@ -34,7 +34,6 @@ import com.mhschmieder.fxcontrols.control.MasterLevelSettingsControls;
 import com.mhschmieder.fxcontrols.model.MasterLevelSettings;
 import com.mhschmieder.fxcontrols.util.LabelFactory;
 import com.mhschmieder.fxgui.util.GuiUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
@@ -73,18 +72,12 @@ public final class MasterLevelSettingsPane extends BorderPane {
     // TODO: Use the Master Level Settings observables for Data Binding.
     protected MasterLevelSettings _masterLevelSettings;
 
-    // Cache the Client Properties (System Type, Locale, etc.).
-    protected ClientProperties _clientProperties;
-
     //
     // ////////////////////////////////////////////////////////////////////////
     // Constructors and Initialization
-    public MasterLevelSettingsPane( final ClientProperties pClientProperties,
-                                    final boolean defaultToNegativeGain ) {
+    public MasterLevelSettingsPane( final boolean defaultToNegativeGain ) {
         // Always call the superclass constructor first!
         super();
-
-        _clientProperties = pClientProperties;
 
         try {
             initPane( defaultToNegativeGain );
@@ -124,7 +117,6 @@ public final class MasterLevelSettingsPane extends BorderPane {
         _masterLevelSettingsGrid.add( muteLabel, COLUMN_MUTE, ROW_HEADER );
 
         _masterLevelSettingsControls = new MasterLevelSettingsControls(
-                _clientProperties,
                 defaultToNegativeGain,
                 true );
 

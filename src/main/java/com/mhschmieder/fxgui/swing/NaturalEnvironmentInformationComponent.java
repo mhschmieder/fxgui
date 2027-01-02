@@ -39,7 +39,6 @@ import com.mhschmieder.jphysics.measure.TemperatureUnit;
 
 import java.awt.Dimension;
 import java.text.NumberFormat;
-import java.util.Locale;
 
 import javax.swing.SwingConstants;
 
@@ -144,10 +143,13 @@ public final class NaturalEnvironmentInformationComponent
 
     private void initComponent() {
         // First make sure the table components exist and are initialized.
-        super.initTable( _rowData, _columnNames, SwingConstants.LEFT, false );
+        initTable( _rowData,
+                   _columnNames,
+                   SwingConstants.LEFT,
+                   false );
 
         // Initialize the Number Formatters, using the host's default Locale.
-        initNumberFormatters( Locale.getDefault() );
+        initNumberFormatters();
 
         // This is generally the narrowest table, but attempt to force a size
         // that accommodates its largest values.
@@ -161,18 +163,16 @@ public final class NaturalEnvironmentInformationComponent
      * Initializes and caches the number formatters, as the system-level query
      * for the host's default locale is expensive and can cause a freeze-up.
      * <p>
-     * The method is declared final, as any derived classes should avoid
+     * The method is declared private, as any derived classes should avoid
      * unwanted side effects and simply write their own number formatter
      * initialization method that resets precision to what is preferred in the
      * context of that tighter scope. These defaults are fairly common ones.
-     *
-     * @param locale The locale to use for number formatting purposes
      */
-    private void initNumberFormatters( final Locale locale ) {
+    private void initNumberFormatters() {
         // Cache the number formats so that we don't have to get information
         // about locale from the OS each time we format a number.
-        numberFormat = NumberFormat.getNumberInstance( locale );
-        percentFormat = NumberFormat.getPercentInstance( locale );
+        numberFormat = NumberFormat.getNumberInstance();
+        percentFormat = NumberFormat.getPercentInstance();
     }
 
     protected void reset() {

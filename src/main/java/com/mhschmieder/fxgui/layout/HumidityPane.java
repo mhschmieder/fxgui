@@ -38,7 +38,6 @@ import com.mhschmieder.fxcontrols.util.RegionUtilities;
 import com.mhschmieder.fxgraphics.paint.ColorUtilities;
 import com.mhschmieder.fxgraphics.paint.ForegroundManager;
 import com.mhschmieder.fxgui.util.GuiUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jgraphics.input.ScrollingSensitivity;
 
 import javafx.beans.property.DoubleProperty;
@@ -58,28 +57,26 @@ public final class HumidityPane extends VBox implements ForegroundManager {
     private Label _humidityLabel;
     private DoubleProperty humidityRelative;
 
-    public HumidityPane( final ClientProperties clientProperties ) {
+    public HumidityPane() {
         // Always call the superclass constructor first!
         super( 6.0d );
 
         humidityRelative = new SimpleDoubleProperty();
 
-        initPane( clientProperties );
+        initPane();
     }
 
-    private void initPane( final ClientProperties clientProperties ) {
+    private void initPane() {
         // Make a bolded label to clearly identify the functionality.
         _humidityLabel
-                = GuiUtilities.getColumnHeader( "Relative Humidity" ); //$NON
-        // -NLS-1$
+                = GuiUtilities.getColumnHeader( "Relative Humidity" );
 
         // Create a Relative Humidity slider.
-        _humiditySlider = new HumiditySlider( clientProperties );
+        _humiditySlider = new HumiditySlider();
 
         // Conform the associated textField (text field) to the slider
         // attributes.
         _humidityEditor = ControlFactory.makeHumiditySliderEditor(
-                clientProperties,
                 _humiditySlider );
         _humidityEditor.setPrefWidth( 100d );
         _humidityEditor.setMaxWidth( 100d );

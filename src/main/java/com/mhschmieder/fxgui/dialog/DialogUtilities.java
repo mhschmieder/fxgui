@@ -36,7 +36,6 @@ import com.mhschmieder.fxgraphics.io.RasterGraphicsExportOptions;
 import com.mhschmieder.fxgraphics.io.VectorGraphicsExportOptions;
 import com.mhschmieder.jcommons.lang.CharConstants;
 import com.mhschmieder.jcommons.lang.StringUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.measure.DistanceUnit;
 
 import java.io.File;
@@ -280,8 +279,7 @@ public final class DialogUtilities {
         showAlertDialog( alert, masthead, title );
     }
 
-    public static boolean showRasterGraphicsExportOptions( final ClientProperties clientProperties,
-                                                           final RasterGraphicsExportOptions rasterGraphicsExportOptions,
+    public static boolean showRasterGraphicsExportOptions( final RasterGraphicsExportOptions rasterGraphicsExportOptions,
                                                            final boolean hasChart,
                                                            final boolean hasAuxiliary,
                                                            final String graphicsExportAllLabel,
@@ -289,8 +287,7 @@ public final class DialogUtilities {
                                                            final String graphicsExportAuxiliaryLabel ) {
         // Clone the Raster Graphics Export Options to serve as the candidate.
         final RasterGraphicsExportOptions rasterGraphicsExportOptionsCandidate
-                =
-                new RasterGraphicsExportOptions( rasterGraphicsExportOptions );
+                = new RasterGraphicsExportOptions( rasterGraphicsExportOptions );
 
         final String masthead
                 = MessageFactory.getRasterGraphicsExportOptionsMasthead();
@@ -299,7 +296,6 @@ public final class DialogUtilities {
                 rasterGraphicsExportOptionsDialog
                 = new RasterGraphicsExportOptionsDialog( title,
                                                          masthead,
-                                                         clientProperties,
                                                          rasterGraphicsExportOptionsCandidate,
                                                          hasChart,
                                                          hasAuxiliary,
@@ -325,8 +321,7 @@ public final class DialogUtilities {
         return rasterGraphicsExportOptionsCaptured;
     }
 
-    public static boolean showVectorGraphicsExportOptions( final ClientProperties clientProperties,
-                                                           final VectorGraphicsExportOptions vectorGraphicsExportOptions,
+    public static boolean showVectorGraphicsExportOptions( final VectorGraphicsExportOptions vectorGraphicsExportOptions,
                                                            final boolean hasTitle,
                                                            final boolean hasChart,
                                                            final boolean hasAuxiliary,
@@ -345,7 +340,6 @@ public final class DialogUtilities {
                 vectorGraphicsExportOptionsDialog
                 = new VectorGraphicsExportOptionsDialog( title,
                                                          masthead,
-                                                         clientProperties,
                                                          vectorGraphicsExportOptionsCandidate,
                                                          hasTitle,
                                                          hasChart,
@@ -512,15 +506,12 @@ public final class DialogUtilities {
     //  choice is passed in, so a Cancel action simply returns the initial
     //  coordinates unchanged.
     public static Point2D showConfirmCoordinatesDialog( final String title,
-                                                        final ClientProperties clientProperties,
                                                         final Point2D coordinatesCandidate,
                                                         final DistanceUnit distanceUnit ) {
         final String masthead = MessageFactory.getConfirmCoordinatesMasthead();
         final ConfirmCoordinatesDialog confirmCoordinatesDialog
                 = new ConfirmCoordinatesDialog( title,
-                                                masthead,
-                                                clientProperties,
-                                                coordinatesCandidate );
+                                                masthead, coordinatesCandidate );
         confirmCoordinatesDialog.setDistanceUnit( distanceUnit );
         final Optional< ButtonType > response
                 = confirmCoordinatesDialog.showModalDialog();

@@ -36,7 +36,6 @@ import com.mhschmieder.fxcontrols.model.LayerProperties;
 import com.mhschmieder.fxcontrols.util.RegionUtilities;
 import com.mhschmieder.fxgraphics.paint.ForegroundManager;
 import com.mhschmieder.fxgui.stage.XStage;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.beans.InvalidationListener;
 import javafx.collections.ObservableList;
@@ -59,27 +58,26 @@ public final class LayerManagerPane extends BorderPane implements
     // Declare change listeners for various observable properties.
     protected InvalidationListener layerSelectionChangeListener;
 
-    public LayerManagerPane( final XStage pLayerManager,
-                             final ClientProperties pClientProperties ) {
+    public LayerManagerPane( final XStage pLayerManager ) {
         // Always call the superclass constructor first!
         super();
 
         layerManager = pLayerManager;
 
         try {
-            initPane( pClientProperties );
+            initPane();
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
         }
     }
 
-    private void initPane( final ClientProperties pClientProperties ) {
-        layerPropertiesTable = new LayerPropertiesTable( pClientProperties );
+    private void initPane( ) {
+        layerPropertiesTable = new LayerPropertiesTable();
 
         setCenter( layerPropertiesTable );
 
-        setPadding( new Insets( 12d ) );
+        setPadding( new Insets( 12.0d ) );
 
         // Add the callback listeners for Layer Selection, etc.
         addCallbackListeners();

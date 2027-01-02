@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.fxgui.dialog;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-
 import javafx.scene.control.ButtonBar.ButtonData;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.DialogPane;
@@ -40,18 +38,10 @@ public abstract class LoadOptionsDialog extends XDialog {
 
     public ButtonType _loadButton;
 
-    /**
-     * Cache the Client Properties (System Type, Locale, etc.).
-     */
-    public ClientProperties clientProperties;
-
     public LoadOptionsDialog( final String title,
-                              final String masthead,
-                              final ClientProperties pClientProperties ) {
+                              final String masthead ) {
         // Always call the superclass constructor first!
-        super( title, masthead ); // , pClientProperties.systemType );
-
-        clientProperties = pClientProperties;
+        super( title, masthead );
 
         try {
             initDialog();

@@ -36,7 +36,6 @@ import com.mhschmieder.fxcontrols.model.ProjectProperties;
 import com.mhschmieder.fxcontrols.util.RegionUtilities;
 import com.mhschmieder.fxgraphics.paint.ForegroundManager;
 import com.mhschmieder.fxgui.util.GuiUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
@@ -72,23 +71,22 @@ public final class ProjectPropertiesPane extends VBox implements
     private Label projectDateLabel;
     private DatePicker projectDatePicker;
 
-    public ProjectPropertiesPane( final String pProjectCategory,
-                                  final ClientProperties pClientProperties ) {
+    public ProjectPropertiesPane( final String pProjectCategory ) {
         // Always call the superclass constructor first!
         super();
 
         projectCategory = pProjectCategory;
 
         try {
-            initPane( pClientProperties );
+            initPane();
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
         }
     }
 
-    private void initPane( final ClientProperties pClientProperties ) {
-        createControls( pClientProperties );
+    private void initPane( ) {
+        createControls();
 
         // Make a Grid Pane to host the full group of labels and controls.
         final GridPane propertiesPane = LayoutFactory.makeGridPane( Pos.CENTER,
@@ -117,11 +115,9 @@ public final class ProjectPropertiesPane extends VBox implements
         propertiesPane.add( projectDatePicker, 1, 5 );
 
         final GridPane textAreaPane
-                =
-                com.mhschmieder.fxgui.util.GuiUtilities.getLabeledTextAreaPane(
+                = GuiUtilities.getLabeledTextAreaPane(
                 projectCategory + " Notes",
-                projectNotes,
-                pClientProperties );
+                projectNotes );
 
         // Create a grid to host the nested panes.
         final GridPane grid = new GridPane();
@@ -147,29 +143,26 @@ public final class ProjectPropertiesPane extends VBox implements
         bindProperties();
     }
 
-    public void createControls( final ClientProperties pClientProperties ) {
+    public void createControls( ) {
         projectNameLabel = makePropertySheetLabel( "Name" );
         projectNameEditor = makePropertySheetEditor(
                 projectCategory + " Name, which May be Different from "
-                + projectCategory + " Filename", pClientProperties );
+                + projectCategory + " Filename" );
 
         projectTypeLabel = makePropertySheetLabel( "Type" );
         projectTypeEditor = makePropertySheetEditor(
                 projectCategory + " Type for the " + projectCategory
-                + "; Often with Domain-specific Terminology",
-                pClientProperties );
+                + "; Often with Domain-specific Terminology" );
 
         projectLocationLabel = makePropertySheetLabel( "Location" );
         projectLocationEditor = makePropertySheetEditor(
                 projectCategory + " Location for the " + projectCategory
-                + "; Often with Domain-specific Terminology",
-                pClientProperties );
+                + "; Often with Domain-specific Terminology" );
 
         projectAuthorLabel = makePropertySheetLabel( "Author" );
         projectAuthorEditor = makePropertySheetEditor(
                 projectCategory + " Author for the " + projectCategory
-                + "; Often with Domain-specific Terminology",
-                pClientProperties );
+                + "; Often with Domain-specific Terminology" );
 
         projectDateLabel = makePropertySheetLabel( "Date" );
 
@@ -197,8 +190,7 @@ public final class ProjectPropertiesPane extends VBox implements
         return label;
     }
 
-    private TextEditor makePropertySheetEditor( final String pTooltipText,
-                                                final ClientProperties pClientProperties ) {
+    private TextEditor makePropertySheetEditor( final String pTooltipText ) {
         final double controlWidth = 280.0d;
 
         // NOTE: We give editors a bit of extra height due to font size
@@ -210,8 +202,7 @@ public final class ProjectPropertiesPane extends VBox implements
 
         final TextEditor textEditor = new TextEditor( "",
                                                       pTooltipText,
-                                                      true,
-                                                      pClientProperties );
+                                                      true  );
         textEditor.setPrefWidth( controlWidth );
         textEditor.setPrefHeight( editorHeight );
 

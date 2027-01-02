@@ -34,7 +34,6 @@ import com.mhschmieder.fxcontrols.control.SvgViewerToolBar;
 import com.mhschmieder.fxcontrols.control.ZoomPane;
 import com.mhschmieder.fxgraphics.svg.SvgUtilities;
 import com.mhschmieder.jcommons.branding.ProductBranding;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import org.jsoup.nodes.Document;
 
 import java.io.File;
@@ -62,20 +61,17 @@ public class SvgViewer extends XStage {
     // Declare the main tool bar.
     public SvgViewerToolBar _toolBar;
 
-    public SvgViewer( final ProductBranding pProductBranding,
-                      final ClientProperties pClientProperties ) {
+    public SvgViewer( final ProductBranding pProductBranding ) {
         this( "SVG Viewer",
               "svgViewer",
               "/icons/oxygenIcons/SvgMimeType16.png",
-              pProductBranding,
-              pClientProperties );
+              pProductBranding );
     }
 
     public SvgViewer( final String title,
                       final String windowKeyPrefix,
                       final String jarRelativeIconFilename,
-                      final ProductBranding pProductBranding,
-                      final ClientProperties pClientProperties ) {
+                      final ProductBranding pProductBranding ) {
         // Always call the superclass constructor first!
         super( Modality.NONE,
                title,
@@ -83,8 +79,7 @@ public class SvgViewer extends XStage {
                true,
                true,
                false,
-               pProductBranding,
-               pClientProperties );
+               pProductBranding );
 
         _svgGroup = new Group();
 
@@ -173,7 +168,7 @@ public class SvgViewer extends XStage {
     @Override
     public final ToolBar loadToolBar() {
         // Build the Tool Bar for this Frame.
-        _toolBar = new SvgViewerToolBar( clientProperties );
+        _toolBar = new SvgViewerToolBar();
 
         // Return the Tool Bar so the superclass can use it.
         return _toolBar;

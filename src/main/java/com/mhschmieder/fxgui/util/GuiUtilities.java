@@ -1251,7 +1251,7 @@ public final class GuiUtilities {
         // As the JavaFX Node will be hosted by a Swing JFXPanel, it is
         // necessary to manually set the CSS stylesheet on the owning Scene.
         final List< String > jarRelativeStylesheetFilenames
-                = getJarRelativeStylesheetFilenames( systemType );
+                = getJarRelativeStylesheetFilenames();
         jarRelativeStylesheetFilenames.add( LIGHT_BACKGROUND_CSS );
         addStylesheetsAsJarResource( scene, jarRelativeStylesheetFilenames );
 
@@ -1276,16 +1276,15 @@ public final class GuiUtilities {
         }
     }
 
-    @SuppressWarnings( "nls" )
-    public static List< String > getJarRelativeStylesheetFilenames(
-            final SystemType systemType ) {
+    public static List< String > getJarRelativeStylesheetFilenames() {
         // NOTE: The CSS files are copied from FxGuiToolkit as a starting point
         // and thus doesn't even begin to yet match our LAF for main Desktop.
         final List< String > jarRelativeStylesheetFilenames = new ArrayList<>();
         jarRelativeStylesheetFilenames.add( "/css/skin.css" );
-        final String fontStylesheet = SystemType.MACOS == systemType
-                                      ? "/css/font-mac.css"
-                                      : "/css/font.css";
+        final String fontStylesheet
+                = ( ClientProperties.getSystemType() == SystemType.MACOS )
+                  ? "/css/font-mac.css"
+                  : "/css/font.css";
         jarRelativeStylesheetFilenames.add( fontStylesheet );
         return jarRelativeStylesheetFilenames;
     }
@@ -1492,8 +1491,7 @@ public final class GuiUtilities {
 
     public static GridPane getLabeledTextAreaPane(
             final String labelText,
-            final TextArea textArea,
-            final ClientProperties clientProperties ) {
+            final TextArea textArea ) {
         final GridPane grid = LayoutFactory.makeGridPane( Pos.CENTER_LEFT,
                                                           new Insets( 0.0d,
                                                                       6.0d,

@@ -36,7 +36,6 @@ import com.mhschmieder.fxgraphics.paint.ColorUtilities;
 import com.mhschmieder.fxgraphics.paint.ForegroundManager;
 import com.mhschmieder.fxgui.swing.NaturalEnvironmentInformationComponent;
 import com.mhschmieder.fxgui.util.GuiUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.measure.PressureUnit;
 import com.mhschmieder.jphysics.measure.TemperatureUnit;
 
@@ -71,7 +70,7 @@ public final class NaturalEnvironmentInformationPane extends VBox implements
     private TemperatureUnit _temperatureUnit;
     private PressureUnit _pressureUnit;
 
-    public NaturalEnvironmentInformationPane( final ClientProperties clientProperties ) {
+    public NaturalEnvironmentInformationPane() {
         // Always call the superclass constructor first!
         super();
 
@@ -79,21 +78,19 @@ public final class NaturalEnvironmentInformationPane extends VBox implements
         _pressureUnit = PressureUnit.defaultValue();
 
         try {
-            initPane( clientProperties );
+            initPane();
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
         }
     }
 
-    private void initPane( final ClientProperties clientProperties ) {
+    private void initPane() {
         // Cache the number formats so that we don't have to get information
         // about locale, language, etc. from the OS each time we format a
         // number.
-        _numberFormat
-                = NumberFormat.getNumberInstance( clientProperties.locale );
-        _percentFormat
-                = NumberFormat.getPercentInstance( clientProperties.locale );
+        _numberFormat = NumberFormat.getNumberInstance();
+        _percentFormat = NumberFormat.getPercentInstance();
 
         _airAttenuationLabel = GuiUtilities.getStatusLabel(
                 NaturalEnvironmentInformationComponent.AIR_ATTENUATION_LABEL_DEFAULT );

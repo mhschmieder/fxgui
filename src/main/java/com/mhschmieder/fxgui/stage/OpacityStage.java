@@ -32,7 +32,6 @@ package com.mhschmieder.fxgui.stage;
 
 import com.mhschmieder.fxgui.layout.OpacityPane;
 import com.mhschmieder.jcommons.branding.ProductBranding;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jgraphics.input.ScrollingSensitivity;
 
 import javafx.beans.property.DoubleProperty;
@@ -54,8 +53,7 @@ public final class OpacityStage extends XStage {
     public OpacityStage( final String title,
                          final String windowKeyPrefix,
                          final String opacityEditorLabel,
-                         final ProductBranding pProductBranding,
-                         final ClientProperties pClientProperties ) {
+                         final ProductBranding pProductBranding ) {
         // Always call the superclass constructor first!
         super( Modality.NONE,
                title,
@@ -63,8 +61,7 @@ public final class OpacityStage extends XStage {
                false,
                false,
                false,
-               pProductBranding,
-               pClientProperties );
+               pProductBranding );
 
         _opacityEditorLabel = opacityEditorLabel;
 
@@ -92,7 +89,7 @@ public final class OpacityStage extends XStage {
     @Override
     protected Node loadContent() {
         // Instantiate and return the custom Content Node.
-        _opacityPane = new OpacityPane( clientProperties, _opacityEditorLabel );
+        _opacityPane = new OpacityPane( _opacityEditorLabel );
         return _opacityPane;
     }
 

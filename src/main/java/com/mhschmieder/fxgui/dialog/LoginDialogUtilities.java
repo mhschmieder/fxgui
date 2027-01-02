@@ -54,12 +54,13 @@ public final class LoginDialogUtilities {
     private LoginDialogUtilities() {
     }
 
-    public static boolean showLoginDialog( final LoginType loginType,
-                                           final LoginCredentials loginCredentials,
-                                           final String productName,
-                                           final Locale locale,
-                                           final AuthorizationRequestService authorizationRequestService,
-                                           final boolean useAuthenticator ) {
+    public static boolean showLoginDialog(
+            final LoginType loginType,
+            final LoginCredentials loginCredentials,
+            final String productName,
+            final Locale locale,
+            final AuthorizationRequestService authorizationRequestService,
+            final boolean useAuthenticator ) {
         // Block on the Login, passing in any cached Login Credentials.
         final String title
                 = MessageFactory.getLoginCredentialsTitle( loginType );

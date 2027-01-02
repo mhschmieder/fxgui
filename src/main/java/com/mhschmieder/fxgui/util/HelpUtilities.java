@@ -32,7 +32,6 @@ package com.mhschmieder.fxgui.util;
 
 import com.mhschmieder.fxcontrols.util.MessageFactory;
 import com.mhschmieder.fxgui.stage.NoticeBox;
-import com.mhschmieder.jcommons.util.SystemType;
 
 import java.net.URL;
 
@@ -42,7 +41,10 @@ import java.net.URL;
  */
 public final class HelpUtilities {
 
-    public static NoticeBox getGraphicsImportHelp( final SystemType systemType ) {
+    private HelpUtilities() {
+    }
+
+    public static NoticeBox getGraphicsImportHelp() {
         // Get the URL associated with the JAR-loaded HTML-based Help file.
         final URL graphicsImportHelpUrl = getGraphicsImportHelpAsUrl();
 
@@ -50,12 +52,10 @@ public final class HelpUtilities {
         final String graphicsImportHelpBanner
                 = MessageFactory.getGraphicsImportHelpBanner();
 
-        return new NoticeBox( systemType,
-                              graphicsImportHelpBanner,
+        return new NoticeBox( graphicsImportHelpBanner,
                               graphicsImportHelpUrl );
     }
 
-    @SuppressWarnings( "nls" )
     public static URL getGraphicsImportHelpAsUrl() {
         // Get the URL associated with the JAR-loaded HTML-based Help file.
         return HelpUtilities.class.getResource(

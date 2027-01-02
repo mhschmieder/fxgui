@@ -32,7 +32,6 @@ package com.mhschmieder.fxgui.layout;
 
 import com.mhschmieder.fxcontrols.action.DefaultActions;
 import com.mhschmieder.fxcontrols.control.LabeledControlFactory;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
@@ -50,13 +49,12 @@ public class DefaultHeaderBar extends HeaderBar {
     public Button resetButton;
 
     // Default constructor
-    public DefaultHeaderBar( final ClientProperties pClientProperties,
-                             final DefaultActions defaultActions ) {
+    public DefaultHeaderBar( final DefaultActions defaultActions ) {
         // Always call the superclass constructor first!
         super();
 
         try {
-            initHeaderBar( pClientProperties, defaultActions );
+            initHeaderBar( defaultActions );
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
@@ -64,13 +62,10 @@ public class DefaultHeaderBar extends HeaderBar {
     }
 
     private void initHeaderBar(
-            final ClientProperties pClientProperties,
             final DefaultActions defaultActions ) {
         // Make the nodes for the Header Bar.
         // NOTE: If more nodes are needed, put them in a BorderPane or HBox.
-        resetButton = LabeledControlFactory.getResetButton(
-                pClientProperties,
-                defaultActions.resetAction );
+        resetButton = LabeledControlFactory.getResetButton( defaultActions.resetAction );
         final double buttonWidth = 96.0d;
         resetButton.setMinWidth( buttonWidth );
         resetButton.setMaxWidth( buttonWidth );

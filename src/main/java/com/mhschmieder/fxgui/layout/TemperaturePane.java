@@ -38,7 +38,6 @@ import com.mhschmieder.fxcontrols.util.RegionUtilities;
 import com.mhschmieder.fxgraphics.paint.ColorUtilities;
 import com.mhschmieder.fxgraphics.paint.ForegroundManager;
 import com.mhschmieder.fxgui.util.GuiUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jgraphics.input.ScrollingSensitivity;
 import com.mhschmieder.jphysics.PhysicsConstants;
 import com.mhschmieder.jphysics.measure.TemperatureUnit;
@@ -66,27 +65,26 @@ public final class TemperaturePane extends VBox implements ForegroundManager {
     // when the Temperature Unit changes.
     // protected DoubleConverter _numberConverter;
 
-    public TemperaturePane( final ClientProperties clientProperties ) {
+    public TemperaturePane() {
         // Always call the superclass constructor first!
         super( 6.0d );
 
         temperatureK = new SimpleDoubleProperty();
 
-        initPane( clientProperties );
+        initPane();
     }
 
-    private void initPane( final ClientProperties clientProperties ) {
+    private void initPane() {
         // Make a bolded label to clearly identify the functionality.
         temperatureLabel
-                = GuiUtilities.getColumnHeader( "Temperature" ); //$NON-NLS-1$
+                = GuiUtilities.getColumnHeader( "Temperature" );
 
         // Create a default Temperature Slider.
-        temperatureSlider = new TemperatureSlider( clientProperties );
+        temperatureSlider = new TemperatureSlider();
 
         // Conform the associated textField (text field) to the slider
         // attributes.
-        temperatureEditor = ControlFactory.makeTemperatureEditor(
-                clientProperties );
+        temperatureEditor = ControlFactory.makeTemperatureEditor();
         temperatureEditor.setPrefWidth( 100.0d );
         temperatureEditor.setMaxWidth( 100.0d );
 

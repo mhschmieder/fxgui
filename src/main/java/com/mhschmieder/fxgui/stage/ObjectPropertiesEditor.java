@@ -31,7 +31,6 @@
 package com.mhschmieder.fxgui.stage;
 
 import com.mhschmieder.jcommons.branding.ProductBranding;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
@@ -80,12 +79,10 @@ public abstract class ObjectPropertiesEditor extends XStage {
     // Flag for whether Reset Actions are applicable to this textField instance.
     private boolean resetApplicable;
 
-    @SuppressWarnings( "nls" )
     protected ObjectPropertiesEditor( final boolean insertMode,
                                       final String objectType,
                                       final String windowKeyPrefix,
                                       final ProductBranding pProductBranding,
-                                      final ClientProperties pClientProperties,
                                       final boolean pResetApplicable ) {
         // Always call the superclass constructor first!
         // NOTE: We set the modality in case this is for Insert Mode vs. Edit
@@ -110,8 +107,7 @@ public abstract class ObjectPropertiesEditor extends XStage {
                false,
                false,
                false,
-               pProductBranding,
-               pClientProperties );
+               pProductBranding );
 
         resetApplicable = pResetApplicable;
 

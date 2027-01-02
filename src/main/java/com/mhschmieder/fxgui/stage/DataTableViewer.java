@@ -33,7 +33,6 @@ package com.mhschmieder.fxgui.stage;
 import com.mhschmieder.fxcontrols.control.DataTableView;
 import com.mhschmieder.fxcontrols.control.DataTableViewerToolBar;
 import com.mhschmieder.jcommons.branding.ProductBranding;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import java.io.File;
 import java.util.Collection;
@@ -57,20 +56,17 @@ public class DataTableViewer extends XStage {
     // Declare the table that will hold the dynamically loaded data.
     private DataTableView _tableView;
 
-    public DataTableViewer( final ProductBranding pProductBranding,
-                            final ClientProperties pClientProperties ) {
+    public DataTableViewer( final ProductBranding pProductBranding ) {
         this( "CSV Viewer",
               "csvViewer",
               "/icons/led24/DocExcelCsv16.png",
-              pProductBranding,
-              pClientProperties );
+              pProductBranding );
     }
 
     public DataTableViewer( final String title,
                             final String windowKeyPrefix,
                             final String jarRelativeIconFilename,
-                            final ProductBranding pProductBranding,
-                            final ClientProperties pClientProperties ) {
+                            final ProductBranding pProductBranding ) {
         // Always call the superclass constructor first!
         super( Modality.NONE,
                title,
@@ -78,8 +74,7 @@ public class DataTableViewer extends XStage {
                true,
                true,
                false,
-               pProductBranding,
-               pClientProperties );
+               pProductBranding );
 
         try {
             initStage( jarRelativeIconFilename );
@@ -211,7 +206,7 @@ public class DataTableViewer extends XStage {
     @Override
     public final ToolBar loadToolBar() {
         // Build the Tool Bar for this Stage.
-        _toolBar = new DataTableViewerToolBar( clientProperties );
+        _toolBar = new DataTableViewerToolBar();
 
         // Return the Tool Bar so the superclass can use it.
         return _toolBar;

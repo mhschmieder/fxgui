@@ -35,7 +35,6 @@ import com.mhschmieder.jcommons.net.HttpServletRequestProperties;
 import com.mhschmieder.jcommons.net.NetworkUtilities;
 import com.mhschmieder.jcommons.security.LoginCredentials;
 import com.mhschmieder.jcommons.security.ServerLoginCredentials;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import java.net.HttpURLConnection;
 
@@ -49,24 +48,20 @@ public class AuthorizationRequestTask
     /**
      * The Request Type name that this task will pass to the server.
      */
-    @SuppressWarnings( "nls" )
     public static String AUTHORIZATION_REQUEST_TYPE = "Authorize User";
+
     /**
      * Cache the Server Request Properties (Build ID, Client Type, etc.).
      */
     public HttpServletRequestProperties httpServletRequestProperties;
-    /**
-     * Cache the Client Properties (System Type, Locale, etc.).
-     */
-    public ClientProperties clientProperties;
+
     /**
      * Cache the Login Credentials to use for authorizing the request.
      */
     protected LoginCredentials loginCredentials;
 
     public AuthorizationRequestTask( final LoginCredentials pLoginCredentials,
-                                     final HttpServletRequestProperties pServerRequestProperties,
-                                     final ClientProperties pClientProperties ) {
+                                     final HttpServletRequestProperties pServerRequestProperties ) {
         // Always call the super-constructor first!
         super();
 
@@ -74,7 +69,6 @@ public class AuthorizationRequestTask
         // class, for future-proof API expansion later on?
         loginCredentials = pLoginCredentials;
         httpServletRequestProperties = pServerRequestProperties;
-        clientProperties = pClientProperties;
     }
 
     @Override
@@ -111,14 +105,13 @@ public class AuthorizationRequestTask
                                                      AUTHORIZATION_REQUEST_TYPE,
                                                      loginCredentials,
                                                      httpServletRequestProperties,
-                                                     clientProperties,
                                                      screenWidth,
                                                      screenHeight );
 
         // Request a user authorization based on Login Credentials.
         final String servletErrorMessage = NetworkUtilities.connectToServlet(
                 httpURLConnection,
-                "authorization" ); //$NON-NLS-1$
+                "authorization" );
         if ( servletErrorMessage != null ) {
             final AuthorizationServerResponse authorizationServerResponse
                     = new AuthorizationServerResponse( null,

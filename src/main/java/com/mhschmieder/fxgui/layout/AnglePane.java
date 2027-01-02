@@ -34,7 +34,6 @@ import com.mhschmieder.fxcontrols.control.AngleEditor;
 import com.mhschmieder.fxcontrols.control.AngleSlider;
 import com.mhschmieder.fxcontrols.control.ControlFactory;
 import com.mhschmieder.fxcontrols.control.ControlUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jgraphics.input.ScrollingSensitivity;
 import com.mhschmieder.jphysics.measure.AngleUnit;
 
@@ -50,26 +49,23 @@ public class AnglePane extends VBox {
     public AngleSlider _angleSlider;
     public AngleEditor _angleEditor;
 
-    public AnglePane( final ClientProperties clientProperties,
-                      final String labelText,
+    public AnglePane( final String labelText,
                       final boolean useContextMenu ) {
         // Always call the superclass constructor first!
         super();
 
-        initPane( clientProperties, labelText, useContextMenu );
+        initPane( labelText, useContextMenu );
     }
 
-    private final void initPane( final ClientProperties clientProperties,
-                                 final String labelText,
-                                 final boolean useContextMenu ) {
+    private void initPane( final String labelText,
+                           final boolean useContextMenu ) {
         // Create a default Angle Slider.
-        _angleSlider = new AngleSlider( clientProperties, useContextMenu );
+        _angleSlider = new AngleSlider( useContextMenu );
 
         // Conform the associated textField (text field) to the slider
         // attributes.
-        _angleEditor = ControlFactory.makeAngleSliderEditor( clientProperties,
-                                                             _angleSlider );
-        _angleEditor.setPrefWidth( 70d );
+        _angleEditor = ControlFactory.makeAngleSliderEditor( _angleSlider );
+        _angleEditor.setPrefWidth( 70.0d );
 
         final Label angleLabel = ControlUtilities.getControlLabel( labelText );
 

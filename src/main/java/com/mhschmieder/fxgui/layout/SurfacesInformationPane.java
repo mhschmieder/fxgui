@@ -36,7 +36,6 @@ import com.mhschmieder.fxcontrols.util.RegionUtilities;
 import com.mhschmieder.fxgraphics.paint.ColorUtilities;
 import com.mhschmieder.fxgraphics.paint.ForegroundManager;
 import com.mhschmieder.fxgui.util.GuiUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
@@ -73,19 +72,19 @@ public final class SurfacesInformationPane extends VBox implements
     // session and can be used to update status and Surface Materials.
     private Region2DProperties _region2DProperties;
 
-    public SurfacesInformationPane( final ClientProperties pClientProperties ) {
+    public SurfacesInformationPane() {
         // Always call the superclass constructor first!
         super();
 
         try {
-            initPane( pClientProperties );
+            initPane();
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
         }
     }
 
-    private void initPane( final ClientProperties pClientProperties ) {
+    private void initPane() {
         surface1Label = GuiUtilities.getStatusLabel( SURFACE1_LABEL_DEFAULT );
         surface2Label = GuiUtilities.getStatusLabel( SURFACE2_LABEL_DEFAULT );
         surface3Label = GuiUtilities.getStatusLabel( SURFACE3_LABEL_DEFAULT );

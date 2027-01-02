@@ -35,7 +35,6 @@ import com.mhschmieder.fxgui.dialog.LoginDialogUtilities;
 import com.mhschmieder.jcommons.net.AuthorizationServerResponse;
 import com.mhschmieder.jcommons.net.HttpServletRequestProperties;
 import com.mhschmieder.jcommons.security.LoginCredentials;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.scene.control.Dialog;
 import javafx.util.Callback;
@@ -57,10 +56,9 @@ public class AuthorizationRequestService
      */
     protected Dialog< Pair< String, String > > loginDialog;
 
-    public AuthorizationRequestService( final HttpServletRequestProperties pServerRequestProperties,
-                                        final ClientProperties pClientProperties ) {
+    public AuthorizationRequestService( final HttpServletRequestProperties pServerRequestProperties ) {
         // Always call the superclass constructor first!
-        super( pServerRequestProperties, pClientProperties );
+        super( pServerRequestProperties );
 
         loginCredentials = new LoginCredentials();
 
@@ -96,8 +94,7 @@ public class AuthorizationRequestService
         // Create a new Authorization Request Task.
         final AuthorizationRequestTask authorizationrequestTask
                 = new AuthorizationRequestTask( loginCredentials,
-                                                httpServletRequestProperties,
-                                                clientProperties );
+                                                httpServletRequestProperties );
 
         return authorizationrequestTask;
     }

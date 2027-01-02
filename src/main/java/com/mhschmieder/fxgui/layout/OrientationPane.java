@@ -31,7 +31,6 @@
 package com.mhschmieder.fxgui.layout;
 
 import com.mhschmieder.fxcontrols.control.ControlUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jmath.geometry.euclidean.Orientation;
 
 import javafx.application.Platform;
@@ -50,21 +49,19 @@ public class OrientationPane extends BorderPane {
     public RadioButton _orientationVtRadioButton;
     public CheckBox _orientationInvertedCheckBox;
 
-    public OrientationPane( final ClientProperties clientProperties,
-                            final boolean useInvertedButton ) {
+    public OrientationPane( final boolean useInvertedButton ) {
         // Always call the superclass constructor first!
         super();
 
         try {
-            initPane( clientProperties, useInvertedButton );
+            initPane( useInvertedButton );
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
         }
     }
 
-    private final void initPane( final ClientProperties clientProperties,
-                                 final boolean useInvertedbutton ) {
+    private void initPane( final boolean useInvertedbutton ) {
         _orientationToggleGroup = new ToggleGroup();
         _orientationHzRadioButton
                 =

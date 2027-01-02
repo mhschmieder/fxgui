@@ -32,7 +32,6 @@ package com.mhschmieder.fxgui.layout;
 
 import com.mhschmieder.fxgraphics.geometry.PolarLine;
 import com.mhschmieder.fxgui.util.GuiUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jgraphics.input.ScrollingSensitivity;
 import com.mhschmieder.jphysics.measure.AngleUnit;
 import com.mhschmieder.jphysics.measure.DistanceUnit;
@@ -49,38 +48,38 @@ public final class PolarLinePlacementPane extends HBox {
     public PolarPositionPane _endPolarPositionPane;
     protected GraphicalObjectPreviewPane _previewPane;
 
-    public PolarLinePlacementPane( final ClientProperties pClientProperties ) {
+    public PolarLinePlacementPane() {
         // Always call the superclass constructor first!
         super();
 
         try {
-            initPane( pClientProperties );
+            initPane();
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
         }
     }
 
-    private void initPane( final ClientProperties pClientProperties ) {
+    private void initPane( ) {
         _previewPane = new GraphicalObjectPreviewPane( 80, 100 );
         final Node previewBorderNode = GuiUtilities.getTitledBorderWrappedNode(
                 _previewPane,
                 "Preview" ); //$NON-NLS-1$
 
         _inclinometerPositionPane
-                = new CartesianPositionPane( pClientProperties );
+                = new CartesianPositionPane();
         final Node inclinometerPositionBorderNode
                 = GuiUtilities.getTitledBorderWrappedNode(
                 _inclinometerPositionPane,
                 "RangeFinder-Inclinometer Position" ); //$NON-NLS-1$
 
-        _startPolarPositionPane = new PolarPositionPane( pClientProperties );
+        _startPolarPositionPane = new PolarPositionPane();
         final Node startPolarPositionBorderNode
                 = GuiUtilities.getTitledBorderWrappedNode(
                 _startPolarPositionPane,
                 "First Point" ); //$NON-NLS-1$
 
-        _endPolarPositionPane = new PolarPositionPane( pClientProperties );
+        _endPolarPositionPane = new PolarPositionPane();
         final Node endPolarPositionBorderNode
                 =
                 GuiUtilities.getTitledBorderWrappedNode( _endPolarPositionPane,

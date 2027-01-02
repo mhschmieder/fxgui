@@ -67,24 +67,20 @@ public class SessionLogViewer extends XStage {
     protected TextArea _sessionLogTextArea;
 
     public SessionLogViewer( final String sessionLogFilename,
-                             final ProductBranding pProductBranding,
-                             final ClientProperties pClientProperties ) {
+                             final ProductBranding pProductBranding ) {
         this( sessionLogFilename,
               pProductBranding,
-              pClientProperties,
               true );
     }
 
     public SessionLogViewer( final String sessionLogFilename,
                              final ProductBranding pProductBranding,
-                             final ClientProperties pClientProperties,
                              final boolean allowSessionLogRestart ) {
         this( pProductBranding.productName()
               + SESSION_LOG_VIEWER_TITLE_DEFAULT,
               "sessionLogViewer",
               sessionLogFilename,
               pProductBranding,
-              pClientProperties,
               allowSessionLogRestart );
     }
 
@@ -92,7 +88,6 @@ public class SessionLogViewer extends XStage {
                              final String windowKeyPrefix,
                              final String sessionLogFilename,
                              final ProductBranding pProductBranding,
-                             final ClientProperties pClientProperties,
                              final boolean allowSessionLogRestart ) {
         // Always call the superclass constructor first!
         super( Modality.NONE,
@@ -101,8 +96,7 @@ public class SessionLogViewer extends XStage {
                false,
                false,
                false,
-               pProductBranding,
-               pClientProperties );
+               pProductBranding );
 
         _sessionLogFilename = sessionLogFilename;
 
@@ -134,13 +128,11 @@ public class SessionLogViewer extends XStage {
     public SessionLogViewer( final String title,
                              final String windowKeyPrefix,
                              final String sessionLogFilename,
-                             final ProductBranding pProductBranding,
-                             final ClientProperties pClientProperties ) {
+                             final ProductBranding pProductBranding ) {
         this( title,
               windowKeyPrefix,
               sessionLogFilename,
               pProductBranding,
-              pClientProperties,
               true );
     }
 
@@ -288,9 +280,7 @@ public class SessionLogViewer extends XStage {
         if ( cssStylesheet == null ) {
             cssStylesheet = "*** UNSPECIFIED ***";
         }
-        LogUtilities.generateSessionLogHeader( clientProperties,
-                                               productBranding,
-                                               cssStylesheet );
+        LogUtilities.generateSessionLogHeader( productBranding, cssStylesheet );
 
         // Update the Session Log File Cache to reflect the erasure.
         updateSessionLogFileCache();
@@ -332,7 +322,7 @@ public class SessionLogViewer extends XStage {
     @Override
     public final ToolBar loadToolBar() {
         // Build the Tool Bar for this Frame.
-        _toolBar = new SessionLogViewerToolBar( actions, clientProperties );
+        _toolBar = new SessionLogViewerToolBar( actions );
 
         // Return the Tool Bar so the superclass can use it.
         return _toolBar;
@@ -342,7 +332,7 @@ public class SessionLogViewer extends XStage {
     @Override
     protected void loadActions() {
         // Make all the actions.
-        actions = new SessionLogActions( clientProperties );
+        actions = new SessionLogActions();
     }
 
     @Override
@@ -361,7 +351,7 @@ public class SessionLogViewer extends XStage {
         // NOTE: Translucency throws exceptions on Linux and Windows 8.1, but
         // we don't want to penalize all Windows users and Windows 8.1 has other
         // issues such as incorrect image width, so we only disable for Linux.
-        if ( clientProperties.systemType != SystemType.LINUX ) {
+        if ( ClientProperties.getSystemType() != SystemType.LINUX ) {
             _sessionLogTextArea.setOpacity( 0.921_25d );
         }
 

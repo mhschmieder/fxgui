@@ -34,6 +34,7 @@ import com.mhschmieder.fxcontrols.control.ControlUtilities;
 import com.mhschmieder.fxgraphics.image.ImageUtilities;
 import com.mhschmieder.fxgui.util.GuiUtilities;
 import com.mhschmieder.jcommons.branding.ProductBranding;
+import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jcommons.util.SystemType;
 
 import java.util.List;
@@ -55,7 +56,6 @@ public final class AboutBox extends Popup {
 
     public AboutBox( final Image splashScreenImage,
                      final boolean backgroundLoading,
-                     final SystemType systemType,
                      final ProductBranding productBranding,
                      final List< String > thirdPartyAttributions,
                      final boolean useAppInfo ) {
@@ -65,7 +65,6 @@ public final class AboutBox extends Popup {
         try {
             initPopup( splashScreenImage,
                        backgroundLoading,
-                       systemType,
                        productBranding,
                        thirdPartyAttributions,
                        useAppInfo );
@@ -77,7 +76,6 @@ public final class AboutBox extends Popup {
 
     protected void initPopup( final Image splashScreenImage,
                               final boolean backgroundLoading,
-                              final SystemType systemType,
                               final ProductBranding productBranding,
                               final List< String > thirdPartyAttributions,
                               final boolean useAppInfo ) {
@@ -131,7 +129,8 @@ public final class AboutBox extends Popup {
         // issues such as incorrect image width, so we only disable for Linux.
         // NOTE: Apparently, some Macs also crash when transparency is used
         // along with mouse focus listeners, as we show against a Swing window.
-        if ( systemType != SystemType.LINUX && useAppInfo ) {
+        if ( useAppInfo && ( ClientProperties.getSystemType()
+                             != SystemType.LINUX ) ) {
             setOpacity( 0.921_25d );
         }
 

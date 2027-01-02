@@ -97,11 +97,6 @@ public final class GraphicsImportPreviewPane extends GridPane implements
     public Bounds _zoomBox;
 
     /**
-     * Cache the Client Properties (System Type, Locale, etc.).
-     */
-    public ClientProperties _clientProperties;
-
-    /**
      * The x-axis displays ticks along the bottom of the Sound Field.
      */
     protected NumberAxis _xAxis;
@@ -189,12 +184,9 @@ public final class GraphicsImportPreviewPane extends GridPane implements
     private EventHandler< ActionEvent > drawingLimitsResetHandler;
     private ChangeListener< Toggle > drawingLimitsSourceChangeListener;
 
-    public GraphicsImportPreviewPane( final String productName,
-                                      final ClientProperties pClientProperties ) {
+    public GraphicsImportPreviewPane( final String productName ) {
         // Always call the superclass constructor first!
         super();
-
-        _clientProperties = pClientProperties;
 
         // Avoid potential null pointers prior to global reference settings.
         _applicationDrawingLimitsProperties
@@ -235,9 +227,7 @@ public final class GraphicsImportPreviewPane extends GridPane implements
         // Specifically query the Graphics Import Distance Unit, as most DXF
         // files are unitless and it is unlikely this unit will match the
         // current preference in the application itself.
-        _distanceUnitSelector = ControlFactory.makeDistanceUnitSelector(
-                _clientProperties,
-                true,
+        _distanceUnitSelector = ControlFactory.makeDistanceUnitSelector( true,
                 true,
                 DistanceUnit.defaultValue() );
         _distanceUnitSelector.setTooltip( new Tooltip(
@@ -278,10 +268,10 @@ public final class GraphicsImportPreviewPane extends GridPane implements
         // Width/Height as they will likely adjust this to match axis marks.
         final Label minimumPaneLabel = GuiUtilities.getColumnHeader(
                 "Lower Left Corner" );
-        _minimumPane = new UnitlessPositionPane( _clientProperties );
+        _minimumPane = new UnitlessPositionPane();
         final Label maximumPaneLabel = GuiUtilities.getColumnHeader(
                 "Upper Right Corner" );
-        _maximumPane = new UnitlessPositionPane( _clientProperties );
+        _maximumPane = new UnitlessPositionPane();
 
         final GridPane minMaxGrid = new GridPane();
         minMaxGrid.setHgap( 10.0d );
@@ -466,7 +456,7 @@ public final class GraphicsImportPreviewPane extends GridPane implements
         // TODO: Delete this modified old one-line algorithm after finishing
         //  the new algorithm above.
         final double zoomBasis
-                = SystemType.MACOS == _clientProperties.systemType
+                = ( ClientProperties.getSystemType() == SystemType.MACOS )
                   ? 1.000_1d
                   : 1.000_3d;
         final double zoomExponent = event.getDeltaY();
@@ -1077,12 +1067,12 @@ public final class GraphicsImportPreviewPane extends GridPane implements
             //  the
             //  manual resizing and centering and then turn off the resizability
             //  flag right after sizing to fit the Imported Graphics content.
-            if ( SystemType.MACOS == _clientProperties.systemType ) {
+            if ( ClientProperties.getSystemType() == SystemType.MACOS ) {
                 ( ( Stage ) ( getScene().getWindow() ) ).setResizable( true );
             }
             getScene().getWindow().sizeToScene();
             getScene().getWindow().centerOnScreen();
-            if ( SystemType.MACOS == _clientProperties.systemType ) {
+            if ( ClientProperties.getSystemType() == SystemType.MACOS ) {
                 ( ( Stage ) ( getScene().getWindow() ) ).setResizable( false );
             }
 

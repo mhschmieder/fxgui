@@ -35,7 +35,6 @@ import com.mhschmieder.fxcontrols.util.RegionUtilities;
 import com.mhschmieder.fxgraphics.paint.ColorUtilities;
 import com.mhschmieder.fxgraphics.paint.ForegroundManager;
 import com.mhschmieder.fxgui.util.GuiUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.PhysicsConstants;
 import com.mhschmieder.jphysics.measure.Altitude;
 import com.mhschmieder.jphysics.measure.DistanceUnit;
@@ -61,22 +60,22 @@ public final class AltitudePane extends BorderPane implements
     public ToggleGroup _altitudeToggleGroup;
     private Label _altitudeLabel;
 
-    public AltitudePane( final ClientProperties clientProperties ) {
+    public AltitudePane() {
         // Always call the superclass constructor first!
         super();
 
         try {
-            initPane( clientProperties );
+            initPane();
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
         }
     }
 
-    private void initPane( final ClientProperties clientProperties ) {
+    private void initPane() {
         // Make a bolded label to clearly identify the functionality.
         _altitudeLabel
-                = GuiUtilities.getColumnHeader( "Altitude" ); //$NON-NLS-1$
+                = GuiUtilities.getColumnHeader( "Altitude" );
 
         _altitudeToggleGroup = new ToggleGroup();
         final DistanceUnit defaultDistanceUnit = DistanceUnit.defaultValue();

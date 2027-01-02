@@ -31,7 +31,6 @@
 package com.mhschmieder.fxgui.concurrent.service;
 
 import com.mhschmieder.jcommons.net.HttpServletRequestProperties;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -48,15 +47,12 @@ public abstract class ServerRequestService< T > extends Service< T > {
      */
     protected final HttpServletRequestProperties httpServletRequestProperties;
 
-    /**
-     * Cache the Client Properties (System Type, Locale, etc.).
-     */
-    public ClientProperties clientProperties;
+    public ServerRequestService(
+            final HttpServletRequestProperties pHttpServletRequestProperties ) {
+        // Always call the superclass constructor first!
+        super();
 
-    public ServerRequestService( final HttpServletRequestProperties pHttpServletRequestProperties,
-                                 final ClientProperties pClientProperties ) {
         httpServletRequestProperties = pHttpServletRequestProperties;
-        clientProperties = pClientProperties;
 
         // Set the Service to use a Cached Thread Pool vs. the default daemon,
         // to protect against run-time cross-threading issues (especially in a

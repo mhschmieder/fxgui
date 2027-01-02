@@ -38,12 +38,12 @@ import com.mhschmieder.fxgui.swing.RenderedGraphicsTitledVectorizationPanel;
 import com.mhschmieder.jcommons.branding.ProductBranding;
 import com.mhschmieder.jcommons.io.FileMode;
 import com.mhschmieder.jcommons.io.FileStatus;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jvectorexport.eps.EpsExportUtilities;
 import com.mhschmieder.jvectorexport.pdf.PdfReportUtilities;
 import com.mhschmieder.jvectorexport.svg.SvgExportUtilities;
 
 import java.io.File;
+import java.util.Locale;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -88,16 +88,14 @@ public final class RenderedGraphicsExportPreview extends ExportPreview {
     public RenderedGraphicsExportPreview( final String auxiliaryLabel,
                                           final String informationTablesLabel,
                                           final String optionalItemLabel,
-                                          final ProductBranding pProductBranding,
-                                          final ClientProperties pClientProperties ) {
+                                          final ProductBranding pProductBranding ) {
         // Always call the superclass constructor first!
         super( Modality.WINDOW_MODAL,
                RENDERED_GRAPHICS_EXPORT_PREVIEW_TITLE_DEFAULT,
                "renderedGraphicsExportPreview",
                true,
                true,
-               pProductBranding,
-               pClientProperties );
+               pProductBranding );
 
         _renderedGraphicsExportOptions = new RenderedGraphicsExportOptions();
 
@@ -143,7 +141,7 @@ public final class RenderedGraphicsExportPreview extends ExportPreview {
         savedFrom.append(
                 productBranding.fullVendorProductReleaseProtectedName() );
         savedFrom.append( "; Locale = " );
-        savedFrom.append( clientProperties.locale.getDisplayName() );
+        savedFrom.append( Locale.getDefault().getDisplayName() );
         final String creator = savedFrom.toString();
 
         // Write the EPS contents indirectly to the supplied file via
@@ -186,7 +184,7 @@ public final class RenderedGraphicsExportPreview extends ExportPreview {
         savedFrom.append(
                 productBranding.fullVendorProductReleaseProtectedName() );
         savedFrom.append( "; Locale = " );
-        savedFrom.append( clientProperties.locale.getDisplayName() );
+        savedFrom.append( Locale.getDefault().getDisplayName() );
         final String author = savedFrom.toString();
 
         // Write the PDF contents indirectly to the supplied file via
@@ -326,7 +324,6 @@ public final class RenderedGraphicsExportPreview extends ExportPreview {
     public boolean fileExport() {
         // Forward to the stock Rendered Graphics Export handler.
         return fileExportRenderedGraphics( this, defaultDirectory,
-                                           clientProperties,
                                            getGraphicsCategory() );
     }
 
@@ -345,8 +342,8 @@ public final class RenderedGraphicsExportPreview extends ExportPreview {
     protected Node loadContent() {
         // Instantiate and return the custom Content Node.
         _renderedGraphicsExportPreviewPane
-                = new RenderedGraphicsExportPreviewPane( clientProperties,
-                                                         _renderedGraphicsExportOptions );
+                = new RenderedGraphicsExportPreviewPane(
+                _renderedGraphicsExportOptions );
         return _renderedGraphicsExportPreviewPane;
     }
 

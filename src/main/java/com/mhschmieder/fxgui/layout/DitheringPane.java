@@ -32,7 +32,6 @@ package com.mhschmieder.fxgui.layout;
 
 import com.mhschmieder.fxcontrols.control.ControlFactory;
 import com.mhschmieder.fxcontrols.control.LabeledControlFactory;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.application.Platform;
 import javafx.geometry.Insets;
@@ -55,27 +54,21 @@ public class DitheringPane extends VBox {
     // Declare a cache of the current Dithering Amount in percentiles.
     protected double _splRangeDb = ControlFactory.DITHERING_AMOUNT_DEFAULT;
 
-    public DitheringPane( final ClientProperties clientProperties,
-                          final boolean initialDisableDithering ) {
+    public DitheringPane( final boolean initialDisableDithering ) {
         // Always call the superclass constructor first!
         super();
 
-        initPane( clientProperties, initialDisableDithering );
+        initPane( initialDisableDithering );
     }
 
-    public final void initPane( final ClientProperties clientProperties,
-                                final boolean initialDisableDithering ) {
+    public final void initPane( final boolean initialDisableDithering ) {
         // Make the JavaFX Nodes and add them to the Scene.
-        _useDitheringCheckBox = LabeledControlFactory.getUseDitheringCheckBox(
-                clientProperties );
+        _useDitheringCheckBox = LabeledControlFactory.getUseDitheringCheckBox();
 
-        _ditheringAmountLabel = LabeledControlFactory.getDitheringLabel(
-                clientProperties );
+        _ditheringAmountLabel = LabeledControlFactory.getDitheringLabel();
 
         _ditheringAmountSpinner
-                = ControlFactory.getDitheringAmountSpinnerInstance(
-                clientProperties,
-                false );
+                = ControlFactory.getDitheringAmountSpinnerInstance( false );
 
         // Disable the Dithering Amount spinner until Use Dithering is turned
         // on.

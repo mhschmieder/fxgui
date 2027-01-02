@@ -31,7 +31,6 @@
 package com.mhschmieder.fxgui.layout;
 
 import com.mhschmieder.fxcontrols.control.ControlUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jmath.geometry.euclidean.FacingDirection;
 
 import javafx.geometry.Insets;
@@ -47,19 +46,19 @@ public class FacingDirectionPane extends BorderPane {
     public RadioButton _facingRightRadioButton;
     public RadioButton _facingLeftRadioButton;
 
-    public FacingDirectionPane( final ClientProperties pClientProperties ) {
+    public FacingDirectionPane() {
         // Always call the superclass constructor first!
         super();
 
         try {
-            initPane( pClientProperties );
+            initPane();
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
         }
     }
 
-    private void initPane( final ClientProperties pClientProperties ) {
+    private void initPane() {
         _facingDirectionToggleGroup = new ToggleGroup();
         _facingRightRadioButton = ControlUtilities.getRadioButton(
                 FacingDirection.RIGHT.label(),

@@ -34,7 +34,6 @@ import com.mhschmieder.fxcontrols.action.PredictActions;
 import com.mhschmieder.fxcontrols.control.PredictToolBar;
 import com.mhschmieder.fxgui.layout.DitheringPane;
 import com.mhschmieder.jcommons.branding.ProductBranding;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.scene.Node;
 import javafx.scene.control.ToolBar;
@@ -58,7 +57,6 @@ public final class DitheringStage extends XStage {
     public DitheringPane ditheringPane;
 
     public DitheringStage( final ProductBranding pProductBranding,
-                           final ClientProperties pClientProperties,
                            final boolean pInitialDisableDithering ) {
         // Always call the superclass constructor first!
         super( Modality.NONE,
@@ -67,8 +65,7 @@ public final class DitheringStage extends XStage {
                false,
                false,
                false,
-               pProductBranding,
-               pClientProperties );
+               pProductBranding );
 
         initialDisableDithering = pInitialDisableDithering;
 
@@ -99,8 +96,7 @@ public final class DitheringStage extends XStage {
         // Build the Tool Bar for this Stage.
         toolBar = new PredictToolBar( predictActions,
                                       false,
-                                      null,
-                                      clientProperties );
+                                      null );
 
         // Return the Tool Bar so the superclass can use it.
         return toolBar;
@@ -110,14 +106,13 @@ public final class DitheringStage extends XStage {
     @Override
     protected void loadActions() {
         // Make all the actions.
-        predictActions = new PredictActions( clientProperties );
+        predictActions = new PredictActions();
     }
 
     @Override
     protected Node loadContent() {
         // Instantiate and return the custom Content Node.
-        ditheringPane = new DitheringPane( clientProperties,
-                                           initialDisableDithering );
+        ditheringPane = new DitheringPane( initialDisableDithering );
         return ditheringPane;
     }
 

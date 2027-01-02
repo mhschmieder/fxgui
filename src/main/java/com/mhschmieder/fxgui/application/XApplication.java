@@ -40,8 +40,6 @@ import com.mhschmieder.jcommons.branding.ProductVersion;
 import com.mhschmieder.jcommons.io.IoUtilities;
 import com.mhschmieder.jcommons.io.LogUtilities;
 import com.mhschmieder.jcommons.io.LoggerOutputStream;
-import com.mhschmieder.jcommons.util.ClientProperties;
-import com.mhschmieder.jcommons.util.GlobalUtilities;
 import com.mhschmieder.jcommons.util.SystemUtilities;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -82,7 +80,6 @@ public class XApplication extends Application {
     // overridden methods called by the JVM during Application start() and
     // stop() methods. Everything else can be local method variables.
     protected String sessionLogFilename;
-    protected ClientProperties clientProperties;
     protected ProductVersion productVersion;
     protected ProductBranding productBranding;
     protected String cssStylesheet;
@@ -140,15 +137,13 @@ public class XApplication extends Application {
         // Layout the Splash Screen so it is ready to go when we get a Stage.
         // NOTE: This is OK to do on the JavaFX Launcher Thread vs. the JavaFX
         //  Application Thread, as we hold off on working with Scenes or Stages,
-        //  and as image loading might take awhile so should be front-loaded.
+        //  and as image loading might take a while so should be front-loaded.
         splashScreenManager = new SplashScreenManager(
                 jarRelativeSplashScreenFilename,
                 productBranding );
 
         // Generate critical info about the client, the user and their computer.
-        LogUtilities.generateSessionLogHeader( clientProperties,
-                                               productBranding,
-                                               cssStylesheet );
+        LogUtilities.generateSessionLogHeader( productBranding, cssStylesheet );
 
         // NOTE: This is considered safer than calling allowing the last window
         //  closed to automatically invoke System.exit().
@@ -249,7 +244,7 @@ public class XApplication extends Application {
      */
     public MainApplicationStage getMainApplicationStage() {
         // Get a demo stage as a placeholder, so this class can be tested.
-        return new DemoStage( productBranding, clientProperties );
+        return new DemoStage( productBranding );
     }
 
     /**
@@ -260,8 +255,7 @@ public class XApplication extends Application {
      */
     public void setSystemProperties() {
         // NOTE: Effectively a no-op in this default implementation.
-        SystemUtilities.setSystemProperties( clientProperties.systemType,
-                                             productBranding.productName(),
+        SystemUtilities.setSystemProperties( productBranding.productName(),
                                              false,
                                              false );
     }
@@ -371,15 +365,6 @@ public class XApplication extends Application {
             LOGGER.info( "System Shutting Down" );
             executor.shutdownNow();
         } ) );
-
-        // Get the Session Context from Java and JNLP properties etc.
-        // NOTE: This culls information from a variety of sources, subsystems,
-        //  and API's, so needs to be vetted carefully for threading as well as
-        //  safety in terms of accessibility of the data at this point in the
-        //  application initialization cycle. For example, the screen dimensions
-        //  are queried via JavaFX. Maybe that's dangerous at this point?
-        clientProperties
-                = GlobalUtilities.makeClientProperties( namedArguments );
 
         // Get the application's product version information.
         productVersion = getProductVersion();

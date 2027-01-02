@@ -32,7 +32,6 @@ package com.mhschmieder.fxgui.layout;
 
 import com.mhschmieder.fxcontrols.control.DistanceEditor;
 import com.mhschmieder.fxgui.util.GuiUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jgraphics.input.ScrollingSensitivity;
 import com.mhschmieder.jphysics.measure.AngleUnit;
 import com.mhschmieder.jphysics.measure.DistanceUnit;
@@ -45,25 +44,23 @@ public class PolarPositionPane extends BorderPane {
     public AnglePane _anglePane;
     public DistanceEditor _distanceEditor;
 
-    public PolarPositionPane( final ClientProperties clientProperties ) {
+    public PolarPositionPane() {
         // Always call the superclass constructor first!
         super();
 
         try {
-            initPane( clientProperties );
+            initPane();
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
         }
     }
 
-    private final void initPane( final ClientProperties clientProperties ) {
-        _anglePane = new AnglePane( clientProperties,
-                                    "Angle",
+    private final void initPane( ) {
+        _anglePane = new AnglePane( "Angle",
                                     true ); //$NON-NLS-1$
 
-        _distanceEditor = new DistanceEditor( clientProperties,
-                                              "0",
+        _distanceEditor = new DistanceEditor( "0",
                                               null ); //$NON-NLS-1$
 
         final HBox distanceEditorPane = GuiUtilities.getLabeledTextFieldPane(

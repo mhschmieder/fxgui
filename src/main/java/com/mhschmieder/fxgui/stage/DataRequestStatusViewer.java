@@ -82,8 +82,6 @@ public final class DataRequestStatusViewer extends XStage {
      *                                         JavaFX Stage
      * @param pProductBranding                 Product Branding to pass to frame
      *                                         titles etc.
-     * @param pClientProperties                Client Properties for
-     *                                         platform-specific GUI
      * @param pPlaceholderText                 Placeholder text to use when no
      *                                         tasks running
      * @param fullUpdateIconJarRelativePath    JAR-relative path for icon to use
@@ -93,7 +91,6 @@ public final class DataRequestStatusViewer extends XStage {
      */
     public DataRequestStatusViewer( final Modality modality,
                                     final ProductBranding pProductBranding,
-                                    final ClientProperties pClientProperties,
                                     final String pPlaceholderText,
                                     final String fullUpdateIconJarRelativePath,
                                     final String dynamicUpdateIconJarRelativePath ) {
@@ -104,8 +101,7 @@ public final class DataRequestStatusViewer extends XStage {
                false,
                false,
                false,
-               pProductBranding,
-               pClientProperties );
+               pProductBranding );
 
         placeholderText = pPlaceholderText;
 
@@ -123,16 +119,14 @@ public final class DataRequestStatusViewer extends XStage {
         }
     }
 
-    @SuppressWarnings( "nls" )
     protected void initStage( final String fullUpdateIconJarRelativePath,
                               final String dynamicUpdateIconJarRelativePath ) {
         final double preferredHeight
-                = SystemType.MACOS.equals( clientProperties.systemType )
+                = ( ClientProperties.getSystemType() == SystemType.MACOS )
                   ? 90
                   : 110;
 
-        initStage( "/icons/glyphish/Calculator16.png",
-                   460d,
+        initStage( "/icons/glyphish/Calculator16.png", 460.0d,
                    preferredHeight,
                    false );
 
@@ -169,20 +163,20 @@ public final class DataRequestStatusViewer extends XStage {
         taskProgressView = new TaskProgressView<>();
 
         taskIconFactory = task -> {
-            Node content = null;
+            Node node = null;
 
             switch ( task.getDataUpdateType() ) {
                 case DYNAMIC_UPDATE:
-                    content = dynamicUpdateTaskIcon;
+                    node = dynamicUpdateTaskIcon;
                     break;
                 case FULL_UPDATE:
-                    content = fullUpdateTaskIcon;
+                    node = fullUpdateTaskIcon;
                     break;
                 default:
                     break;
             }
 
-            return content;
+            return node;
         };
 
         taskProgressView.setGraphicFactory( taskIconFactory );

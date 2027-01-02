@@ -33,7 +33,6 @@ package com.mhschmieder.fxgui.layout;
 import com.mhschmieder.fxcontrols.model.Region2DProperties;
 import com.mhschmieder.fxcontrols.util.RegionUtilities;
 import com.mhschmieder.fxgraphics.paint.ForegroundManager;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.measure.DistanceUnit;
 
 import javafx.geometry.Insets;
@@ -54,16 +53,14 @@ public final class Region2DPane extends VBox implements ForegroundManager {
     // Declare a Surface Legend that shows the labeling correspondence.
     private SurfaceLegend surfaceLegend;
 
-    public Region2DPane( final ClientProperties pClientProperties,
-                         final double extentsSizeMinimumMeters,
+    public Region2DPane( final double extentsSizeMinimumMeters,
                          final double extentsSizeMaximumMeters,
                          final String propertiesCategory ) {
         // Always call the superclass constructor first!
         super();
 
         try {
-            initPane( pClientProperties,
-                      extentsSizeMinimumMeters,
+            initPane( extentsSizeMinimumMeters,
                       extentsSizeMaximumMeters,
                       propertiesCategory );
         }
@@ -72,18 +69,16 @@ public final class Region2DPane extends VBox implements ForegroundManager {
         }
     }
 
-    private void initPane( final ClientProperties pClientProperties,
-                           final double extentsDimensionMinimum,
+    private void initPane( final double extentsDimensionMinimum,
                            final double extentsSizeMaximumMeters,
                            final String propertiesCategory ) {
-        extents2DPane = new Extents2DPane( pClientProperties,
-                                           extentsDimensionMinimum,
+        extents2DPane = new Extents2DPane( extentsDimensionMinimum,
                                            extentsSizeMaximumMeters,
                                            propertiesCategory );
 
-        surfaceLegend = new SurfaceLegend( pClientProperties );
+        surfaceLegend = new SurfaceLegend();
 
-        surfacesPane = new SurfacesPane( pClientProperties );
+        surfacesPane = new SurfacesPane();
 
         final HBox hbox = new HBox();
         hbox.getChildren().setAll( extents2DPane, surfaceLegend );

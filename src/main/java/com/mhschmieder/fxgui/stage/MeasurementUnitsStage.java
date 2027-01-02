@@ -35,7 +35,6 @@ import com.mhschmieder.fxcontrols.model.MeasurementUnitProperties;
 import com.mhschmieder.fxgui.layout.DefaultHeaderBar;
 import com.mhschmieder.fxgui.layout.MeasurementUnitsPane;
 import com.mhschmieder.jcommons.branding.ProductBranding;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.scene.Node;
 import javafx.scene.input.KeyCode;
@@ -69,8 +68,7 @@ public final class MeasurementUnitsStage extends XStage {
                                   final boolean needMassUnits,
                                   final boolean needTemperatureUnits,
                                   final boolean needPressureUnits,
-                                  final ProductBranding pProductBranding,
-                                  final ClientProperties pClientProperties ) {
+                                  final ProductBranding pProductBranding ) {
         // Always call the superclass constructor first!
         // NOTE: The window key prefix is bumped whenever default size changes.
         super( StageStyle.EXTENDED,
@@ -80,8 +78,7 @@ public final class MeasurementUnitsStage extends XStage {
                false,
                false,
                false,
-               pProductBranding,
-               pClientProperties );
+               pProductBranding );
 
         try {
             initStage( needDistanceUnits,
@@ -113,7 +110,7 @@ public final class MeasurementUnitsStage extends XStage {
     @Override
     public HeaderBar loadHeaderBar() {
         // Build the Header Bar for this Extended Stage.
-        headerBar = new DefaultHeaderBar( clientProperties, actions );
+        headerBar = new DefaultHeaderBar( actions );
 
         // Return the Header Bar so the superclass can use it.
         return headerBar;
@@ -124,8 +121,7 @@ public final class MeasurementUnitsStage extends XStage {
     protected void loadActions() {
         // Make all the actions.
         actions = new DefaultActions(
-                "Reset to Default Scientific Units",
-                clientProperties );
+                "Reset to Default Scientific Units" );
     }
 
     // Add all the relevant action handlers.
@@ -159,7 +155,7 @@ public final class MeasurementUnitsStage extends XStage {
     @Override
     protected Node loadContent() {
         // Instantiate and return the custom Content Node.
-        measurementUnitsPane = new MeasurementUnitsPane( clientProperties );
+        measurementUnitsPane = new MeasurementUnitsPane();
         return measurementUnitsPane;
     }
 

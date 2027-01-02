@@ -52,7 +52,6 @@ import com.mhschmieder.jcommons.io.FileUtilities;
 import com.mhschmieder.jcommons.io.FilenameUtilities;
 import com.mhschmieder.jcommons.io.IoUtilities;
 import com.mhschmieder.jcommons.util.ClientProperties;
-import com.mhschmieder.jcommons.util.GlobalUtilities;
 import com.mhschmieder.jcommons.util.PreferenceUtilities;
 import com.mhschmieder.jcommons.util.SystemType;
 import org.apache.commons.io.FileUtils;
@@ -111,11 +110,6 @@ public abstract class XStage extends Stage
     // Declare a Print Manager so that all print functionality is usable
     // anywhere.
     public final PrintManager printManager;
-
-    /**
-     * Cache the Client Properties (System Type, Locale, etc.).
-     */
-    public final ClientProperties clientProperties;
 
     // Cache the pop-up window owner for warning/error dialogs, pop-ups, etc.
     protected final Window popupOwner;
@@ -189,8 +183,7 @@ public abstract class XStage extends Stage
     // Percent format cache used for locale-specific percent parsing.
     protected NumberFormat percentParse;
 
-    // Declare a flag for whether this window supports Rendered Graphics
-    // Export.
+    // Declare a flag for whether this window supports Rendered Graphics Export.
     protected boolean supportsRenderedGraphicsExport;
 
     // Declare an action pane for clients and derived classes to fill.
@@ -206,8 +199,7 @@ public abstract class XStage extends Stage
               false,
               false,
               false,
-              new ProductBranding(),
-              GlobalUtilities.makeClientProperties() );
+              new ProductBranding() );
     }
 
     public XStage( final Modality modality,
@@ -216,8 +208,7 @@ public abstract class XStage extends Stage
                    final boolean pShowDirtyFlag,
                    final boolean pFrameTitleManager,
                    final boolean pSupportsRenderedGraphicsExport,
-                   final ProductBranding pProductBranding,
-                   final ClientProperties pClientProperties ) {
+                   final ProductBranding pProductBranding ) {
         final StageStyle stageStyle = StageStyle.DECORATED;
         this( stageStyle,
               modality,
@@ -226,8 +217,7 @@ public abstract class XStage extends Stage
               pShowDirtyFlag,
               pFrameTitleManager,
               pSupportsRenderedGraphicsExport,
-              pProductBranding,
-              pClientProperties );
+              pProductBranding );
     }
 
     public XStage( final StageStyle stageStyle,
@@ -237,8 +227,7 @@ public abstract class XStage extends Stage
                    final boolean pShowDirtyFlag,
                    final boolean pFrameTitleManager,
                    final boolean pSupportsRenderedGraphicsExport,
-                   final ProductBranding pProductBranding,
-                   final ClientProperties pClientProperties ) {
+                   final ProductBranding pProductBranding ) {
         // Always call the superclass constructor first!
         super( stageStyle );
 
@@ -258,7 +247,6 @@ public abstract class XStage extends Stage
         frameTitleManager = pFrameTitleManager;
         supportsRenderedGraphicsExport = pSupportsRenderedGraphicsExport;
         productBranding = pProductBranding;
-        clientProperties = pClientProperties;
 
         // Make sure this isn't null, as most classes don't need to set it.
         graphicsCategory = "";
@@ -845,7 +833,7 @@ public abstract class XStage extends Stage
         // The Mac handles window-associated documents and modification markers
         // differently from Windows and other OS's.
         // TODO: Port this logic to JavaFX, if possible.
-        if ( clientProperties.systemType == SystemType.MACOS ) {
+        if ( ClientProperties.getSystemType() == SystemType.MACOS ) {
             // final JRootPane rootPane = getRootPane();
             // rootPane.putClientProperty( "Window.documentFile", documentFile
             // );
@@ -857,7 +845,7 @@ public abstract class XStage extends Stage
     @Override
     public final void setIcon( final String jarRelativeIconFilename ) {
         // NOTE: It is traditional to not use title bar icons on the Mac.
-        if ( clientProperties.systemType == SystemType.MACOS ) {
+        if ( ClientProperties.getSystemType() == SystemType.MACOS ) {
             return;
         }
 
@@ -1054,9 +1042,7 @@ public abstract class XStage extends Stage
     public void doExportImageGraphics() {
         // Switch on export context, so we know the data type and format to
         // save.
-        fileExportRasterGraphics( this, defaultDirectory,
-                                  clientProperties,
-                                  getGraphicsCategory() );
+        fileExportRasterGraphics( this, defaultDirectory, getGraphicsCategory() );
     }
 
     // NOTE: In some cases, more complex logic is required and may return
@@ -1071,15 +1057,13 @@ public abstract class XStage extends Stage
     }
 
     public void doExportSessionLog() {
-        fileExportSessionLog( this, defaultDirectory, clientProperties );
+        fileExportSessionLog( this, defaultDirectory );
     }
 
     public void doExportVectorGraphics() {
         // Switch on export context, so we know the data type and format to
         // save.
-        fileExportVectorGraphics( this, defaultDirectory,
-                                  clientProperties,
-                                  getGraphicsCategory() );
+        fileExportVectorGraphics( this, defaultDirectory, getGraphicsCategory() );
     }
 
     public void doImportTableData() {
@@ -1093,7 +1077,7 @@ public abstract class XStage extends Stage
     }
 
     public final void doPageSetup() {
-        printManager.pageSetup( clientProperties.systemType );
+        printManager.pageSetup();
     }
 
     /**
@@ -1104,7 +1088,7 @@ public abstract class XStage extends Stage
      */
     public void doPrint() {
         // TODO: Find a way to indicate and generate multiple pages.
-        printManager.print( getContent(), clientProperties.systemType );
+        printManager.print( getContent() );
     }
 
     /**
@@ -1271,10 +1255,8 @@ public abstract class XStage extends Stage
         // Cache the number formats so that we don't have to get information
         // about locale, language, etc. from the OS each time we format a
         // number.
-        numberFormat
-                = NumberFormat.getNumberInstance( clientProperties.locale );
-        percentFormat
-                = NumberFormat.getPercentInstance( clientProperties.locale );
+        numberFormat = NumberFormat.getNumberInstance();
+        percentFormat = NumberFormat.getPercentInstance();
         angleFormat = ( NumberFormat ) numberFormat.clone();
         numberParse = ( NumberFormat ) numberFormat.clone();
         percentParse = ( NumberFormat ) percentFormat.clone();
@@ -1424,8 +1406,7 @@ public abstract class XStage extends Stage
         //  non-stage windows also use our preferred styles?
         // NOTE: Unfortunately, the only way to do this involves Private API.
         final List< String > jarRelativeStylesheetFilenames
-                = GuiUtilities.getJarRelativeStylesheetFilenames(
-                clientProperties.systemType );
+                = GuiUtilities.getJarRelativeStylesheetFilenames();
         GuiUtilities.addStylesheetsAsJarResource( scene,
                                                   jarRelativeStylesheetFilenames );
 
@@ -1665,8 +1646,7 @@ public abstract class XStage extends Stage
         final String legacyProjectBanner = "Legacy Project Content: "
                                            + file.getName();
         final NoticeBox legacyProjectViewer
-                = new NoticeBox( clientProperties.systemType,
-                                 legacyProjectBanner,
+                = new NoticeBox( legacyProjectBanner,
                                  legacyProjectContent,
                                  80,
                                  40 );

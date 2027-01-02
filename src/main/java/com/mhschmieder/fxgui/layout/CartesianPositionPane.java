@@ -35,7 +35,6 @@ import com.mhschmieder.fxcontrols.control.DistanceEditor;
 import com.mhschmieder.fxcontrols.util.RegionUtilities;
 import com.mhschmieder.fxgraphics.paint.ColorUtilities;
 import com.mhschmieder.fxgraphics.paint.ForegroundManager;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.measure.DistanceUnit;
 
 import javafx.geometry.Insets;
@@ -55,20 +54,17 @@ public class CartesianPositionPane extends BorderPane implements
     private Label _xPositionLabel;
     private Label _yPositionLabel;
 
-    @SuppressWarnings( "nls" )
-    public CartesianPositionPane( final ClientProperties clientProperties ) {
-        this( clientProperties, "X", "Y" );
+    public CartesianPositionPane() {
+        this( "X", "Y" );
     }
 
-    public CartesianPositionPane( final ClientProperties clientProperties,
-                                  final String xPositionLabelText,
+    public CartesianPositionPane( final String xPositionLabelText,
                                   final String yPositionLabelText ) {
         // Always call the superclass constructor first!
         super();
 
         try {
-            initPane( clientProperties,
-                      xPositionLabelText,
+            initPane( xPositionLabelText,
                       yPositionLabelText );
         }
         catch ( final Exception ex ) {
@@ -76,12 +72,10 @@ public class CartesianPositionPane extends BorderPane implements
         }
     }
 
-    @SuppressWarnings( "nls" )
-    private final void initPane( final ClientProperties clientProperties,
-                                 final String xPositionLabelText,
-                                 final String yPositionLabelText ) {
-        _xPositionEditor = new DistanceEditor( clientProperties, "0", null );
-        _yPositionEditor = new DistanceEditor( clientProperties, "0", null );
+    private void initPane( final String xPositionLabelText,
+                           final String yPositionLabelText ) {
+        _xPositionEditor = new DistanceEditor( "0", null );
+        _yPositionEditor = new DistanceEditor( "0", null );
 
         final GridPane gridPane = new GridPane();
         gridPane.setHgap( 10.0d );

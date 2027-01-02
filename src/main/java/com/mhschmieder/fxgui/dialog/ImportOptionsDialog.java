@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.fxgui.dialog;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-
 import javafx.scene.control.ButtonBar.ButtonData;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.DialogPane;
@@ -41,8 +39,7 @@ public abstract class ImportOptionsDialog extends XDialog {
     public ButtonType _importButton;
 
     public ImportOptionsDialog( final String title,
-                                final String masthead,
-                                final ClientProperties clientProperties ) {
+                                final String masthead ) {
         // Always call the superclass constructor first!
         super( title, masthead ); // , pClientProperties.systemType );
 

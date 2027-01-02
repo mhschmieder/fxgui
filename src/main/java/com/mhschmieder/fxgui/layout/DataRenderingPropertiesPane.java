@@ -39,7 +39,6 @@ import com.mhschmieder.fxcontrols.model.DataRenderingProperties;
 import com.mhschmieder.fxcontrols.util.RegionUtilities;
 import com.mhschmieder.fxgraphics.paint.ForegroundManager;
 import com.mhschmieder.fxgui.util.GuiUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jgraphics.image.DataSmoothing;
 import com.mhschmieder.jgraphics.render.LightSourceDirection;
 
@@ -69,22 +68,21 @@ public class DataRenderingPropertiesPane extends BorderPane implements
     // Flag for whether this instance supports shading parameters.
     protected boolean supportsShading;
 
-    public DataRenderingPropertiesPane( final ClientProperties pClientProperties,
-                                        final boolean pSupportsShading ) {
+    public DataRenderingPropertiesPane( final boolean pSupportsShading ) {
         supportsShading = pSupportsShading;
 
         // Always call the superclass constructor first!
         super();
 
         try {
-            initPane( pClientProperties );
+            initPane();
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
         }
     }
 
-    private void initPane( final ClientProperties pClientProperties ) {
+    private void initPane() {
         final double labelWidth = 170.0d;
         final double controlWidth = 230.0d;
 
@@ -114,16 +112,13 @@ public class DataRenderingPropertiesPane extends BorderPane implements
         sampleStepLabel.setPrefWidth( labelWidth );
 
         lightSourceDirectionSelector = ListViewUtilities.makeLabeledSelector(
-                pClientProperties,
                 LightSourceDirection.values(),
                 "Location of Light Source for Shading Non-Volume Data",
                 LightSourceDirection.defaultValue() );
         lightSourceDirectionSelector.setPrefHeight( editorHeight );
         lightSourceDirectionSelector.setPrefWidth( controlWidth );
 
-        shadingHeightEditor = new IntegerEditor(
-                pClientProperties,
-                "0",
+        shadingHeightEditor = new IntegerEditor( "0",
                 "Allows Shading to be Emphasized by Increasing"
                 + " Apparent Height",
                 true,
@@ -134,7 +129,6 @@ public class DataRenderingPropertiesPane extends BorderPane implements
         shadingHeightEditor.setMeasurementUnitString( "" );
 
         dataSmoothingSelector = ListViewUtilities.makeLabeledSelector(
-                pClientProperties,
                 DataSmoothing.values(),
                 "Conditionally Smooths Low Resolution Data before"
                 + " Displaying It",
@@ -142,9 +136,7 @@ public class DataRenderingPropertiesPane extends BorderPane implements
         dataSmoothingSelector.setPrefHeight( editorHeight );
         dataSmoothingSelector.setPrefWidth( controlWidth );
 
-        sampleStepEditor = new DoubleEditor(
-                pClientProperties,
-                "0.6",
+        sampleStepEditor = new DoubleEditor( "0.6",
                 "Sets the Rendering Scale Factor Resolution for"
                 + " Overlay Images",
                 true,

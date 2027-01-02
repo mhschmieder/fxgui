@@ -37,7 +37,6 @@ import com.mhschmieder.fxcontrols.model.Region2DProperties;
 import com.mhschmieder.fxgraphics.geometry.Region2D;
 import com.mhschmieder.fxgui.layout.Region2DPane;
 import com.mhschmieder.jcommons.branding.ProductBranding;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.measure.DistanceUnit;
 
 import javafx.scene.Node;
@@ -79,7 +78,6 @@ public final class Region2DStage extends XStage {
                           final String jarRelativeIconFilename,
                           final String pGraphicsCategory,
                           final ProductBranding pProductBranding,
-                          final ClientProperties pClientProperties,
                           final boolean vectorGraphicsSupported ) {
         // Always call the superclass constructor first!
         super( Modality.NONE,
@@ -88,8 +86,7 @@ public final class Region2DStage extends XStage {
                true,
                true,
                false,
-               pProductBranding,
-               pClientProperties );
+               pProductBranding );
 
         graphicsCategory = pGraphicsCategory;
 
@@ -182,7 +179,7 @@ public final class Region2DStage extends XStage {
     protected MenuBar loadMenuBar() {
         // Build the Menu Bar for this Stage.
         final MenuBar menuBar
-                = MenuFactory.getRegion2DMenuBar( clientProperties, actions,
+                = MenuFactory.getRegion2DMenuBar( actions,
                                                   _vectorGraphicsSupported );
 
         // Return the Menu Bar so the superclass can use it.
@@ -195,8 +192,7 @@ public final class Region2DStage extends XStage {
         // Build the Tool Bar for this Stage.
         toolBar = new PredictToolBar( actions.predictActions,
                                       false,
-                                      actions.resetAction,
-                                      clientProperties );
+                                      actions.resetAction );
 
         // Return the Tool Bar so the superclass can use it.
         return toolBar;
@@ -206,14 +202,13 @@ public final class Region2DStage extends XStage {
     @Override
     protected void loadActions() {
         // Make all the actions.
-        actions = new Region2DActions( graphicsCategory, clientProperties );
+        actions = new Region2DActions( graphicsCategory );
     }
 
     @Override
     protected Node loadContent() {
         // Instantiate and return the custom Content Node.
-        region2DPane = new Region2DPane( clientProperties,
-                                         Region2D.SIZE_METERS_MINIMUM,
+        region2DPane = new Region2DPane( Region2D.SIZE_METERS_MINIMUM,
                                          Region2D.SIZE_METERS_MAXIMUM,
                                          graphicsCategory );
         return region2DPane;

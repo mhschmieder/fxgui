@@ -36,7 +36,6 @@ import com.mhschmieder.fxcontrols.control.NaturalEnvironmentToolBar;
 import com.mhschmieder.fxcontrols.model.NaturalEnvironmentProperties;
 import com.mhschmieder.fxgui.layout.NaturalEnvironmentPane;
 import com.mhschmieder.jcommons.branding.ProductBranding;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jgraphics.input.ScrollingSensitivity;
 import com.mhschmieder.jphysics.measure.DistanceUnit;
 import com.mhschmieder.jphysics.measure.PressureUnit;
@@ -83,7 +82,6 @@ public final class NaturalEnvironmentStage extends XStage {
     public NaturalEnvironmentProperties naturalEnvironmentProperties;
 
     public NaturalEnvironmentStage( final ProductBranding pProductBranding,
-                                    final ClientProperties pClientProperties,
                                     final boolean pVectorGraphicsSupported,
                                     final boolean pInitialUseAirAttenuation ) {
         // Always call the superclass constructor first!
@@ -93,8 +91,7 @@ public final class NaturalEnvironmentStage extends XStage {
                true,
                true,
                false,
-               pProductBranding,
-               pClientProperties );
+               pProductBranding );
 
         vectorGraphicsSupported = pVectorGraphicsSupported;
         initialUseAirAttenuation = pInitialUseAirAttenuation;
@@ -218,7 +215,7 @@ public final class NaturalEnvironmentStage extends XStage {
     protected MenuBar loadMenuBar() {
         // Build the Menu Bar for this Stage.
         final MenuBar menuBar = MenuFactory.getNaturalEnvironmentMenuBar(
-                clientProperties, actions );
+                actions );
 
         // Return the Menu Bar so the superclass can use it.
         return menuBar;
@@ -228,7 +225,7 @@ public final class NaturalEnvironmentStage extends XStage {
     @Override
     public ToolBar loadToolBar() {
         // Build the Tool Bar for this Stage.
-        toolbar = new NaturalEnvironmentToolBar( actions, clientProperties );
+        toolbar = new NaturalEnvironmentToolBar( actions );
 
         // Return the Tool Bar so the superclass can use it.
         return toolbar;
@@ -238,15 +235,13 @@ public final class NaturalEnvironmentStage extends XStage {
     @Override
     protected void loadActions() {
         // Make all the actions.
-        actions = new NaturalEnvironmentActions( vectorGraphicsSupported,
-                                                 clientProperties );
+        actions = new NaturalEnvironmentActions( vectorGraphicsSupported );
     }
 
     @Override
     protected Node loadContent() {
         // Instantiate and return the custom Content Node.
-        naturalEnvironmentPane
-                = new NaturalEnvironmentPane( clientProperties );
+        naturalEnvironmentPane = new NaturalEnvironmentPane();
         return naturalEnvironmentPane;
     }
 

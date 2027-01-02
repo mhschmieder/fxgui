@@ -46,7 +46,6 @@ import com.mhschmieder.jcommons.io.FileMover;
 import com.mhschmieder.jcommons.io.FileStatus;
 import com.mhschmieder.jcommons.io.FilenameUtilities;
 import com.mhschmieder.jcommons.io.LogUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jgraphics.image.ImageConversionUtilities;
 import com.mhschmieder.jgraphics.image.ImageFormatUtilities;
 import org.jsoup.Jsoup;
@@ -575,7 +574,6 @@ public interface FileActionHandler {
     //  the case if the user started a new file with the default name vs.
     //  opening one from disc.
     default boolean fileSave( final Window parent,
-                              final ClientProperties clientProperties,
                               final File file,
                               final boolean fileChanged,
                               final String fileChooserTitle,
@@ -601,9 +599,7 @@ public interface FileActionHandler {
                     // NOTE: We must forward any user cancellation events in
                     //  order to prevent the project from being reset.
                     fileSaved = fileSaveAs( parent,
-                                            FileMode.SAVE,
-                                            clientProperties,
-                                            fileChooserTitle,
+                                            FileMode.SAVE, fileChooserTitle,
                                             initialDirectory,
                                             extensionFilterAdditions,
                                             defaultExtensionFilter,
@@ -725,8 +721,7 @@ public interface FileActionHandler {
     // This is a wrapper to ensure that all session log export actions are
     // treated uniformly.
     default void fileExportSessionLog( final Window parent,
-                                       final File initialDirectory,
-                                       final ClientProperties clientProperties ) {
+                                       final File initialDirectory ) {
         // Throw up a file chooser for the Session Log filename.
         final String title = "Export Session Log As";
         final List< ExtensionFilter > extensionFilterAdditions
@@ -737,9 +732,7 @@ public interface FileActionHandler {
         //  potential deadlock or other such problems, we must provide a blank
         //  initial file for the re-save. Passing a null file accomplishes this?
         fileSaveAs( parent,
-                    FileMode.SAVE_LOG,
-                    clientProperties,
-                    title,
+                    FileMode.SAVE_LOG, title,
                     initialDirectory,
                     extensionFilterAdditions,
                     ExtensionFilters.TXT_EXTENSION_FILTER,
@@ -749,14 +742,13 @@ public interface FileActionHandler {
     // File Save is not required for all stages, so we provide a default.
     default boolean fileSaveAs( final Window parent,
                                 final FileMode fileMode,
-                                final ClientProperties clientProperties,
                                 final String fileChooserTitle,
                                 final File initialDirectory,
                                 final List< ExtensionFilter > extensionFilterAdditions,
                                 final ExtensionFilter defaultExtensionFilter,
                                 final File defaultFile ) {
         // Pre-process the file save or export action. Exit if user canceled.
-        if ( !fileSavePreProcessing( fileMode, clientProperties ) ) {
+        if ( !fileSavePreProcessing( fileMode ) ) {
             return false;
         }
 
@@ -1175,25 +1167,19 @@ public interface FileActionHandler {
         final String fileExtension = FilenameUtilities.getAdjustedFileExtension(
                 file );
         switch ( fileExtension ) {
-            case "eps":
-                // Vectorize the main content pane to an EPS file.
-                fileStatus = exportToEps( tempFile, file, fileMode );
-                break;
-            case "pdf":
-                // Vectorize the main content pane to a PDF file.
-                fileStatus = exportToPdf( tempFile, file, fileMode );
-                break;
-            case "ppt":
-                // Vectorize the main content pane to a PPT file.
-                fileStatus = exportToPpt( tempFile, file, fileMode );
-            case "svg":
-                // Vectorize the main content pane to an SVG file.
-                fileStatus = exportToSvg( tempFile, file, fileMode );
-            default:
-                // Take care of any extensions specific to sub-classes.
-                fileStatus = fileSaveExtensions( file, tempFile, fileMode );
-                break;
-        }
+            // Vectorize the main content pane to an EPS file.
+            case "eps" -> fileStatus = exportToEps( tempFile, file, fileMode );
+            // Vectorize the main content pane to a PDF file.
+            case "pdf" -> fileStatus = exportToPdf( tempFile, file, fileMode );
+            // Vectorize the main content pane to a PPT file.
+            case "ppt" -> fileStatus = exportToPpt( tempFile, file, fileMode );
+            // Vectorize the main content pane to an SVG file.
+            case "svg" -> fileStatus = exportToSvg( tempFile, file, fileMode );
+            // Take care of any extensions specific to sub-classes.
+            default -> fileStatus = fileSaveExtensions( file,
+                                                        tempFile,
+                                                        fileMode );
+         }
 
         return fileStatus;
     }
@@ -1304,7 +1290,7 @@ public interface FileActionHandler {
         // Conditionally add the chosen file to the cache and move it to the
         // head of the list. If the file doesn't exist, delete it from the
         // cache instead.
-        if ( filePostProcessed && FileStatus.SAVED.equals( fileStatus ) ) {
+        if ( filePostProcessed && ( fileStatus == FileStatus.SAVED ) ) {
             updateMruCache( file, true );
         }
 
@@ -1447,8 +1433,7 @@ public interface FileActionHandler {
     //  classes can override this default. Basic graphics export is supported in
     //  this default implementation, but acts as a no-op if apps don't
     //  support it.
-    default boolean fileSavePreProcessing( final FileMode fileMode,
-                                           final ClientProperties clientProperties ) {
+    default boolean fileSavePreProcessing( final FileMode fileMode ) {
         // Gather the custom enablement and labels via class overrides.
         final String graphicsExportAllLabel = getGraphicsExportAllLabel();
         final String graphicsExportChartLabel = getGraphicsExportChartLabel();
@@ -1465,7 +1450,6 @@ public interface FileActionHandler {
             case EXPORT_RASTER_GRAPHICS:
                 // Query the Image Graphics Export Options.
                 if ( !DialogUtilities.showRasterGraphicsExportOptions(
-                        clientProperties,
                         getRasterGraphicsExportOptions(),
                         hasChart,
                         hasAuxiliary,
@@ -1485,7 +1469,6 @@ public interface FileActionHandler {
             case EXPORT_VECTOR_GRAPHICS:
                 // Query the Vector Graphics Export Options.
                 if ( !DialogUtilities.showVectorGraphicsExportOptions(
-                        clientProperties,
                         getVectorGraphicsExportOptions(),
                         true,
                         hasChart,
@@ -1560,7 +1543,6 @@ public interface FileActionHandler {
     // are treated uniformly.
     default void fileExportSpreadsheetData( final Window parent,
                                             final File initialDirectory,
-                                            final ClientProperties clientProperties,
                                             final String dataCategory ) {
         // Throw up a file chooser for the spreadsheet filename.
         final String title = "Export " + dataCategory + " Spreadsheet Data To";
@@ -1569,9 +1551,7 @@ public interface FileActionHandler {
 
         // Save a data file using the selected spreadsheet filename.
         fileSaveAs( parent,
-                    FileMode.EXPORT_SPREADSHEET_DATA,
-                    clientProperties,
-                    title,
+                    FileMode.EXPORT_SPREADSHEET_DATA, title,
                     initialDirectory,
                     extensionFilterAdditions,
                     ExtensionFilters.XLSX_EXTENSION_FILTER,
@@ -1582,7 +1562,6 @@ public interface FileActionHandler {
     // treated uniformly.
     default void fileExportImageData( final Window parent,
                                       final File initialDirectory,
-                                      final ClientProperties clientProperties,
                                       final String dataCategory ) {
         // Throw up a file chooser for the raster image filename.
         final String title = "Export " + dataCategory + " Image Data To";
@@ -1591,9 +1570,7 @@ public interface FileActionHandler {
 
         // Save a raster image file using the selected filename.
         fileSaveAs( parent,
-                    FileMode.EXPORT_IMAGE_DATA,
-                    clientProperties,
-                    title,
+                    FileMode.EXPORT_IMAGE_DATA, title,
                     initialDirectory,
                     extensionFilterAdditions,
                     ExtensionFilters.PNG_EXTENSION_FILTER,
@@ -1604,7 +1581,6 @@ public interface FileActionHandler {
     // are treated uniformly.
     default void fileExportRasterGraphics( final Window parent,
                                            final File initialDirectory,
-                                           final ClientProperties clientProperties,
                                            final String graphicsCategory ) {
         // Throw up a file chooser for the raster graphics filename.
         final String title = "Export " + graphicsCategory
@@ -1614,9 +1590,7 @@ public interface FileActionHandler {
 
         // Save a raster graphics file using the selected filename.
         fileSaveAs( parent,
-                    FileMode.EXPORT_RASTER_GRAPHICS,
-                    clientProperties,
-                    title,
+                    FileMode.EXPORT_RASTER_GRAPHICS, title,
                     initialDirectory,
                     extensionFilterAdditions,
                     ExtensionFilters.IMAGE_GRAPHICS_EXTENSION_FILTER,
@@ -1627,7 +1601,6 @@ public interface FileActionHandler {
     // treated uniformly.
     default boolean fileExportVectorGraphics( final Window parent,
                                               final File initialDirectory,
-                                              final ClientProperties clientProperties,
                                               final String graphicsCategory ) {
         // Throw up a file chooser for the vector graphics filename.
         final String title = "Export " + graphicsCategory
@@ -1639,9 +1612,7 @@ public interface FileActionHandler {
         // TODO: Default to PDF here, and save EPS as default for Rendered
         //  Graphics?
         return fileSaveAs( parent,
-                           FileMode.EXPORT_VECTOR_GRAPHICS,
-                           clientProperties,
-                           title,
+                           FileMode.EXPORT_VECTOR_GRAPHICS, title,
                            initialDirectory,
                            extensionFilterAdditions,
                            ExtensionFilters.EPS_EXTENSION_FILTER,
@@ -1652,7 +1623,6 @@ public interface FileActionHandler {
     // treated uniformly.
     default boolean fileExportRenderedGraphics( final Window parent,
                                                 final File initialDirectory,
-                                                final ClientProperties clientProperties,
                                                 final String graphicsCategory ) {
         // Throw up a file chooser for the vector graphics filename.
         final String title = "Export " + graphicsCategory
@@ -1664,9 +1634,7 @@ public interface FileActionHandler {
         // TODO: Default to EPS here, and save PDF as default for Vector
         //  Graphics?
         return fileSaveAs( parent,
-                           FileMode.EXPORT_RENDERED_GRAPHICS,
-                           clientProperties,
-                           title,
+                           FileMode.EXPORT_RENDERED_GRAPHICS, title,
                            initialDirectory,
                            extensionFilterAdditions,
                            ExtensionFilters.VECTOR_GRAPHICS_EXTENSION_FILTER,

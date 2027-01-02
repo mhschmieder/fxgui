@@ -31,7 +31,6 @@
 package com.mhschmieder.fxgui.layout;
 
 import com.mhschmieder.fxcontrols.control.ControlUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.measure.DistanceUnit;
 
 import javafx.geometry.Insets;
@@ -48,15 +47,13 @@ public class DualPositionPane extends GridPane {
     public RadioButton _alternatePositionRadioButton;
     public CartesianPositionPane _alternatePositionPane;
 
-    public DualPositionPane( final ClientProperties clientProperties,
-                             final String mainPositionLabel,
+    public DualPositionPane( final String mainPositionLabel,
                              final String alternatePositionLabel ) {
         // Always call the superclass constructor first!
         super();
 
         try {
-            initPane( clientProperties,
-                      mainPositionLabel,
+            initPane( mainPositionLabel,
                       alternatePositionLabel );
         }
         catch ( final Exception ex ) {
@@ -64,9 +61,8 @@ public class DualPositionPane extends GridPane {
         }
     }
 
-    private final void initPane( final ClientProperties clientProperties,
-                                 final String mainPositionLabel,
-                                 final String alternatePositionLabel ) {
+    private void initPane( final String mainPositionLabel,
+                           final String alternatePositionLabel ) {
         final ToggleGroup dualPositionToggleGroup = new ToggleGroup();
         _mainPositionRadioButton = ControlUtilities.getRadioButton(
                 mainPositionLabel,
@@ -77,9 +73,9 @@ public class DualPositionPane extends GridPane {
                 dualPositionToggleGroup,
                 true );
 
-        _mainPositionPane = new CartesianPositionPane( clientProperties );
+        _mainPositionPane = new CartesianPositionPane();
 
-        _alternatePositionPane = new CartesianPositionPane( clientProperties );
+        _alternatePositionPane = new CartesianPositionPane();
 
         setHgap( 10.0d );
         setVgap( 10.0d );

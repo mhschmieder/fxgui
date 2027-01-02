@@ -33,7 +33,6 @@ package com.mhschmieder.fxgui.layout;
 import com.mhschmieder.fxcontrols.model.NaturalEnvironmentProperties;
 import com.mhschmieder.fxcontrols.util.RegionUtilities;
 import com.mhschmieder.fxgraphics.paint.ForegroundManager;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jgraphics.input.ScrollingSensitivity;
 import com.mhschmieder.jphysics.PhysicsConstants;
 import com.mhschmieder.jphysics.measure.Altitude;
@@ -59,23 +58,23 @@ public final class NaturalEnvironmentPane extends HBox implements
     protected PressurePane _pressurePane;
     protected AltitudePane _altitudePane;
 
-    public NaturalEnvironmentPane( final ClientProperties clientProperties ) {
+    public NaturalEnvironmentPane() {
         // Always call the superclass constructor first!
         super();
 
         try {
-            initPane( clientProperties );
+            initPane();
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
         }
     }
 
-    private void initPane( final ClientProperties clientProperties ) {
-        _temperaturePane = new TemperaturePane( clientProperties );
-        _humidityPane = new HumidityPane( clientProperties );
-        _pressurePane = new PressurePane( clientProperties );
-        _altitudePane = new AltitudePane( clientProperties );
+    private void initPane() {
+        _temperaturePane = new TemperaturePane();
+        _humidityPane = new HumidityPane();
+        _pressurePane = new PressurePane();
+        _altitudePane = new AltitudePane();
 
         getChildren().addAll( _temperaturePane,
                               _humidityPane,

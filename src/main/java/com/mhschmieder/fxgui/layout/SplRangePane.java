@@ -32,7 +32,6 @@ package com.mhschmieder.fxgui.layout;
 
 import com.mhschmieder.fxcontrols.control.ControlFactory;
 import com.mhschmieder.fxcontrols.control.LabeledControlFactory;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -54,23 +53,17 @@ public class SplRangePane extends VBox {
     // Declare a cache of the current SPL Range in dB.
     protected double _splRangeDb = ControlFactory.SPL_RANGE_DB_DEFAULT;
 
-    public SplRangePane( final ClientProperties clientProperties,
-                         final boolean useExtendedRange ) {
+    public SplRangePane( final boolean useExtendedRange ) {
         // Always call the superclass constructor first!
         super();
 
-        initPane( clientProperties, useExtendedRange );
+        initPane( useExtendedRange );
     }
 
-    public final void initPane( final ClientProperties clientProperties,
-                                final boolean useExtendedRange ) {
-        _autoRangeSplCheckBox = LabeledControlFactory.getAutoRangeSplCheckBox(
-                clientProperties );
-        _splRangeLabel = LabeledControlFactory.getSplRangeLabel(
-                clientProperties );
-        _splRangeSpinner = ControlFactory.getSplRangeSpinnerInstance(
-                clientProperties,
-                false,
+    public final void initPane( final boolean useExtendedRange ) {
+        _autoRangeSplCheckBox = LabeledControlFactory.getAutoRangeSplCheckBox();
+        _splRangeLabel = LabeledControlFactory.getSplRangeLabel();
+        _splRangeSpinner = ControlFactory.getSplRangeSpinnerInstance( false,
                 useExtendedRange );
 
         // Disable the SPL Range spinner until Auto-Range SPL is turned off.

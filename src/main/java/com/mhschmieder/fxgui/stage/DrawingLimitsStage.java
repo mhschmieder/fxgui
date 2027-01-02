@@ -36,7 +36,6 @@ import com.mhschmieder.fxcontrols.model.DrawingLimitsProperties;
 import com.mhschmieder.fxcontrols.model.Extents2DProperties;
 import com.mhschmieder.fxgui.layout.DrawingLimitsPane;
 import com.mhschmieder.jcommons.branding.ProductBranding;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.measure.DistanceUnit;
 
 import javafx.scene.Node;
@@ -68,8 +67,7 @@ public final class DrawingLimitsStage extends XStage {
     private DrawingLimitsProperties drawingLimitsProperties;
 
     public DrawingLimitsStage( final String pAutoSyncLabel,
-                               final ProductBranding pProductBranding,
-                               final ClientProperties pClientProperties ) {
+                               final ProductBranding pProductBranding ) {
         // Always call the superclass constructor first!
         super( Modality.NONE,
                DRAWING_LIMITS_FRAME_TITLE_DEFAULT,
@@ -77,8 +75,7 @@ public final class DrawingLimitsStage extends XStage {
                true,
                true,
                false,
-               pProductBranding,
-               pClientProperties );
+               pProductBranding );
 
         autoSyncLabel = pAutoSyncLabel;
 
@@ -104,8 +101,7 @@ public final class DrawingLimitsStage extends XStage {
         // Build the Tool Bar for this Stage.
         toolBar = new PredictToolBar( predictActions,
                                       false,
-                                      null,
-                                      clientProperties );
+                                      null );
 
         // Return the Tool Bar so the superclass can use it.
         return toolBar;
@@ -115,14 +111,13 @@ public final class DrawingLimitsStage extends XStage {
     @Override
     protected void loadActions() {
         // Make all of the actions.
-        predictActions = new PredictActions( clientProperties );
+        predictActions = new PredictActions();
     }
 
     @Override
     protected Node loadContent() {
         // Instantiate and return the custom Content Node.
-        drawingLimitsPane = new DrawingLimitsPane( clientProperties,
-                                                   autoSyncLabel,
+        drawingLimitsPane = new DrawingLimitsPane( autoSyncLabel,
                                                    true,
                                                    -Double.MAX_VALUE,
                                                    Double.MAX_VALUE,

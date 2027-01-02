@@ -31,7 +31,6 @@
 package com.mhschmieder.fxgui.layout;
 
 import com.mhschmieder.fxcontrols.control.ControlUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jgraphics.input.ScrollingSensitivity;
 import com.mhschmieder.jphysics.measure.AngleUnit;
 import com.mhschmieder.jphysics.measure.DistanceUnit;
@@ -50,32 +49,32 @@ public class PositioningPane extends GridPane {
     public RadioButton _polarPositionRadioButton;
     public PolarPositionPane _polarPositionPane;
 
-    public PositioningPane( final ClientProperties clientProperties ) {
+    public PositioningPane() {
         // Always call the superclass constructor first!
         super();
 
         try {
-            initPane( clientProperties );
+            initPane();
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
         }
     }
 
-    private final void initPane( final ClientProperties clientProperties ) {
+    private void initPane() {
         final ToggleGroup dualPositionToggleGroup = new ToggleGroup();
         _cartesianPositionRadioButton = ControlUtilities.getRadioButton(
-                "Cartesian Coordinates", //$NON-NLS-1$
+                "Cartesian Coordinates",
                 dualPositionToggleGroup,
                 true );
         _polarPositionRadioButton = ControlUtilities.getRadioButton(
-                "Polar Coordinates", //$NON-NLS-1$
+                "Polar Coordinates",
                 dualPositionToggleGroup,
                 false );
 
-        _cartesianPositionPane = new CartesianPositionPane( clientProperties );
+        _cartesianPositionPane = new CartesianPositionPane();
 
-        _polarPositionPane = new PolarPositionPane( clientProperties );
+        _polarPositionPane = new PolarPositionPane();
 
         setHgap( 10.0d );
         setVgap( 10.0d );

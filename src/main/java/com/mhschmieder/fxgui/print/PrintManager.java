@@ -32,6 +32,7 @@ package com.mhschmieder.fxgui.print;
 
 import com.mhschmieder.fxcontrols.util.MessageFactory;
 import com.mhschmieder.fxgui.dialog.DialogUtilities;
+import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jcommons.util.SystemType;
 
 import javafx.print.PrinterJob;
@@ -74,7 +75,7 @@ public class PrintManager {
         windowOwner = pWindowOwner;
     }
 
-    public final void pageSetup( final SystemType systemType ) {
+    public final void pageSetup() {
         final String printCategory = "Page Setup";
         final boolean printJobVerified = verifyPrinterJob( printCategory );
         if ( !printJobVerified ) {
@@ -88,9 +89,10 @@ public class PrintManager {
         // NOTE: On Windows, however, there was no side effect in using
         //  this window as the dialog's owner, and not doing so causes it to
         //  go to the upper left of the screen, and thus hard to notice.
-        final Window windowOwnerModified = SystemType.MACOS.equals( systemType )
-                                           ? null
-                                           : windowOwner;
+        final Window windowOwnerModified
+                = ( ClientProperties.getSystemType() == SystemType.MACOS )
+                  ? null
+                  : windowOwner;
 
         try {
             // NOTE: This runs internally on a separate synced thread.
@@ -135,8 +137,7 @@ public class PrintManager {
         }
     }
 
-    public final void print( final Node printNode,
-                             final SystemType systemType ) {
+    public final void print( final Node printNode ) {
         final String printCategory = "Print";
         final boolean printJobVerified = verifyPrinterJob( printCategory );
         if ( !printJobVerified ) {
@@ -150,9 +151,10 @@ public class PrintManager {
         // NOTE: On Windows, however, there was no side effect in using
         //  this window as the dialog's owner, and not doing so causes it to
         //  go to the upper left of the screen, and thus hard to notice.
-        final Window windowOwnerModified = SystemType.MACOS.equals( systemType )
-                                           ? null
-                                           : windowOwner;
+        final Window windowOwnerModified
+                = ( ClientProperties.getSystemType() == SystemType.MACOS )
+                  ? null
+                  : windowOwner;
 
         boolean printConfirmed = false;
         try {

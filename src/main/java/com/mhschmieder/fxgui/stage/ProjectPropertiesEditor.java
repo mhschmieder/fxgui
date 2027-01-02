@@ -35,7 +35,6 @@ import com.mhschmieder.fxcontrols.model.ProjectProperties;
 import com.mhschmieder.fxgui.layout.DefaultHeaderBar;
 import com.mhschmieder.fxgui.layout.ProjectPropertiesPane;
 import com.mhschmieder.jcommons.branding.ProductBranding;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import java.util.Locale;
 
@@ -69,20 +68,18 @@ public final class ProjectPropertiesEditor extends XStage {
     private String projectCategory;
 
     public ProjectPropertiesEditor( final String pProjectCategory,
-                                    final ProductBranding pProductBranding,
-                                    final ClientProperties pClientProperties ) {
+                                    final ProductBranding pProductBranding ) {
         // Always call the superclass constructor first!
         // NOTE: The window key prefix is bumped whenever default size changes.
         super( StageStyle.EXTENDED,
                Modality.NONE,
                pProjectCategory + " Properties",
-               pProjectCategory.toLowerCase( Locale.US )
+               pProjectCategory.toLowerCase( Locale.ROOT )
                + "Properties3",
                true,
                true,
                false,
-               pProductBranding,
-               pClientProperties );
+               pProductBranding );
 
         projectCategory = pProjectCategory;
 
@@ -106,7 +103,7 @@ public final class ProjectPropertiesEditor extends XStage {
     @Override
     public HeaderBar loadHeaderBar() {
         // Build the Header Bar for this Extended Stage.
-        headerBar = new DefaultHeaderBar( clientProperties, actions );
+        headerBar = new DefaultHeaderBar( actions );
 
         // Return the Header Bar so the superclass can use it.
         return headerBar;
@@ -121,7 +118,7 @@ public final class ProjectPropertiesEditor extends XStage {
                                    + " Properties to Blank Fields";
 
         // Make all the actions.
-        actions = new DefaultActions( tooltipText, clientProperties );
+        actions = new DefaultActions( tooltipText );
     }
 
     // Add all the relevant action handlers.
@@ -155,8 +152,7 @@ public final class ProjectPropertiesEditor extends XStage {
     @Override
     protected Node loadContent() {
         // Instantiate and return the custom Content Node.
-        projectPropertiesPane = new ProjectPropertiesPane( projectCategory,
-                                                           clientProperties );
+        projectPropertiesPane = new ProjectPropertiesPane( projectCategory );
         return projectPropertiesPane;
     }
 

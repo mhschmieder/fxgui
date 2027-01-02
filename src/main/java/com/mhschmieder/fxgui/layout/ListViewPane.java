@@ -33,7 +33,6 @@ package com.mhschmieder.fxgui.layout;
 import com.mhschmieder.fxcontrols.util.RegionUtilities;
 import com.mhschmieder.fxgraphics.paint.ForegroundManager;
 import com.mhschmieder.fxgui.util.GuiUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
@@ -51,12 +50,10 @@ import javafx.scene.paint.Color;
 // certain LAF and constraints that are far from the defaults in JavaFX.
 public class ListViewPane extends BorderPane implements ForegroundManager {
 
-    /**
-     * Cache the Client Properties (System Type, Locale, etc.).
-     */
-    public ClientProperties clientProperties;
     private Label headerLabel;
+
     private ListView< String > itemList;
+
     // This is just an empty placeholder for a bottom layout element that would
     // likely have hard constraints, maybe host buttons, and in turn would help
     // constrain the ListView's sizing and spacing.
@@ -66,12 +63,9 @@ public class ListViewPane extends BorderPane implements ForegroundManager {
     // populating the List View, and/or simply add methods that update the
     // list post-construction.
     public ListViewPane( final String listHeader,
-                         final String[] items,
-                         final ClientProperties pClientProperties ) {
+                         final String[] items ) {
         // Always call the superclass constructor first!
         super();
-
-        clientProperties = pClientProperties;
 
         try {
             initPane( listHeader, items );

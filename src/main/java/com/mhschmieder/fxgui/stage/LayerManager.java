@@ -40,7 +40,6 @@ import com.mhschmieder.fxcontrols.util.MessageFactory;
 import com.mhschmieder.fxgui.dialog.DialogUtilities;
 import com.mhschmieder.fxgui.layout.LayerManagerPane;
 import com.mhschmieder.jcommons.branding.ProductBranding;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import java.util.Optional;
 
@@ -75,8 +74,7 @@ public final class LayerManager extends XStage {
     // Cache the Layer Collection reference.
     private ObservableList< LayerProperties > _layerCollection;
 
-    public LayerManager( final ProductBranding pProductBranding,
-                         final ClientProperties pClientProperties ) {
+    public LayerManager( final ProductBranding pProductBranding ) {
         // Always call the superclass constructor first!
         super( Modality.NONE,
                LAYER_MANAGER_FRAME_TITLE_DEFAULT,
@@ -84,8 +82,7 @@ public final class LayerManager extends XStage {
                true,
                true,
                false,
-               pProductBranding,
-               pClientProperties );
+               pProductBranding );
 
         try {
             initStage( true );
@@ -294,8 +291,7 @@ public final class LayerManager extends XStage {
     @Override
     protected MenuBar loadMenuBar() {
         // Build the Menu Bar for this Stage.
-        final MenuBar menuBar = MenuFactory.getLayerManagerMenuBar(
-                clientProperties, actions );
+        final MenuBar menuBar = MenuFactory.getLayerManagerMenuBar( actions );
 
         // Return the Menu Bar so the superclass can use it.
         return menuBar;
@@ -305,7 +301,7 @@ public final class LayerManager extends XStage {
     @Override
     public ToolBar loadToolBar() {
         // Build the Tool Bar for this Stage.
-        _toolBar = new LayerPropertiesToolBar( actions, clientProperties );
+        _toolBar = new LayerPropertiesToolBar( actions );
 
         // Return the Tool Bar so the superclass can use it.
         return _toolBar;
@@ -315,13 +311,13 @@ public final class LayerManager extends XStage {
     @Override
     protected void loadActions() {
         // Make all the actions.
-        actions = new LayerManagerActions( clientProperties );
+        actions = new LayerManagerActions();
     }
 
     @Override
     protected Node loadContent() {
         // Instantiate and return the custom Content Node.
-        _layerManagerPane = new LayerManagerPane( this, clientProperties );
+        _layerManagerPane = new LayerManagerPane( this );
         return _layerManagerPane;
     }
 

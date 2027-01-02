@@ -35,7 +35,6 @@ import com.mhschmieder.fxcontrols.util.RegionUtilities;
 import com.mhschmieder.fxgraphics.paint.ColorUtilities;
 import com.mhschmieder.fxgraphics.paint.ForegroundManager;
 import com.mhschmieder.fxgui.util.GuiUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.measure.DistanceUnit;
 
 import javafx.application.Platform;
@@ -56,19 +55,18 @@ public final class Extents2DPane extends GridPane implements ForegroundManager {
 
     // Maintain an observable reference to the global Extents.
     protected Extents2DProperties extents;
+
     private Label _minimumPaneLabel;
     private Label _sizePaneLabel;
 
-    public Extents2DPane( final ClientProperties clientProperties,
-                          final double extentsSizeMinimumMeters,
+    public Extents2DPane( final double extentsSizeMinimumMeters,
                           final double extentsSizeMaximumMeters,
                           final String propertiesCategory ) {
         // Always call the superclass constructor first!
         super();
 
         try {
-            initPane( clientProperties,
-                      extentsSizeMinimumMeters,
+            initPane( extentsSizeMinimumMeters,
                       extentsSizeMaximumMeters,
                       propertiesCategory );
         }
@@ -77,18 +75,16 @@ public final class Extents2DPane extends GridPane implements ForegroundManager {
         }
     }
 
-    private void initPane( final ClientProperties clientProperties,
-                           final double extentsSizeMinimumMeters,
+    private void initPane( final double extentsSizeMinimumMeters,
                            final double extentsSizeMaximumMeters,
                            final String propertiesCategory ) {
         _minimumPaneLabel
                 = GuiUtilities.getColumnHeader( "Lower Left Corner" ); //$NON
         // -NLS-1$
-        _minimumPane = new CartesianPositionPane( clientProperties );
+        _minimumPane = new CartesianPositionPane();
         _sizePaneLabel = GuiUtilities.getColumnHeader(
                 propertiesCategory + " Size" ); //$NON-NLS-1$
-        _sizePane = new CartesianPositionPane( clientProperties,
-                                               "Width",
+        _sizePane = new CartesianPositionPane( "Width",
                                                "Height" ); //$NON-NLS-1$
         // $NON-NLS-2$
 

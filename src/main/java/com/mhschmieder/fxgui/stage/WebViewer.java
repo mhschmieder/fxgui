@@ -31,7 +31,6 @@
 package com.mhschmieder.fxgui.stage;
 
 import com.mhschmieder.jcommons.branding.ProductBranding;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import java.net.URL;
 
@@ -53,8 +52,7 @@ public class WebViewer extends XStage {
                       final String jarRelativeHtmlFilename,
                       final double preferredWidth,
                       final double preferredHeight,
-                      final ProductBranding pProductBranding,
-                      final ClientProperties pClientProperties ) {
+                      final ProductBranding pProductBranding ) {
         // Always call the superclass constructor first!
         super( Modality.NONE,
                title,
@@ -62,8 +60,7 @@ public class WebViewer extends XStage {
                false,
                false,
                false,
-               pProductBranding,
-               pClientProperties );
+               pProductBranding );
 
         try {
             initStage( jarRelativeIconFilename,

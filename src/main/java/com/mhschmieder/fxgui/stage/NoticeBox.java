@@ -32,6 +32,7 @@ package com.mhschmieder.fxgui.stage;
 
 import com.mhschmieder.fxcontrols.control.ControlUtilities;
 import com.mhschmieder.fxgui.layout.NoticePane;
+import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jcommons.util.SystemType;
 
 import java.net.URL;
@@ -48,16 +49,10 @@ public class NoticeBox extends Popup {
     // Declare the main content pane for the primary notice layout.
     protected NoticePane _noticePane;
 
-    // Cache the system type, as we may need it during show and hide actions.
-    protected SystemType _systemType;
-
-    public NoticeBox( final SystemType systemType,
-                      final String bannerText,
+    public NoticeBox( final String bannerText,
                       final String noticeHtml ) {
         // Always call the superclass constructor first!
         super();
-
-        _systemType = systemType;
 
         try {
             initPopup( bannerText, noticeHtml );
@@ -67,77 +62,12 @@ public class NoticeBox extends Popup {
         }
     }
 
-    protected final void initPopup( final String bannerText,
-                                    final String noticeHtml ) {
-        // Make the main content pane, which is everything but the buttons.
-        _noticePane = new NoticePane( bannerText, noticeHtml );
-
-        // Initialize the remaining layout, which is common/shared.
-        initLayout();
-    }
-
-    @SuppressWarnings( "nls" )
-    protected final void initLayout() {
-        final VBox root = new VBox();
-        root.getChildren().add( _noticePane );
-
-        root.getStyleClass().add( "notice-box" );
-
-        ControlUtilities.applyDropShadowEffect( root );
-
-        // Pop-ups add content vs. setting a scene (hidden in implementation).
-        getContent().add( root );
-
-        // Make the Notice Box just translucent enough to see what's behind it.
-        // NOTE: Translucency throws exceptions on Linux and Windows 8.1, but
-        // we don't want to penalize all Windows users and Windows 8.1 has other
-        // issues such as incorrect image width, so we only disable for Linux.
-        // NOTE: Apparently, some Macs also crash when transparency is used
-        // along with mouse focus listeners, as we show against a Swing window.
-        if ( !SystemType.LINUX.equals( _systemType ) ) {
-            setOpacity( 0.92125d );
-        }
-
-        // Enforce the Notice Box to be 100% on-screen in all circumstances.
-        setAutoFix( true );
-
-        // Allow the ESC key to be used to hide this pop-up window.
-        // NOTE: This is not working on any OS platform; possibly due to Swing
-        // intercepting the ESC key before it gets to JavaFX?
-        setHideOnEscape( true );
-
-        // Hide this pop-up window if it loses focus.
-        setAutoHide( true );
-
-        // Do not prevent additional event handling by the pop-up owner.
-        // TODO: Re-evaluate this after switching to a Window vs. Node owner,
-        // as currently this behaves the same way, true or false.
-        // NOTE: Switched back to the default, because it seems to be a cause
-        // of crashes on retina displays and dual monitor systems (Mac OS X) if
-        // the mouse event is allowed to be forwarded to the AWT/Swing window
-        // underneath (e.g. Sound Field) or by the Tool Bar (probably triggering
-        // the Predict Button and likely running on the wrong thread).
-        setConsumeAutoHidingEvents( true );
-
-        // Hide the Notice Box if the user clicks the mouse anywhere on the
-        // Title Bar. Clicking within the content pane could break scroll bars.
-        // TODO: Also hide it if it is no longer in front -- although there
-        // don't seem to be any callbacks to register for that change of status.
-        _noticePane._titleBar.setOnMouseClicked( mouseEvent -> {
-            // If the mouse exited, hide this pop-up window.
-            hide();
-        } );
-    }
-
-    public NoticeBox( final SystemType systemType,
-                      final String bannerText,
+    public NoticeBox( final String bannerText,
                       final String noticeText,
                       final int numberOfColumns,
                       final int numberOfRows ) {
         // Always call the superclass constructor first!
         super();
-
-        _systemType = systemType;
 
         try {
             initPopup( bannerText, noticeText, numberOfColumns, numberOfRows );
@@ -147,32 +77,43 @@ public class NoticeBox extends Popup {
         }
     }
 
-    protected final void initPopup( final String bannerText,
-                                    final String noticeText,
-                                    final int numberOfColumns,
-                                    final int numberOfRows ) {
-        // Make the main content pane, which is everything but the buttons.
-        _noticePane = new NoticePane( bannerText,
-                                      noticeText,
-                                      numberOfColumns,
-                                      numberOfRows );
-
-        // Initialize the remaining layout, which is common/shared.
-        initLayout();
-    }
-
-    public NoticeBox( final SystemType systemType,
-                      final String bannerText,
+    public NoticeBox( final String bannerText,
                       final StringProperty notice,
                       final int numberOfColumns,
                       final int numberOfRows ) {
         // Always call the superclass constructor first!
         super();
 
-        _systemType = systemType;
-
         try {
             initPopup( bannerText, notice, numberOfColumns, numberOfRows );
+        }
+        catch ( final Exception ex ) {
+            ex.printStackTrace();
+        }
+    }
+
+    public NoticeBox( final String bannerText,
+                      final Text noticeText,
+                      final int numberOfColumns,
+                      final int numberOfRows ) {
+        // Always call the superclass constructor first!
+        super();
+
+        try {
+            initPopup( bannerText, noticeText, numberOfColumns, numberOfRows );
+        }
+        catch ( final Exception ex ) {
+            ex.printStackTrace();
+        }
+    }
+
+    public NoticeBox( final String bannerText,
+                      final URL noticeUrl ) {
+        // Always call the superclass constructor first!
+        super();
+
+        try {
+            initPopup( bannerText, noticeUrl );
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
@@ -193,22 +134,18 @@ public class NoticeBox extends Popup {
         initLayout();
     }
 
-    public NoticeBox( final SystemType systemType,
-                      final String bannerText,
-                      final Text noticeText,
-                      final int numberOfColumns,
-                      final int numberOfRows ) {
-        // Always call the superclass constructor first!
-        super();
+    protected final void initPopup( final String bannerText,
+                                    final String noticeText,
+                                    final int numberOfColumns,
+                                    final int numberOfRows ) {
+        // Make the main content pane, which is everything but the buttons.
+        _noticePane = new NoticePane( bannerText,
+                                      noticeText,
+                                      numberOfColumns,
+                                      numberOfRows );
 
-        _systemType = systemType;
-
-        try {
-            initPopup( bannerText, noticeText, numberOfColumns, numberOfRows );
-        }
-        catch ( final Exception ex ) {
-            ex.printStackTrace();
-        }
+        // Initialize the remaining layout, which is common/shared.
+        initLayout();
     }
 
     protected final void initPopup( final String bannerText,
@@ -225,22 +162,6 @@ public class NoticeBox extends Popup {
         initLayout();
     }
 
-    public NoticeBox( final SystemType systemType,
-                      final String bannerText,
-                      final URL noticeUrl ) {
-        // Always call the superclass constructor first!
-        super();
-
-        _systemType = systemType;
-
-        try {
-            initPopup( bannerText, noticeUrl );
-        }
-        catch ( final Exception ex ) {
-            ex.printStackTrace();
-        }
-    }
-
     protected final void initPopup( final String bannerText,
                                     final URL noticeUrl ) {
         // Make the main content pane, which is everything but the buttons.
@@ -248,6 +169,68 @@ public class NoticeBox extends Popup {
 
         // Initialize the remaining layout, which is common/shared.
         initLayout();
+    }
+
+    protected final void initPopup( final String bannerText,
+                                    final String noticeHtml ) {
+        // Make the main content pane, which is everything but the buttons.
+        _noticePane = new NoticePane( bannerText, noticeHtml );
+
+        // Initialize the remaining layout, which is common/shared.
+        initLayout();
+    }
+
+    protected final void initLayout() {
+        final VBox root = new VBox();
+        root.getChildren().add( _noticePane );
+
+        root.getStyleClass().add( "notice-box" );
+
+        ControlUtilities.applyDropShadowEffect( root );
+
+        // Pop-ups add content vs. setting a scene (hidden in implementation).
+        getContent().add( root );
+
+        // Make the Notice Box just translucent enough to see what's behind it.
+        // NOTE: Translucency throws exceptions on Linux and Windows 8.1, but
+        // we don't want to penalize all Windows users and Windows 8.1 has other
+        // issues such as incorrect image width, so we only disable for Linux.
+        // NOTE: Apparently, some Macs also crash when transparency is used
+        // along with mouse focus listeners, as we show against a Swing window.
+        if ( ClientProperties.getSystemType() != SystemType.LINUX ) {
+            setOpacity( 0.921_25d );
+        }
+
+        // Enforce the Notice Box to be 100% on-screen in all circumstances.
+        setAutoFix( true );
+
+        // Allow the ESC key to be used to hide this pop-up window.
+        // NOTE: This is not working on any OS platform; possibly due to Swing
+        // intercepting the ESC key before it gets to JavaFX?
+        setHideOnEscape( true );
+
+        // Hide this pop-up window if it loses focus.
+        setAutoHide( true );
+
+        // Do not prevent additional event handling by the pop-up owner.
+        // TODO: Re-evaluate this after switching to a Window vs. Node owner,
+        //  as currently this behaves the same way, true or false.
+        // NOTE: Switched back to the default, because it seems to be a cause
+        //  of crashes on retina displays and dual monitor systems (Mac OS X) if
+        //  the mouse event is allowed to be forwarded to the AWT/Swing window
+        //  underneath (e.g. Sound Field) or by the Tool Bar (probably
+        //  triggering the Predict Button and likely running on the wrong
+        //  thread).
+        setConsumeAutoHidingEvents( true );
+
+        // Hide the Notice Box if the user clicks the mouse anywhere on the
+        // Title Bar. Clicking within the content pane could break scroll bars.
+        // TODO: Also hide it if it is no longer in front -- although there
+        //  don't seem to be any callbacks to register for that change of status.
+        _noticePane._titleBar.setOnMouseClicked( mouseEvent -> {
+            // If the mouse exited, hide this pop-up window.
+            hide();
+        } );
     }
 
     public final void show( final Node ownerNode ) {

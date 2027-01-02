@@ -39,8 +39,7 @@ import com.mhschmieder.fxgraphics.geometry.Surface;
 import com.mhschmieder.fxgraphics.paint.ColorUtilities;
 import com.mhschmieder.fxgraphics.paint.ForegroundManager;
 import com.mhschmieder.fxgui.util.GuiUtilities;
-import com.mhschmieder.jcommons.text.NumberFormatUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
+import com.mhschmieder.jcommons.text.NumberFormatting;
 
 import java.text.NumberFormat;
 import java.util.ArrayList;
@@ -105,20 +104,15 @@ public final class SurfacesPane extends BorderPane implements
     // uniquefier appendices.
     private NumberFormat _uniquefierNumberFormat;
 
-    // Cache the full Client Properties (System Type, Locale, etc.).
-    private ClientProperties _clientProperties;
-
     private Label _surfaceSelectorTitle;
     private Label _surfaceIdLabel;
     private Label _surfaceNameLabel;
     private Label _statusLabel;
     private Label _materialNameLabel;
 
-    public SurfacesPane( final ClientProperties pClientProperties ) {
+    public SurfacesPane() {
         // Always call the superclass constructor first!
         super();
-
-        _clientProperties = pClientProperties;
 
         // TODO: Find and use an existing symbolic constant for Surface Count.
         _surfaceSelectorGroups = new ArrayList<>( 4 );
@@ -133,12 +127,11 @@ public final class SurfacesPane extends BorderPane implements
 
     private void initPane() {
         _uniquefierNumberFormat
-                = NumberFormatUtilities.getUniquefierNumberFormat(
-                _clientProperties.locale );
+                = NumberFormatting.getUniquefierNumberFormat();
 
         // Use banner style headlining for the overall title.
         _surfaceSelectorTitle
-                = GuiUtilities.getTitleLabel( "Surfaces" ); //$NON-NLS-1$
+                = GuiUtilities.getTitleLabel( "Surfaces" );
         final HBox titlePane
                 = GuiUtilities.getTitlePane( _surfaceSelectorTitle );
 
@@ -177,14 +170,13 @@ public final class SurfacesPane extends BorderPane implements
 
         // TODO: Find and use an existing symbolic constant for Surface Count.
         // NOTE: We do not register callbacks here because we are instead using
-        // data binding as we did earlier in the table-based implementation.
+        //  data binding as we did earlier in the table-based implementation.
         for ( int surfaceIndex = 0;
               surfaceIndex < Region2D.NUMBER_OF_SURFACES;
               surfaceIndex++ ) {
             final int surfaceRowIndex = ROW_SURFACE_FIRST + surfaceIndex;
             final SurfaceSelectorControls surfaceSelectorControls
-                    = new SurfaceSelectorControls( _clientProperties,
-                                                   true,
+                    = new SurfaceSelectorControls( true,
                                                    surfaceRowIndex );
 
             // NOTE: Need a final variable to pass to registered listeners.

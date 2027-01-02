@@ -35,8 +35,7 @@ import com.mhschmieder.fxcontrols.util.RegionUtilities;
 import com.mhschmieder.fxgraphics.image.ImageUtilities;
 import com.mhschmieder.fxgraphics.paint.ColorConstants;
 import com.mhschmieder.fxgui.util.GuiUtilities;
-import com.mhschmieder.jcommons.text.NumberFormatUtilities;
-import com.mhschmieder.jcommons.util.SystemType;
+import com.mhschmieder.jcommons.text.NumberFormatting;
 import com.mhschmieder.jmath.util.XPrecision;
 
 import java.text.NumberFormat;
@@ -110,7 +109,6 @@ public class ProgressMonitor extends Stage {
      *                                progress
      * @param preferredWidth          The preferred width of this window
      * @param preferredHeight         The preferred height of this window
-     * @param systemType              The OS system type for the client
      */
     public ProgressMonitor( final String title,
                             final String jarRelativeIconFilename,
@@ -118,8 +116,7 @@ public class ProgressMonitor extends Stage {
                             final String cancelText,
                             final long pNumberOfSteps,
                             final double preferredWidth,
-                            final double preferredHeight,
-                            final SystemType systemType ) {
+                            final double preferredHeight ) {
         this( title,
               jarRelativeIconFilename,
               bannerText,
@@ -127,8 +124,7 @@ public class ProgressMonitor extends Stage {
               pNumberOfSteps,
               2,
               preferredWidth,
-              preferredHeight,
-              systemType );
+              preferredHeight );
     }
 
     /**
@@ -148,7 +144,6 @@ public class ProgressMonitor extends Stage {
      * @param pNumberOfDecimalPlaces  The number of decimal places for percent
      * @param preferredWidth          The preferred width of this window
      * @param preferredHeight         The preferred height of this window
-     * @param systemType              The OS system type for the client
      */
     public ProgressMonitor( final String title,
                             final String jarRelativeIconFilename,
@@ -157,8 +152,7 @@ public class ProgressMonitor extends Stage {
                             final long pNumberOfSteps,
                             final int pNumberOfDecimalPlaces,
                             final double preferredWidth,
-                            final double preferredHeight,
-                            final SystemType systemType ) {
+                            final double preferredHeight ) {
         // Always call the superclass constructor first!
         super( StageStyle.DECORATED );
 
@@ -175,8 +169,7 @@ public class ProgressMonitor extends Stage {
                        bannerText,
                        cancelText,
                        preferredWidth,
-                       preferredHeight,
-                       systemType );
+                       preferredHeight );
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
@@ -188,8 +181,7 @@ public class ProgressMonitor extends Stage {
                               final String bannerText,
                               final String cancelText,
                               final double preferredWidth,
-                              final double preferredHeight,
-                              final SystemType systemType ) {
+                              final double preferredHeight ) {
         progressBanner = new Label( bannerText );
         progressBanner.getStyleClass().add( "banner-text" );
 
@@ -237,7 +229,7 @@ public class ProgressMonitor extends Stage {
         final Scene scene = new Scene( borderPane );
 
         final List< String > jarRelativeStylesheetFilenames
-                = GuiUtilities.getJarRelativeStylesheetFilenames( systemType );
+                = GuiUtilities.getJarRelativeStylesheetFilenames();
         GuiUtilities.addStylesheetsAsJarResource( scene,
                                                   jarRelativeStylesheetFilenames );
 
@@ -316,7 +308,7 @@ public class ProgressMonitor extends Stage {
         numberFormat.setMaximumIntegerDigits( 1 );
         numberFormat.setMinimumFractionDigits( numberOfDecimalPlaces );
         numberFormat.setMaximumFractionDigits( numberOfDecimalPlaces );
-        progressRatioLabel.setText( NumberFormatUtilities.formatDouble(
+        progressRatioLabel.setText( NumberFormatting.formatDouble(
                 progressRatioClamped,
                 numberFormat ) );
 

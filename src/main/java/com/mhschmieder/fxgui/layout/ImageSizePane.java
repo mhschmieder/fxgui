@@ -34,7 +34,6 @@ import com.mhschmieder.fxcontrols.control.ControlUtilities;
 import com.mhschmieder.fxcontrols.control.TextSelector;
 import com.mhschmieder.fxgraphics.image.ImageSize;
 import com.mhschmieder.fxgui.util.GuiUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.application.Platform;
 import javafx.geometry.Insets;
@@ -54,39 +53,34 @@ public final class ImageSizePane extends VBox {
     // Maintain a reference to the global Image Size.
     private ImageSize imageSize;
 
-    //
     // ////////////////////////////////////////////////////////////////////////
     // Constructors and Initialization
-    public ImageSizePane( final ClientProperties clientProperties,
-                          final boolean initialAutoSize ) {
+    public ImageSizePane( final boolean initialAutoSize ) {
         // Always call the superclass constructor first!
         super();
 
         try {
-            initPane( clientProperties, initialAutoSize );
+            initPane( initialAutoSize );
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
         }
     }
 
-    private void initPane( final ClientProperties clientProperties,
-                           final boolean initialAutoSize ) {
+    private void initPane( final boolean initialAutoSize ) {
         _autoSizeCheckBox = ControlUtilities.getCheckBox(
-                "Use On-Screen Image Size", //$NON-NLS-1$
+                "Use On-Screen Image Size",
                 initialAutoSize );
 
         final Label pixelWidthLabel
-                = ControlUtilities.getControlLabel( "Width" ); //$NON-NLS-1$
+                = ControlUtilities.getControlLabel( "Width" );
 
         // Gather the list of pixel width presets.
         // TODO: Derive a special class from DoubleSelector, and add unit?
         final String[] pixelWidths = ImageSize.getPixelWidthPresetsAsStrings();
         final String pixelWidthDefault = ImageSize.getPixelDimensionAsString(
                 ImageSize.PIXEL_DIMENSIONS_WIDTH_DEFAULT );
-        _pixelWidthSelector = new TextSelector( clientProperties,
-                                                "Image Width in Pixels",
-                //$NON-NLS-1$
+        _pixelWidthSelector = new TextSelector( "Image Width in Pixels",
                                                 true,
                                                 true,
                                                 false,
@@ -95,7 +89,7 @@ public final class ImageSizePane extends VBox {
                                                 pixelWidths );
 
         final Label pixelHeightLabel = ControlUtilities.getControlLabel(
-                "Height" ); //$NON-NLS-1$
+                "Height" );
 
         // Gather the list of pixel height presets.
         // TODO: Derive a special class from DoubleSelector, and add unit?
@@ -103,9 +97,7 @@ public final class ImageSizePane extends VBox {
                 = ImageSize.getPixelHeightPresetsAsStrings();
         final String pixelHeightDefault = ImageSize.getPixelDimensionAsString(
                 ImageSize.PIXEL_DIMENSIONS_HEIGHT_DEFAULT );
-        _pixelHeightSelector = new TextSelector( clientProperties,
-                                                 "Image Height in Pixels",
-                //$NON-NLS-1$
+        _pixelHeightSelector = new TextSelector( "Image Height in Pixels",
                                                  true,
                                                  true,
                                                  false,
@@ -127,10 +119,9 @@ public final class ImageSizePane extends VBox {
         gridPane.setPadding( new Insets( 12d ) );
 
         final Node imageSizeBorderNode
-                = GuiUtilities.getTitledBorderWrappedNode( gridPane,
-                                                           "Target Image "
-                                                           + "Size" ); //$NON
-        // -NLS-1$
+                = GuiUtilities.getTitledBorderWrappedNode(
+                        gridPane,
+                        "Target Image Size" );
         imageSizeBorderNode.setDisable( initialAutoSize );
 
         getChildren().setAll( _autoSizeCheckBox, imageSizeBorderNode );

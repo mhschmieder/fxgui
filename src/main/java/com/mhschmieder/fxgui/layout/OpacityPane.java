@@ -34,7 +34,6 @@ import com.mhschmieder.fxcontrols.control.ControlFactory;
 import com.mhschmieder.fxcontrols.control.ControlUtilities;
 import com.mhschmieder.fxcontrols.control.DoubleEditor;
 import com.mhschmieder.fxcontrols.control.OpacitySlider;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jgraphics.input.ScrollingSensitivity;
 
 import javafx.beans.property.DoubleProperty;
@@ -55,26 +54,22 @@ public final class OpacityPane extends VBox {
     private Label _opacityLabel;
     private DoubleProperty opacityPercent;
 
-    public OpacityPane( final ClientProperties clientProperties,
-                        final String labelText ) {
+    public OpacityPane( final String labelText ) {
         // Always call the superclass constructor first!
         super();
 
         opacityPercent = new SimpleDoubleProperty();
 
-        initPane( clientProperties, labelText );
+        initPane( labelText );
     }
 
-    private void initPane( final ClientProperties clientProperties,
-                           final String labelText ) {
+    private void initPane( final String labelText ) {
         // Create a default Opacity Slider.
-        _opacitySlider = new OpacitySlider( clientProperties );
+        _opacitySlider = new OpacitySlider();
 
         // Conform the associated textField (text field) to the slider
         // attributes.
-        _opacityEditor = ControlFactory.makeOpacitySliderEditor(
-                clientProperties,
-                _opacitySlider );
+        _opacityEditor = ControlFactory.makeOpacitySliderEditor( _opacitySlider );
         _opacityEditor.setPrefWidth( 70.0d );
 
         _opacityLabel = ControlUtilities.getControlLabel( labelText );

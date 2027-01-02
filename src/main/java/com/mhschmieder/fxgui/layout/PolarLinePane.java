@@ -35,7 +35,6 @@ import com.mhschmieder.fxgraphics.collections.GraphicalObjectCollection;
 import com.mhschmieder.fxgraphics.geometry.PolarLine;
 import com.mhschmieder.fxgraphics.layers.Layer;
 import com.mhschmieder.fxgraphics.layers.LayerManagement;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jgraphics.input.ScrollingSensitivity;
 import com.mhschmieder.jphysics.measure.AngleUnit;
 import com.mhschmieder.jphysics.measure.DistanceUnit;
@@ -52,25 +51,19 @@ public final class PolarLinePane extends VBox {
 
     public LinearObjectPropertiesPane _linearObjectPropertiesPane;
     public PolarLinePlacementPane _polarLinePlacementPane;
-    /**
-     * Client Properties (System Type, Locale, etc.).
-     */
-    public ClientProperties _clientProperties;
+
     /**
      * Layer Collection reference.
      */
     private List< Layer > _layerCollection;
 
-    public PolarLinePane( final ClientProperties pClientProperties,
-                          final GraphicalObjectCollection< PolarLine > polarLineCollection,
+    public PolarLinePane( final GraphicalObjectCollection< PolarLine > polarLineCollection,
                           final String polarLineType,
                           final String projectorType,
                           final String projectionZonesType,
                           final String projectionZonesUsageContext ) {
         // Always call the superclass constructor first!
         super();
-
-        _clientProperties = pClientProperties;
 
         // Avoid chicken-or-egg null pointer problems during startup.
         _layerCollection = LayerManagement.makeLayerCollection();
@@ -94,7 +87,6 @@ public final class PolarLinePane extends VBox {
                            final String projectionZonesUsageContext ) {
         final String polarLineLabelDefault = polarLineType;
         _linearObjectPropertiesPane = new LinearObjectPropertiesPane(
-                _clientProperties,
                 polarLineLabelDefault,
                 polarLineCollection,
                 projectorType,
@@ -102,7 +94,7 @@ public final class PolarLinePane extends VBox {
                 projectionZonesUsageContext );
 
         _polarLinePlacementPane
-                = new PolarLinePlacementPane( _clientProperties );
+                = new PolarLinePlacementPane();
 
         final ObservableList< Node > layout = getChildren();
         layout.addAll( _linearObjectPropertiesPane, _polarLinePlacementPane );

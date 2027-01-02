@@ -35,7 +35,6 @@ import com.mhschmieder.fxgraphics.collections.GraphicalObjectCollection;
 import com.mhschmieder.fxgraphics.geometry.CartesianLine;
 import com.mhschmieder.fxgraphics.layers.Layer;
 import com.mhschmieder.fxgraphics.layers.LayerManagement;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jgraphics.input.ScrollingSensitivity;
 import com.mhschmieder.jphysics.measure.AngleUnit;
 import com.mhschmieder.jphysics.measure.DistanceUnit;
@@ -52,25 +51,19 @@ public final class CartesianLinePane extends VBox {
 
     public LinearObjectPropertiesPane _linearObjectPropertiesPane;
     public CartesianLinePlacementPane _cartesianLinePlacementPane;
-    /**
-     * Client Properties (System Type, Locale, etc.).
-     */
-    public ClientProperties _clientProperties;
+
     /**
      * Layer Collection reference.
      */
     private List< Layer > _layerCollection;
 
-    public CartesianLinePane( final ClientProperties pClientProperties,
-                              final GraphicalObjectCollection< CartesianLine > cartesianLineCollection,
+    public CartesianLinePane( final GraphicalObjectCollection< CartesianLine > cartesianLineCollection,
                               final String cartesianLineType,
                               final String projectorType,
                               final String projectionZonesType,
                               final String projectionZonesUsageContext ) {
         // Always call the superclass constructor first!
         super();
-
-        _clientProperties = pClientProperties;
 
         // Avoid chicken-or-egg null pointer problems during startup.
         _layerCollection = LayerManagement.makeLayerCollection();
@@ -94,15 +87,13 @@ public final class CartesianLinePane extends VBox {
                            final String projectionZonesUsageContext ) {
         final String cartesianLineLabelDefault = cartesianLineType;
         _linearObjectPropertiesPane = new LinearObjectPropertiesPane(
-                _clientProperties,
                 cartesianLineLabelDefault,
                 cartesianLineCollection,
                 projectorType,
                 projectionZonesType,
                 projectionZonesUsageContext );
 
-        _cartesianLinePlacementPane = new CartesianLinePlacementPane(
-                _clientProperties );
+        _cartesianLinePlacementPane = new CartesianLinePlacementPane();
 
         setSpacing( 12 );
         setPadding( new Insets( 6 ) );

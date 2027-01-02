@@ -32,7 +32,6 @@ package com.mhschmieder.fxgui.layout;
 
 import com.mhschmieder.fxgraphics.geometry.CartesianLine;
 import com.mhschmieder.fxgui.util.GuiUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jgraphics.input.ScrollingSensitivity;
 import com.mhschmieder.jphysics.measure.AngleUnit;
 import com.mhschmieder.jphysics.measure.DistanceUnit;
@@ -48,32 +47,31 @@ public final class CartesianLinePlacementPane extends HBox {
     public PositioningPane _endPositionPane;
     protected GraphicalObjectPreviewPane _previewPane;
 
-    public CartesianLinePlacementPane( final ClientProperties pClientProperties ) {
+    public CartesianLinePlacementPane() {
         // Always call the superclass constructor first!
         super();
 
         try {
-            initPane( pClientProperties );
+            initPane();
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
         }
     }
 
-    private void initPane( final ClientProperties pClientProperties ) {
+    private void initPane() {
         _previewPane = new GraphicalObjectPreviewPane( 80, 100 );
         final Node previewBorderNode = GuiUtilities.getTitledBorderWrappedNode(
                 _previewPane,
-                "Preview" ); //$NON-NLS-1$
+                "Preview" );
 
-        _startCartesianPositionPane = new CartesianPositionPane(
-                pClientProperties );
+        _startCartesianPositionPane = new CartesianPositionPane();
         final Node startCartesianPositionBorderNode
                 = GuiUtilities.getTitledBorderWrappedNode(
                 _startCartesianPositionPane,
-                "First Point" ); //$NON-NLS-1$
+                "First Point" );
 
-        _endPositionPane = new PositioningPane( pClientProperties );
+        _endPositionPane = new PositioningPane();
         final Node endPositionBorderNode
                 = GuiUtilities.getTitledBorderWrappedNode( _endPositionPane,
                                                            "Second Point" );

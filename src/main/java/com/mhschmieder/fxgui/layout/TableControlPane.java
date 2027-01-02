@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.fxgui.layout;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
@@ -47,8 +45,7 @@ public final class TableControlPane extends BorderPane {
     public Button _deleteRowButton;
 
     // Fully qualified constructor.
-    public TableControlPane( final ClientProperties clientProperties,
-                             final Orientation orientation,
+    public TableControlPane( final Orientation orientation,
                              final Button insertRowButton,
                              final Button deleteRowButton,
                              final boolean deleteButtonDisabledDefault ) {
@@ -59,8 +56,7 @@ public final class TableControlPane extends BorderPane {
         _deleteRowButton = deleteRowButton;
 
         try {
-            initPane( clientProperties,
-                      orientation,
+            initPane( orientation,
                       deleteButtonDisabledDefault );
         }
         catch ( final Exception ex ) {
@@ -68,8 +64,7 @@ public final class TableControlPane extends BorderPane {
         }
     }
 
-    private void initPane( final ClientProperties clientProperties,
-                           final Orientation orientation,
+    private void initPane( final Orientation orientation,
                            final boolean deleteButtonDisabledDefault ) {
         // Conditionally disable the Delete Button initially.
         _deleteRowButton.setDisable( deleteButtonDisabledDefault );
@@ -77,7 +72,7 @@ public final class TableControlPane extends BorderPane {
         // Layout the table control pane with five pixels between all adjacent
         // elements, except for the top (if horizontal), since that would double
         // the border of the main panel above.
-        if ( Orientation.HORIZONTAL.equals( orientation ) ) {
+        if ( orientation == Orientation.HORIZONTAL ) {
             final HBox hbox = new HBox();
             hbox.setSpacing( 6.0d );
             hbox.setAlignment( Pos.CENTER_RIGHT );

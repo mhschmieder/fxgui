@@ -35,7 +35,6 @@ import com.mhschmieder.fxgraphics.geometry.CartesianLine;
 import com.mhschmieder.fxgraphics.layers.Layer;
 import com.mhschmieder.fxgui.layout.CartesianLinePane;
 import com.mhschmieder.jcommons.branding.ProductBranding;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jgraphics.input.ScrollingSensitivity;
 import com.mhschmieder.jphysics.measure.AngleUnit;
 import com.mhschmieder.jphysics.measure.DistanceUnit;
@@ -73,7 +72,6 @@ public final class CartesianLineEditor extends ObjectPropertiesEditor {
     public CartesianLineEditor( final boolean insertMode,
                                 final GraphicalObjectCollection< CartesianLine > cartesianLineCollection,
                                 final ProductBranding pProductBranding,
-                                final ClientProperties pClientProperties,
                                 final boolean pResetApplicable,
                                 final String cartesianLineType,
                                 final String projectorType,
@@ -84,7 +82,6 @@ public final class CartesianLineEditor extends ObjectPropertiesEditor {
                cartesianLineType,
                "cartesianLine",
                pProductBranding,
-               pClientProperties,
                pResetApplicable );
 
         _cartesianLineCollection = cartesianLineCollection;
@@ -162,8 +159,7 @@ public final class CartesianLineEditor extends ObjectPropertiesEditor {
     @Override
     protected Node loadContent() {
         // Instantiate and return the custom Content Node.
-        _cartesianLinePane = new CartesianLinePane( clientProperties,
-                                                    _cartesianLineCollection,
+        _cartesianLinePane = new CartesianLinePane( _cartesianLineCollection,
                                                     _cartesianLineType,
                                                     _projectorType,
                                                     _projectionZonesType,

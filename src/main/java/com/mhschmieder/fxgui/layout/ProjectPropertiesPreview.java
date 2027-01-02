@@ -32,7 +32,6 @@ package com.mhschmieder.fxgui.layout;
 
 import com.mhschmieder.fxcontrols.model.ProjectProperties;
 import com.mhschmieder.fxgui.util.GuiUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -54,15 +53,14 @@ public final class ProjectPropertiesPreview extends GridPane {
     // Cache the current project properties.
     private ProjectProperties projectProperties;
 
-    public ProjectPropertiesPreview( final ClientProperties clientProperties,
-                                     final boolean useProjectNotes ) {
+    public ProjectPropertiesPreview( final boolean useProjectNotes ) {
+        // Always call the superclass constructor first!
         super();
 
-        initPane( clientProperties, useProjectNotes );
+        initPane( useProjectNotes );
     }
 
-    private void initPane( final ClientProperties clientProperties,
-                           final boolean useProjectNotes ) {
+    private void initPane( final boolean useProjectNotes ) {
         setAlignment( Pos.CENTER );
         setHgap( 6.0d );
         setVgap( 6.0d );

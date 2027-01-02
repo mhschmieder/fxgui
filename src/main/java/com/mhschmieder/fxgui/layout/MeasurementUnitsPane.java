@@ -36,7 +36,6 @@ import com.mhschmieder.fxcontrols.control.XComboBox;
 import com.mhschmieder.fxcontrols.model.MeasurementUnitProperties;
 import com.mhschmieder.fxcontrols.util.RegionUtilities;
 import com.mhschmieder.fxgraphics.paint.ForegroundManager;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.measure.DensityUnit;
 import com.mhschmieder.jphysics.measure.DistanceUnit;
 import com.mhschmieder.jphysics.measure.MassUnit;
@@ -65,24 +64,22 @@ public final class MeasurementUnitsPane extends VBox implements
     // Cache a reference to the global Measurement Units.
     protected MeasurementUnitProperties measurementUnitProperties;
 
-    public MeasurementUnitsPane( final ClientProperties clientProperties ) {
+    public MeasurementUnitsPane() {
         // Always call the superclass constructor first!
         super();
 
         try {
-            initPane( clientProperties );
+            initPane();
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
         }
     }
 
-    private void initPane( final ClientProperties pClientProperties ) {
+    private void initPane() {
         final Label distanceUnitLabel = ControlUtilities.getControlLabel(
                 "Distance Unit" );
-        distanceUnitSelector = ControlFactory.makeDistanceUnitSelector(
-                pClientProperties,
-                true,
+        distanceUnitSelector = ControlFactory.makeDistanceUnitSelector( true,
                 false,
                 DistanceUnit.defaultValue() );
 
@@ -97,23 +94,18 @@ public final class MeasurementUnitsPane extends VBox implements
 
         final Label massUnitLabel = ControlUtilities.getControlLabel(
                 "Mass Unit" );
-        massUnitSelector = ControlFactory.makeMassUnitSelector(
-                pClientProperties,
-                true,
+        massUnitSelector = ControlFactory.makeMassUnitSelector( true,
                 MassUnit.defaultValue() );
 
         final Label temperatureUnitLabel = ControlUtilities.getControlLabel(
                 "Temperature Unit" );
         temperatureUnitSelector = ControlFactory.makeTemperatureUnitSelector(
-                pClientProperties,
                 true,
                 TemperatureUnit.defaultValue() );
 
         final Label pressureUnitLabel = ControlUtilities.getControlLabel(
                 "Pressure Unit" );
-        pressureUnitSelector = ControlFactory.makePressureUnitSelector(
-                pClientProperties,
-                true,
+        pressureUnitSelector = ControlFactory.makePressureUnitSelector( true,
                 PressureUnit.defaultValue() );
 
         // Create a grid to host the Measurement Units controls.

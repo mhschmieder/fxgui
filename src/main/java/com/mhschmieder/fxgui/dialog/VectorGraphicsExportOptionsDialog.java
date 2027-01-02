@@ -34,7 +34,6 @@ import com.mhschmieder.fxcontrols.control.GraphicsExportOptionsToggleGroup;
 import com.mhschmieder.fxcontrols.control.TextEditor;
 import com.mhschmieder.fxgraphics.io.VectorGraphicsExportOptions;
 import com.mhschmieder.fxgui.util.GuiUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -55,7 +54,6 @@ public class VectorGraphicsExportOptionsDialog extends ExportOptionsDialog {
 
     public VectorGraphicsExportOptionsDialog( final String title,
                                               final String masthead,
-                                              final ClientProperties clientProperties,
                                               final VectorGraphicsExportOptions vectorGraphicsExportOptionsCandidate,
                                               final boolean hasTitle,
                                               final boolean hasChart,
@@ -64,14 +62,13 @@ public class VectorGraphicsExportOptionsDialog extends ExportOptionsDialog {
                                               final String graphicsExportChartLabel,
                                               final String graphicsExportAuxiliaryLabel ) {
         // Always call the superclass constructor first!
-        super( title, masthead, clientProperties );
+        super( title, masthead );
 
         _vectorGraphicsExportOptionsCandidate
                 = vectorGraphicsExportOptionsCandidate;
 
         try {
-            initDialog( clientProperties,
-                        hasTitle,
+            initDialog( hasTitle,
                         hasChart,
                         hasAuxiliary,
                         graphicsExportAllLabel,
@@ -83,8 +80,7 @@ public class VectorGraphicsExportOptionsDialog extends ExportOptionsDialog {
         }
     }
 
-    private final void initDialog( final ClientProperties clientProperties,
-                                   final boolean hasTitle,
+    private final void initDialog( final boolean hasTitle,
                                    final boolean hasChart,
                                    final boolean hasAuxiliary,
                                    final String graphicsExportAllLabel,
@@ -93,8 +89,7 @@ public class VectorGraphicsExportOptionsDialog extends ExportOptionsDialog {
         final String title = _vectorGraphicsExportOptionsCandidate.getTitle();
         final TextEditor titleEditor = new TextEditor( title,
                                                        true,
-                                                       true,
-                                                       clientProperties );
+                                                       true );
         final HBox titleBox = GuiUtilities.getLabeledTextFieldPane(
                 "Document Title", //$NON-NLS-1$
                 titleEditor );

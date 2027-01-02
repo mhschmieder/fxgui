@@ -63,19 +63,22 @@ import javafx.util.Pair;
  */
 public final class XLoginDialog extends Dialog< Pair< String, String > > {
 
-    protected final String REQUIRED_FORMAT = "'%s' is required"; //$NON-NLS-1$
+    protected static final String REQUIRED_FORMAT = "'%s' is required";
+
     protected Label errorMessage;
     protected CustomTextField userNameField;
     protected CustomPasswordField passwordField;
+
     // The Authenticator is needed for determining correct handling of the
     // OK/Login Button, and whether to invoke a Callback or auto-exit.
     protected Callback< Pair< String, String >, Void > authenticator;
 
-    public XLoginDialog( final String pTitle,
-                         final String pHeaderText,
-                         final Locale pLocale,
-                         final Pair< String, String > pInitialUserInfo,
-                         final Callback< Pair< String, String >, Void > pAuthenticator ) {
+    public XLoginDialog(
+            final String pTitle,
+            final String pHeaderText,
+            final Locale pLocale,
+            final Pair< String, String > pInitialUserInfo,
+            final Callback< Pair< String, String >, Void > pAuthenticator ) {
         // Always call the superclass constructor first!
         super();
 
@@ -86,25 +89,23 @@ public final class XLoginDialog extends Dialog< Pair< String, String > > {
         authenticator = pAuthenticator;
 
         try {
-            initDialog( pTitle, pHeaderText, pLocale, pInitialUserInfo );
+            initDialog( pTitle, pHeaderText, pInitialUserInfo );
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
         }
     }
 
-    @SuppressWarnings( "nls" )
     private void initDialog( final String title,
                              final String headerText,
-                             final Locale locale,
                              final Pair< String, String > initialUserInfo ) {
         setTitle( title );
 
-        final DialogPane dialogPane = new XLoginDialogPane( locale );
+        final DialogPane dialogPane = new XLoginDialogPane();
         setDialogPane( dialogPane );
 
         // TODO: Pull in this missing image resource after deciding where it
-        // goes in the file system such that it works in IntelliJ and Eclipse.
+        //  goes in the file system such that it works in IntelliJ and Eclipse.
         final Background background = RegionUtilities.makeRegionBackground(
                 ColorConstants.GRAY86 );
         final ImageView loginIcon
@@ -123,17 +124,16 @@ public final class XLoginDialog extends Dialog< Pair< String, String > > {
                 = ( CustomTextField ) TextFields.createClearableTextField();
         userNameField.setEditable( true );
         userNameField.setLeft( userIcon );
-        userNameField.setPrefWidth( 300d );
+        userNameField.setPrefWidth( 300.0d );
 
         final ImageView lockIcon
                 = new ImageView( XLoginDialog.class.getResource(
                 "/org/controlsfx/dialog/lock.png" ).toExternalForm() );
-        passwordField
-                =
-                ( CustomPasswordField ) TextFields.createClearablePasswordField();
+        passwordField = ( CustomPasswordField )
+                                TextFields.createClearablePasswordField();
         passwordField.setEditable( true );
         passwordField.setLeft( lockIcon );
-        passwordField.setPrefWidth( 300d );
+        passwordField.setPrefWidth( 300.0d );
 
         // Make a placeholder label to hold an error message.
         errorMessage = new Label();
@@ -242,7 +242,7 @@ public final class XLoginDialog extends Dialog< Pair< String, String > > {
             final ButtonData buttonData = dialogButton == null
                                           ? null
                                           : dialogButton.getButtonData();
-            return ButtonData.OK_DONE.equals( buttonData )
+            return buttonData == ButtonData.OK_DONE
                    ? getLoginInformation()
                    : null;
         } );
@@ -272,8 +272,8 @@ public final class XLoginDialog extends Dialog< Pair< String, String > > {
         userNameField.setText( userName );
     }
 
-    @SuppressWarnings( "nls" )
-    public void setLoginInformation( final Pair< String, String > loginInformation ) {
+    public void setLoginInformation(
+            final Pair< String, String > loginInformation ) {
         final String userName = loginInformation == null
                                 ? ""
                                 : loginInformation.getKey();
@@ -300,21 +300,12 @@ public final class XLoginDialog extends Dialog< Pair< String, String > > {
     protected final class XLoginDialogPane extends DialogPane {
 
         /**
-         * Cache the locale, to use for button text lookup
-         */
-        protected final Locale locale;
-
-        /**
          * The sole purpose of this constructor is to cache an accessible copy
          * of the dialog owner, for method overrides.
-         *
-         * @param pLocale The Locale to use for text localization
          */
-        public XLoginDialogPane( final Locale pLocale ) {
+        public XLoginDialogPane() {
             // Always call the superclass constructor first!
             super();
-
-            locale = pLocale;
         }
 
         /**
@@ -328,27 +319,20 @@ public final class XLoginDialog extends Dialog< Pair< String, String > > {
          *         {@link ButtonType}, most commonly an instance of
          *         {@link Button}.
          */
-        @SuppressWarnings( "nls" )
         @Override
         protected Node createButton( final ButtonType buttonType ) {
             // NOTE: We override this strictly to avoid the default button from
             // closing the dialog, as the server authorization runs on a
             // separate thread and thus needs to control the dialog dismissal.
             final ButtonData buttonData = buttonType.getButtonData();
-            if ( !ButtonData.OK_DONE.equals( buttonData ) ) {
+            if ( buttonData != ButtonData.OK_DONE ) {
                 return super.createButton( buttonType );
             }
 
             // Set the Login Button Type, replacing the default English text
-            // from ControlsFX as it is grammatically incorrect ("Log In" is two
+            // from JavaFX as it is grammatically incorrect ("Log In" is two
             // words).
-            // NOTE: The Localization class is not visible after ControlsFX v8.
-            /*
-            final String loginButtonText = Locale.ENGLISH.getLanguage().equals(
-                    locale.getLanguage() )
-                    ? "Log In"
-                    : Localization.getString( "login.dlg.login.button" );
-            */
+            // TODO: Verify as this is based on when it was still in ControlsFX.
             final String loginButtonText = "Log In";
 
             // If there is no authenticator set, we need to let ControlsFX take

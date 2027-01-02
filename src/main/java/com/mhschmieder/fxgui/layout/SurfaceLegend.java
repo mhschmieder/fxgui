@@ -35,7 +35,6 @@ import com.mhschmieder.fxgraphics.image.ImageUtilities;
 import com.mhschmieder.fxgraphics.paint.ColorUtilities;
 import com.mhschmieder.fxgraphics.paint.ForegroundManager;
 import com.mhschmieder.fxgui.util.GuiUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.application.Platform;
 import javafx.geometry.HPos;
@@ -58,19 +57,19 @@ public class SurfaceLegend extends GridPane implements ForegroundManager {
     // Use a Label to host the active Logo Image View.
     private Label surfaceLegendLabel;
 
-    public SurfaceLegend( final ClientProperties pClientProperties ) {
+    public SurfaceLegend() {
         // Always call the superclass constructor first!
         super();
 
         try {
-            initPane( pClientProperties );
+            initPane();
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
         }
     }
 
-    private void initPane( final ClientProperties pClientProperties ) {
+    private void initPane() {
         // Get the column header for the Surface Legend.
         surfaceLegendHeader
                 = GuiUtilities.getColumnHeader( "Legend" );

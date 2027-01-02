@@ -36,7 +36,6 @@ import com.mhschmieder.jcommons.net.DataServerResponse;
 import com.mhschmieder.jcommons.net.HttpServletRequestProperties;
 import com.mhschmieder.jcommons.net.NetworkUtilities;
 import com.mhschmieder.jcommons.security.LoginCredentials;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jcommons.util.DataUpdateType;
 
 import java.net.HttpURLConnection;
@@ -51,27 +50,22 @@ import javafx.stage.Screen;
 public class DataRequestTask extends Task< DataServerResponse > {
 
     /**
-     * Cache the Client Properties (System Type, Locale, etc.).
-     */
-    public final ClientProperties clientProperties;
-    /**
      * Cache the Server Request Properties (Build ID, Request Type, etc.).
      */
     protected final HttpServletRequestProperties httpServletRequestProperties;
+
     /**
      * Cache the Data Request Parameters (Login Credentials, Data Type, etc.).
      */
     protected final DataRequestParameters dataRequestParameters;
 
     public DataRequestTask( final HttpServletRequestProperties pServerRequestProperties,
-                            final DataRequestParameters pDataRequestParameters,
-                            final ClientProperties pClientProperties ) {
+                            final DataRequestParameters pDataRequestParameters ) {
         // Always call the super-constructor first!
         super();
 
         httpServletRequestProperties = pServerRequestProperties;
         dataRequestParameters = pDataRequestParameters;
-        clientProperties = pClientProperties;
     }
 
     @Override
@@ -128,7 +122,6 @@ public class DataRequestTask extends Task< DataServerResponse > {
                                                          getDataRequestType(),
                                                          getLoginCredentials(),
                                                          httpServletRequestProperties,
-                                                         clientProperties,
                                                          screenWidth,
                                                          screenHeight );
 

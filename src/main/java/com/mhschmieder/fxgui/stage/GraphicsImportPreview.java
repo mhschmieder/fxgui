@@ -36,7 +36,6 @@ import com.mhschmieder.fxdxfimport.GraphicsImportOptions;
 import com.mhschmieder.fxgui.layout.GraphicsImportPreviewPane;
 import com.mhschmieder.fxgui.util.HelpUtilities;
 import com.mhschmieder.jcommons.branding.ProductBranding;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.measure.DistanceUnit;
 
 import javafx.collections.ObservableList;
@@ -81,8 +80,7 @@ public final class GraphicsImportPreview extends XStage {
     // For the sake of post-processing, keep track of user cancellation.
     private boolean canceled;
 
-    public GraphicsImportPreview( final ProductBranding pProductBranding,
-                                  final ClientProperties pClientProperties ) {
+    public GraphicsImportPreview( final ProductBranding pProductBranding ) {
         // Always call the superclass constructor first!
         super( Modality.WINDOW_MODAL,
                GRAPHICS_IMPORT_PREVIEW_TITLE_DEFAULT,
@@ -90,8 +88,7 @@ public final class GraphicsImportPreview extends XStage {
                true,
                true,
                false,
-               pProductBranding,
-               pClientProperties );
+               pProductBranding );
 
         // Always default to not canceled, until user edits begin.
         canceled = false;
@@ -254,8 +251,7 @@ public final class GraphicsImportPreview extends XStage {
         super.loadPopups();
 
         // Instantiate the Graphics Import Help.
-        graphicsImportHelp = HelpUtilities.getGraphicsImportHelp(
-                clientProperties.systemType );
+        graphicsImportHelp = HelpUtilities.getGraphicsImportHelp();
         windowManager.addPopup( graphicsImportHelp );
     }
 
@@ -263,8 +259,7 @@ public final class GraphicsImportPreview extends XStage {
     protected Node loadContent() {
         // Instantiate and return the custom Content Node.
         _graphicsImportPreviewPane = new GraphicsImportPreviewPane(
-                productBranding.productName(),
-                clientProperties );
+                productBranding.productName() );
         return _graphicsImportPreviewPane;
     }
 

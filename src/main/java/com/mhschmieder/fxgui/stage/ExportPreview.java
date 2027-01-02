@@ -33,7 +33,6 @@ package com.mhschmieder.fxgui.stage;
 import com.mhschmieder.fxcontrols.action.BackgroundColorChoices;
 import com.mhschmieder.fxgraphics.paint.ColorConstants;
 import com.mhschmieder.jcommons.branding.ProductBranding;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
@@ -70,8 +69,7 @@ public abstract class ExportPreview extends XStage {
                           final String windowKeyPrefix,
                           final boolean showDirtyFlag,
                           final boolean frameTitleManager,
-                          final ProductBranding pProductBranding,
-                          final ClientProperties pClientProperties ) {
+                          final ProductBranding pProductBranding ) {
         // Always call the superclass constructor first!
         super( modality,
                title,
@@ -79,8 +77,7 @@ public abstract class ExportPreview extends XStage {
                showDirtyFlag,
                frameTitleManager,
                false,
-               pProductBranding,
-               pClientProperties );
+               pProductBranding );
 
         // Always default to not canceled, until user edits begin.
         _canceled = false;
